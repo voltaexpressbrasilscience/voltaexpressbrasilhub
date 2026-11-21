@@ -1,0 +1,67 @@
+# Changelog — Hub Volta Express Brasil
+
+## [7.3.0] — 11/11/2026 · branch `feature/schema-metricas-mensais`
+### Adicionado
+- `schemas/metricas-mensais.schema.json`: formato de `data/metricas-mensais.json`, igual ao JSON do bloco 4 de `voltaexpress/docs/sql/06-metricas-north-star.sql` (mês, anúncios, contatos, fretes fechados e fretes de retorno conectados). Só contagens; campo a mais é recusado, para nenhum dado pessoal entrar por engano (#9, D2).
+- `validar_dados.py` confere o arquivo quando ele existir: schema, meses em ordem e sem repetição, e retorno conectado nunca maior que fretes fechados. Testado com um arquivo válido e um inválido (4 erros apontados); o arquivo de teste não foi versionado.
+
+## [7.2.1] — 10/11/2026 · branch `fix/ferrex-versao-1`
+### Corrigido
+- O Ferrex é **como a Volta Express Brasil nasceu**: a coleção passa a se chamar "Origem: Ferrex (2023), a versão 1 da Volta Express Brasil" e o primeiro marco, "Nasce a Volta Express Brasil, como Ferrex" (12/06/2023).
+- O Ferrex é a **versão 1** do projeto, não um projeto à parte: pastas renomeadas para `assets/historico/v1-ferrex-2023/` e `assets/historico/versoes-1-a-4/`; telas do Ferrex passam de "versões 0, 1 e 2" para "Versão 1 (Ferrex)"; os 4 marcos de 2023 entram na linha da Plataforma, com o título "Versão 1 (Ferrex): …".
+
+## [7.2.0] — 10/11/2026 · branch `feature/acervo-historico`
+### Adicionado
+- Acervo histórico curado em `assets/historico/` (47 imagens, 7,5 MB; derivados em `midia/historico/`, 3,1 MB) (#7):
+  - **Versão 1 (Ferrex, 2023)** (10): primeira marca, estudo da malha ferroviária e dos corredores, pauta da reunião de 17/06/2023.
+  - **Versões 1 a 4** (18): cadastro e pedido de transporte da versão 1 (Ferrex), paletas, mascote e telas da v3 e da v4.
+  - **Landing v5** (19): páginas do caminhoneiro e do embarcador, cards e trajetos.
+- 4 marcos de 2023 na Jornada (`data/marcos.json`), cada um com a fonte.
+
+### Curadoria aplicada antes de publicar
+- Prints v2–v4 sem a barra do navegador (favoritos e foto de perfil); fotos do Google Earth sem a barra de tarefas; prints da v5 sem a URL local; pauta de 17/06 sem a coluna com os nomes das pessoas.
+- Ficaram de fora: prints com e-mail pessoal ou marca d'água de banco de imagem, telas com nomes de pessoas ou empresas a confirmar, fotos com rostos, chamadas de vídeo, conversas e contatos de terceiros, peças de outras marcas e documentos internos.
+
+## [7.1.0] — 09/11/2026 · branch `chore/limpeza-v7-relatorios`
+### Adicionado
+- 3 relatórios da plataforma em `#/relatorios`: Pontuação do Match v3, Design e Referências (#8).
+
+### Removido
+- `scripts/__pycache__` do Git (continua ignorado pelo `.gitignore`) (#6).
+- 23 cópias idênticas em `assets/`, o vídeo duplicado `VID-20241117-WA0026.mp4`, o print de anúncio de terceiro em `qa-refs/` e `public/_redirects`, conforme `docs/remover-apos-v7.txt`; as 23 entradas correspondentes saíram de `data/curadoria.json` (#6).
+
+### Corrigido
+- Resumo dos relatórios mantém o `_` de nomes técnicos (`vt_match_cargas`, `m3_match_v3`).
+
+### Dados regenerados
+- Catálogo (165 materiais), jornada (git log até 09/11/2026) e relatórios (12, com o conteúdo da v3 da plataforma).
+
+## [7.0.0] — 27/10/2026 · branch `features/dashboard-inteligente-v1`
+O Hub passa de navegador de arquivos a central de evidências.
+
+### Adicionado
+- 8 seções com link próprio: Visão geral, Relatórios, Pesquisa, Demonstrações, Explicações, Jornada, Marca e Acervo.
+- `scripts/`: geradores de mídia (WebP e capas de vídeo), catálogo, jornada (`git log`), pesquisa agregada, relatórios (Markdown → HTML) e validação; `gerar_tudo.py` roda todos.
+- `schemas/`: 6 JSON Schemas (draft-07) para os arquivos de `data/`.
+- `.github/workflows/validar-dados.yml`: validação dos dados em todo push e PR.
+- `scripts/servir.py`: servidor local com tipos de arquivo corretos (no Windows, `python -m http.server` pode servir `.js` como texto).
+- `data/curadoria.json`, `marcos.json`, `metricas.json`, `explicacoes.json`: conteúdo editável, sempre com fonte.
+- `midia/`: derivados leves de 210 arquivos (16,6 MB) a partir de 266,4 MB de originais.
+- Gráficos de barras (HTML) e colunas empilhadas (SVG), sempre com a tabela de dados.
+- Visualizador em `<dialog>` com data, fonte, tamanho e download do original; vídeo com `preload="none"`.
+- Versão para imprimir/PDF em todas as seções.
+- Docs: `DECISOES.md`, `PLANO-DE-TESTES.md`, `remover-apos-v7.txt`, este changelog.
+
+### Alterado
+- `index.html`, `style.css`, `js/*`: reescritos sobre o design system da landing v7 (`shared/tokens.css`).
+- `js/data.js`: de catálogo escrito à mão (96 KB) para carregador dos JSON gerados.
+- `readme.md`, `docs/RELATORIO.md`, `docs/PLANO-DE-ACAO.md`, `docs/B0-PROTECAO-DE-DADOS.md`: atualizados para a v7.
+
+### Removido
+- Do Hub público (ocultos pela curadoria, arquivos continuam no disco): vídeo do mapa com dados reais de pessoas (D13), 30 referências visuais de terceiros (D14) e o infográfico de terceiro de tamanhos de caminhão (D15).
+- Tailwind CDN, Prism, SheetJS e Mammoth (6 scripts de terceiros).
+- Visualizadores de PDF, XLSX e DOCX (esses arquivos eram internos; ver D10).
+- Cópias idênticas do acervo (escondidas; os arquivos continuam no disco até a remoção manual).
+
+## [6.x] — até set/2026
+- Navegador em árvore com busca e visualizadores; B0.1 (catálogo sem conteúdo interno, `.gitignore`).

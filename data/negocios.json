@@ -1,0 +1,31 @@
+{
+  "atualizado": "2026-11-16",
+  "fonte": "voltaexpress/docs/ESTRATEGIA-PRATELEIRA.md (09/11/2026), com as fontes públicas de cada número",
+  "tese": {
+    "titulo": "Caminhão que volta vazio é dinheiro na estrada",
+    "texto": "Cerca de 35% dos caminhões rodam a volta sem carga. Hoje essa volta é negociada em grupos de WhatsApp, sem filtro de rota, sem histórico e sem garantia. A Volta Express conecta o caminhão que vai voltar vazio à carga que está no caminho, com match por rota e pontuação de 0 a 100.",
+    "proposta": "Vender o match de frete de retorno como produto pronto, com a marca do cliente (\"VEB Rede\"), para cooperativas, associações e transportadoras que já têm a rede de caminhões e cargas."
+  },
+  "indicadores": [
+    { "valor": "~35%", "rotulo": "dos caminhões voltam vazios", "fonte": "EPL/DNIT no PNL 2035, via ENAP", "data": "2021", "url": "https://repositorio.enap.gov.br:443/bitstream/1/6348/4/Desafios%20-%20NI%20Frete%20de%20retorno.pdf" },
+    { "valor": "816,8 mil", "rotulo": "transportadores autônomos no RNTRC", "fonte": "CNT/ANTT, via Agência Infra", "data": "2026-07-13", "url": "https://agenciainfra.com/blog/empresas-respondem-por-68-das-cargas-nas-rodovias-brasileiras-diz-cnt/" },
+    { "valor": "R$ 7,01/l", "rotulo": "diesel S-10 (+15,1% em 12 meses)", "fonte": "IFP Frete.com, via DGABC", "data": "2026-10-23", "url": "https://www.dgabc.com.br/Noticia/4354464/ifp-preco-do-frete-sobe-13-no-3-tri-ante-3-tri-de-2025-mas-cai-5-2-ante-2-tri-de-2026" },
+    { "valor": "88%", "rotulo": "das empresas têm dificuldade para contratar motorista", "fonte": "NTC&Logística, via Diário do Transporte", "data": "2026-03-03", "url": "https://diariodotransporte.com.br/2026/03/03/escassez-de-motoristas-deixa-frota-de-caminhoes-ociosa-e-pressiona-rentabilidade-do-transporte-de-cargas/" }
+  ],
+  "evidencias": [
+    { "titulo": "Grupos de frete no WhatsApp", "texto": "Prints de setembro de 2026 mostram como a volta é negociada hoje: dezenas de ofertas por hora, áudios, \"me chama no PV\" e o preço só no privado. As imagens foram anonimizadas: nomes, telefones e fotos borrados.", "colecoes": ["Mercado e tese: ofertas de frete nos grupos", "Mercado e tese: grupos de frete no WhatsApp"] },
+    { "titulo": "Contatos de frete em Juiz de Fora", "texto": "4 cartões de contato de fretistas de Juiz de Fora (MG), salvos pela equipe: o frete local também depende de contato pessoal. Os cartões têm nome, foto e telefone de terceiros, por isso ficam fora do Hub; aqui entra só o que eles provam.", "colecoes": [] },
+    { "titulo": "Pesquisa com caminhoneiros e embarcadores", "texto": "Formulários de 2024, anonimizados e agregados na seção Pesquisa.", "rota": "pesquisa", "colecoes": [] }
+  ],
+  "ofertas": [
+    { "nome": "VEB Pública", "para": "Autônomo e pequeno embarcador", "cobranca": "Grátis no início; depois destaque ou plano pro" },
+    { "nome": "VEB Rede", "para": "Cooperativas, associações, transportadoras com agregados", "cobranca": "Implantação + mensalidade por faixa de membros ativos" },
+    { "nome": "VEB Dados e API", "para": "TMS, ERPs, embarcadores grandes", "cobranca": "Por chamada ou contrato anual" }
+  ],
+  "roteiro": [
+    { "fase": "0 · Proteger", "quando": "nov/2026", "entrega": "Segurança, LGPD, migrações e produção no ar", "portao": "Cadastro real funcionando e nenhum dado pessoal no GitHub" },
+    { "fase": "1 · Provar", "quando": "dez/2026 a jan/2027", "entrega": "Piloto no corredor JF–BH–RJ com 1 rede parceira; North Star no Hub", "portao": "Fretes de retorno fechados e medidos" },
+    { "fase": "2 · Empacotar", "quando": "fev a abr/2027", "entrega": "Multi-inquilino, marca do cliente, painel do gestor", "portao": "1º cliente pago" },
+    { "fase": "3 · Escalar", "quando": "a partir de mai/2027", "entrega": "3 a 5 redes pagantes, API, parcerias de pagamento e crédito", "portao": "—" }
+  ]
+}
