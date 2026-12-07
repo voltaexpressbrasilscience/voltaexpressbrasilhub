@@ -1,5 +1,13 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.0] — 07/12/2026 · branch `feature/2026-12-07-carregando-e-erro`
+### Adicionado
+- Estado de carregando (H-03): se a seção demora mais de 300 ms, aparece "Carregando os dados desta seção…" com `role="status"`; `aria-busy` no conteúdo enquanto carrega. A roda fica parada com "reduzir movimento".
+- Erro com "Tentar de novo": aviso com `role="alert"`, motivo em linguagem simples (sem internet, falha passageira ou aberto por arquivo) e o detalhe técnico em letra pequena.
+### Corrigido
+- Um arquivo de dados que falhava ficava guardado no cache como erro: recarregar a seção repetia o erro sem baixar de novo. Agora a falha sai do cache.
+- Trocar de seção durante um carregamento lento não deixa mais a seção antiga aparecer por cima da nova.
+
 ## [7.3.0] — 11/11/2026 · branch `feature/schema-metricas-mensais`
 ### Adicionado
 - `schemas/metricas-mensais.schema.json`: formato de `data/metricas-mensais.json`, igual ao JSON do bloco 4 de `voltaexpress/docs/sql/06-metricas-north-star.sql` (mês, anúncios, contatos, fretes fechados e fretes de retorno conectados). Só contagens; campo a mais é recusado, para nenhum dado pessoal entrar por engano (#9, D2).

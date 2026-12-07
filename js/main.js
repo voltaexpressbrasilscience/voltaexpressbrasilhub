@@ -27,6 +27,29 @@ function lerHash() {
 }
 
 let rotaAnterior = null;
+let navegacaoAtual = 0;
+
+/** Só mostra "Carregando" se demorar: em rede boa, evita o piscar da tela (H-03). */
+const ESPERA_CARREGANDO_MS = 300;
+
+function mostrarCarregando(app) {
+  app.innerHTML = `<div class="carregando" role="status"><span class="carregando-roda" aria-hidden="true"></span><span>Carregando os dados desta seção…</span></div>`;
+}
+
+function mostrarErro(app, erro) {
+  const viaArquivo = location.protocol === "file:";
+  const semRede = typeof navigator !== "undefined" && navigator.onLine === false;
+  const motivo = viaArquivo
+    ? "Abra o Hub por um servidor local: na pasta do projeto, rode <code>python scripts/servir.py</code> e acesse <code>http://localhost:8080</code>."
+    : semRede
+      ? "Parece que você está sem internet. Confira a conexão e tente de novo."
+      : "Pode ser uma falha passageira da rede. Tente de novo em alguns segundos.";
+  app.innerHTML = `<div class="aviso aviso-erro" role="alert"><i class="bx bx-error-circle" aria-hidden="true"></i><div>
+      <p><strong>Não foi possível carregar os dados desta seção.</strong> ${motivo}</p>
+      ${viaArquivo ? "" : `<button type="button" class="btn btn-primary btn-sm" data-tentar-de-novo>Tentar de novo</button>`}
+      <p class="fonte">Detalhe técnico: ${String(erro?.message ?? erro).replace(/[<>&]/g, "")}</p>
+    </div></div>`;
+}
 
 async function navegar() {
   const app = document.getElementById("app");
@@ -42,17 +65,23 @@ async function navegar() {
   });
   document.title = `${rota.titulo} | Hub Volta Express`;
 
+  // H-03: "carregando" enquanto os dados chegam, erro com "Tentar de novo", e uma navegação
+  // mais nova sempre vence uma antiga que termine depois.
+  const minha = ++navegacaoAtual;
+  app.setAttribute("aria-busy", "true");
+  const aviso = setTimeout(() => {
+    if (minha === navegacaoAtual) mostrarCarregando(app);
+  }, ESPERA_CARREGANDO_MS);
   try {
     await rota.render(app, rota.nome === "acervo" ? parametros : id);
   } catch (erro) {
     console.error(erro);
-    const viaArquivo = location.protocol === "file:";
-    app.innerHTML = `<div class="aviso"><i class="bx bx-error-circle" aria-hidden="true"></i><span>
-      Não foi possível carregar os dados desta seção. ${viaArquivo
-        ? "Abra o Hub por um servidor local: na pasta do projeto, rode <code>python scripts/servir.py</code> e acesse <code>http://localhost:8080</code>."
-        : `Detalhe: ${String(erro.message).replace(/[<>]/g, "")}`}
-    </span></div>`;
+    if (minha === navegacaoAtual) mostrarErro(app, erro);
+  } finally {
+    clearTimeout(aviso);
+    if (minha === navegacaoAtual) app.removeAttribute("aria-busy");
   }
+  if (minha !== navegacaoAtual) return;
   // Ao trocar de seção, o foco vai para o conteúdo (leitor de tela anuncia a nova página).
   // Na primeira carga não: o Tab deve começar pelo "Pular para o conteúdo" e pelo menu.
   if (mudouDeSecao && !primeiraCarga) {
@@ -60,6 +89,13 @@ async function navegar() {
     app.focus({ preventScroll: true });
   }
 }
+
+/* "Tentar de novo" no aviso de erro: refaz a seção atual (o cache já soltou o que falhou). */
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-tentar-de-novo]")) return;
+  rotaAnterior = null;
+  navegar().then(() => document.getElementById("app")?.focus({ preventScroll: true }));
+});
 
 /* Abre qualquer material do catálogo pelo id (inclusive cópias idênticas). */
 document.addEventListener("click", async (e) => {

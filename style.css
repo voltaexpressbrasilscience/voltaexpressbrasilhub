@@ -97,6 +97,17 @@ main { padding-block: clamp(24px, 4vw, 48px) clamp(48px, 6vw, 80px); min-height:
   background: var(--color-brand-soft); font-size: 0.92rem;
 }
 .aviso .bx { color: var(--color-brand-text); font-size: 1.2rem; margin-top: 2px; }
+/* H-03: estados de carregando e de erro */
+.aviso-erro { flex-wrap: wrap; }
+.aviso-erro p + .btn, .aviso-erro .btn + p { margin-top: 0.75rem; }
+.aviso-erro .btn { min-height: var(--tap); }
+.carregando { display: flex; align-items: center; gap: 0.75rem; padding: 2rem; color: var(--color-text-muted); }
+.carregando-roda {
+  width: 1.5rem; height: 1.5rem; flex: none; border-radius: 50%;
+  border: 3px solid var(--color-border); border-top-color: var(--color-primary);
+  animation: girar 0.8s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
 
 /* --- Grades e cartões --- */
 .grid { display: grid; gap: 1rem; }
@@ -316,6 +327,7 @@ dialog.visualizador::backdrop { background: rgba(15, 23, 42, 0.75); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  .carregando-roda { animation: none; border-top-color: var(--color-border); } /* parada, só o texto informa */
 }
 
 /* --- Impressão: cada seção vira um relatório em PDF (Ctrl+P → Salvar como PDF) --- */
