@@ -1,0 +1,32 @@
+# MVP · Hub de dados Volta Express Brasil
+
+**Nível:** N2 (Vitrine) · **Resumo:** 0 de 12 critérios atendidos por completo · **Finalizado:** não
+**Atualizado:** 07/12/2026 (medição por leitura do código e das branches locais; nada disso está publicado ainda)
+
+## Problema e público
+Quem conhece a Volta Express (parceiros, equipe e visitantes) precisa ver, num só lugar, o que o projeto é, o que foi feito e os números com fonte.
+
+## Hipótese
+Acreditamos que **um Hub em que cada número tem fonte e data** fará **as pessoas entenderem o projeto sem precisar de uma apresentação**. Saberemos quando **[meta a definir pelo responsável: visitas por seção e tempo de leitura]**.
+
+## Fora do MVP
+- Números internos e metas individuais (ficam num Hub privado no futuro).
+- Edição dos dados pela página.
+- Números de uso da plataforma sem aprovação, um por um, do responsável.
+- Tema escuro.
+
+## Os 12 critérios
+| # | Critério | Situação | Evidência hoje |
+|---|---|---|---|
+| C1 | Problema e público claros | Parcial | README sem notas internas (esta entrega); falta publicar |
+| C2 | Hipótese com meta | Não atende | a meta ainda não foi definida pelo responsável |
+| C3 | Fluxo principal completo (e2e no CI) | Não atende | sem teste de ponta a ponta no CI |
+| C4 | Escopo enxuto | Parcial | a seção "Fora do MVP" acima, ainda a aprovar |
+| C5 | Medição de uso | Não atende | sem medição de visitas |
+| C6 | Falhas tratadas | Parcial | "Carregando" e erro com "Tentar de novo" (7.4.0), checados no navegador; falta publicar |
+| C7 | Desempenho (LCP ≤ 2,5 s no ar) | Não atende | sem site no endereço novo |
+| C8 | Acessibilidade básica | Não atende | não medido |
+| C9 | Segurança e conformidade | Não atende | ainda há documentos internos em `docs/`; saem com o B0 |
+| C10 | Entrega confiável | Parcial | CI só roda quando mudam dados ou scripts; `main` sem proteção |
+| C11 | Testes dos fluxos críticos | Parcial | só o validador de dados |
+| C12 | Documentação honesta | Parcial | README e este MVP.md revistos (esta entrega); falta publicar |

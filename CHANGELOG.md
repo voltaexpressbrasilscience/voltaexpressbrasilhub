@@ -1,5 +1,10 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.1] — 07/12/2026 · branch `feature/2026-12-07-readme-mvp`
+### Documentação
+- README limpo (H-07): sai o que era nota interna (status de novembro, issues e links do repositório antigo, caminhos da máquina local) e entram as 9 seções, incluindo Negócios, o "Carregando" e o erro com "Tentar de novo", e os links para os repositórios novos.
+- `docs/MVP.md` novo: problema, hipótese (a meta fica com o responsável), "Fora do MVP" e os 12 critérios com a situação de hoje. Nenhum critério está atendido por completo.
+
 ## [7.4.0] — 07/12/2026 · branch `feature/2026-12-07-carregando-e-erro`
 ### Adicionado
 - Estado de carregando (H-03): se a seção demora mais de 300 ms, aparece "Carregando os dados desta seção…" com `role="status"`; `aria-busy` no conteúdo enquanto carrega. A roda fica parada com "reduzir movimento".
