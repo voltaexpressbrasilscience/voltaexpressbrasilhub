@@ -25,7 +25,7 @@ Acreditamos que **um Hub em que cada número tem fonte e data** fará **as pesso
 | C5 | Medição de uso | Não atende | sem medição de visitas |
 | C6 | Falhas tratadas | Parcial | "Carregando" e erro com "Tentar de novo" (7.4.0), checados no navegador; falta publicar |
 | C7 | Desempenho (LCP ≤ 2,5 s no ar) | Não atende | sem site no endereço novo |
-| C8 | Acessibilidade básica | Não atende | não medido |
+| C8 | Acessibilidade básica | Parcial | axe WCAG 2.2 AA sem violações nas 9 seções, no computador e no celular, medido local em 08/12 (7.4.3); falta rodar no CI e no endereço publicado |
 | C9 | Segurança e conformidade | Não atende | ainda há documentos internos em `docs/`; saem com o B0 |
 | C10 | Entrega confiável | Parcial | CI roda também quando mudam a página, o `js/` e o `public/` (7.4.2); `main` sem proteção |
 | C11 | Testes dos fluxos críticos | Parcial | o validador de dados e a conferência das referências locais (7.4.2); sem teste no navegador |

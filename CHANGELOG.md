@@ -1,5 +1,11 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.3] — 08/12/2026 · branch `feature/2026-12-08-acessibilidade-imprimir`
+### Corrigido
+- Acessibilidade (C8): o botão "Imprimir / PDF" tinha um nome para o leitor de tela ("Imprimir ou salvar em PDF") diferente do texto visível. Quem usa comando de voz diz o que vê e não era atendido (WCAG 2.5.3). O nome agora é o próprio texto: "Imprimir / PDF" no computador e "PDF (imprimir ou salvar)" no celular.
+### Medido
+- axe (WCAG 2.0, 2.1 e 2.2 A/AA) nas 9 seções, no computador e no celular, rodado localmente com o axe já instalado na landing. Antes da correção, 1 violação (esta) no computador; depois, nenhuma. O axe ainda não roda no CI do Hub: pede dependências novas.
+
 ## [7.4.2] — 08/12/2026 · branch `feature/2026-12-08-referencias-manifesto`
 ### Corrigido
 - Manifesto (`public/site.webmanifest`): os ícones apontavam para `public/public/…`, que não existe, porque o endereço vale a partir da pasta do manifesto. Agora apontam para o arquivo certo. Entram `start_url` e `scope` na raiz do Hub e `lang` pt-BR, e o `theme_color` fica igual ao da página (#104ac8).
