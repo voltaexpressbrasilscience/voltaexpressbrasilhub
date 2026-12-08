@@ -1,5 +1,12 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.2] — 08/12/2026 · branch `feature/2026-12-08-referencias-manifesto`
+### Corrigido
+- Manifesto (`public/site.webmanifest`): os ícones apontavam para `public/public/…`, que não existe, porque o endereço vale a partir da pasta do manifesto. Agora apontam para o arquivo certo. Entram `start_url` e `scope` na raiz do Hub e `lang` pt-BR, e o `theme_color` fica igual ao da página (#104ac8).
+### Adicionado
+- `scripts/conferir_referencias.mjs` (só Node, sem dependência): confere que todo arquivo local citado no `index.html`, no manifesto e nos `import` do `js/` existe, e que todo `data/*.json` é JSON válido. Foi ele que achou o erro do manifesto.
+- CI: o passo novo roda antes do validador em Python, e o CI passa a rodar também quando mudam a página, o `js/`, o `public/`, o `shared/` ou o `style.css`.
+
 ## [7.4.1] — 07/12/2026 · branch `feature/2026-12-07-readme-mvp`
 ### Documentação
 - README limpo (H-07): sai o que era nota interna (status de novembro, issues e links do repositório antigo, caminhos da máquina local) e entram as 9 seções, incluindo Negócios, o "Carregando" e o erro com "Tentar de novo", e os links para os repositórios novos.

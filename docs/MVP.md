@@ -27,6 +27,6 @@ Acreditamos que **um Hub em que cada número tem fonte e data** fará **as pesso
 | C7 | Desempenho (LCP ≤ 2,5 s no ar) | Não atende | sem site no endereço novo |
 | C8 | Acessibilidade básica | Não atende | não medido |
 | C9 | Segurança e conformidade | Não atende | ainda há documentos internos em `docs/`; saem com o B0 |
-| C10 | Entrega confiável | Parcial | CI só roda quando mudam dados ou scripts; `main` sem proteção |
-| C11 | Testes dos fluxos críticos | Parcial | só o validador de dados |
+| C10 | Entrega confiável | Parcial | CI roda também quando mudam a página, o `js/` e o `public/` (7.4.2); `main` sem proteção |
+| C11 | Testes dos fluxos críticos | Parcial | o validador de dados e a conferência das referências locais (7.4.2); sem teste no navegador |
 | C12 | Documentação honesta | Parcial | README e este MVP.md revistos (esta entrega); falta publicar |

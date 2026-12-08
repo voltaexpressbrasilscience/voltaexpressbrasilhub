@@ -1,15 +1,16 @@
 # Valida os dados do Hub a cada push e pull request.
 # Falha se: um data/*.json não segue o schema, um arquivo citado não existe,
 # o catálogo aponta para pasta privada (B0) ou a pesquisa tem coluna pessoal.
+# Antes, sem Python: as referências locais da página e do manifesto existem.
 # Os geradores (catálogo, jornada, relatórios) rodam na máquina local, porque
 # leem os outros repositórios em C:\veb; aqui só se confere o resultado.
 name: Validar dados do Hub
 
 on:
   push:
-    paths: ["data/**", "schemas/**", "scripts/**", "midia/**", ".github/workflows/validar-dados.yml"]
+    paths: ["data/**", "schemas/**", "scripts/**", "midia/**", "index.html", "js/**", "public/**", "shared/**", "style.css", ".github/workflows/validar-dados.yml"]
   pull_request:
-    paths: ["data/**", "schemas/**", "scripts/**", "midia/**", ".github/workflows/validar-dados.yml"]
+    paths: ["data/**", "schemas/**", "scripts/**", "midia/**", "index.html", "js/**", "public/**", "shared/**", "style.css", ".github/workflows/validar-dados.yml"]
 
 permissions:
   contents: read
@@ -22,6 +23,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           lfs: false
+      - name: Conferir referências (index.html, manifesto, imports, JSON)
+        run: node scripts/conferir_referencias.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
