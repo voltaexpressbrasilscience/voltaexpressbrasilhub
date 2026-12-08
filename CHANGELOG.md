@@ -1,5 +1,12 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.4] — 08/12/2026 · branch `feature/2026-12-08-secao-inexistente`
+### Corrigido
+- Falhas tratadas (C6): um endereço de seção que não existe (por exemplo `#/relatorio`, sem o "s") mostrava a Visão geral sem dizer nada. Agora aparece o aviso 'A seção "relatorio" não existe', com `role="status"`, acima da Visão geral. O nome vem decodificado e sem caracteres de HTML.
+- `?v=` do `main.js` sobe para 7.4.4.
+### Medido
+- Localmente, com o Playwright e o axe da landing: o aviso aparece, o menu marca a Visão geral, o axe fica sem violações, e as seções válidas não mostram o aviso. São 20 testes no computador e no celular. Esse teste ainda não roda no CI do Hub.
+
 ## [7.4.3] — 08/12/2026 · branch `feature/2026-12-08-acessibilidade-imprimir`
 ### Corrigido
 - Acessibilidade (C8): o botão "Imprimir / PDF" tinha um nome para o leitor de tela ("Imprimir ou salvar em PDF") diferente do texto visível. Quem usa comando de voz diz o que vê e não era atendido (WCAG 2.5.3). O nome agora é o próprio texto: "Imprimir / PDF" no computador e "PDF (imprimir ou salvar)" no celular.

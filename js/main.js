@@ -74,6 +74,13 @@ async function navegar() {
   }, ESPERA_CARREGANDO_MS);
   try {
     await rota.render(app, rota.nome === "acervo" ? parametros : id);
+    // Endereço de seção que não existe: mostra a Visão geral, mas avisa (C6).
+    if (secao && !ROTAS[secao] && minha === navegacaoAtual) {
+      let nome = secao;
+      try { nome = decodeURIComponent(secao); } catch { /* fica como veio */ }
+      nome = nome.replace(/[<>&"']/g, "").slice(0, 60);
+      app.insertAdjacentHTML("afterbegin", `<div class="aviso" role="status" data-secao-inexistente><i class="bx bx-info-circle" aria-hidden="true"></i><div><p><strong>A seção "${nome}" não existe.</strong> Mostramos a Visão geral; use o menu acima para escolher outra seção.</p></div></div>`);
+    }
   } catch (erro) {
     console.error(erro);
     if (minha === navegacaoAtual) mostrarErro(app, erro);

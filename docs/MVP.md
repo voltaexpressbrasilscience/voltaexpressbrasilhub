@@ -23,7 +23,7 @@ Acreditamos que **um Hub em que cada número tem fonte e data** fará **as pesso
 | C3 | Fluxo principal completo (e2e no CI) | Não atende | sem teste de ponta a ponta no CI |
 | C4 | Escopo enxuto | Parcial | a seção "Fora do MVP" acima, ainda a aprovar |
 | C5 | Medição de uso | Não atende | sem medição de visitas |
-| C6 | Falhas tratadas | Parcial | "Carregando" e erro com "Tentar de novo" (7.4.0), checados no navegador; falta publicar |
+| C6 | Falhas tratadas | Parcial | "Carregando" e erro com "Tentar de novo" (7.4.0) e aviso de seção inexistente (7.4.4), checados no navegador; falta publicar |
 | C7 | Desempenho (LCP ≤ 2,5 s no ar) | Não atende | sem site no endereço novo |
 | C8 | Acessibilidade básica | Parcial | axe WCAG 2.2 AA sem violações nas 9 seções, no computador e no celular, medido local em 08/12 (7.4.3); falta rodar no CI e no endereço publicado |
 | C9 | Segurança e conformidade | Não atende | ainda há documentos internos em `docs/`; saem com o B0 |
