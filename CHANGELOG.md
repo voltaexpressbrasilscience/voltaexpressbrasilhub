@@ -1,5 +1,11 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.5] — 08/12/2026 · branch `feature/2026-12-08-conferir-rotas`
+### Testes
+- Testes dos fluxos (C11): `scripts/conferir_referencias.mjs` passa a conferir também a navegação. Todo link "#/secao" da página e de `js/` precisa ter rota em `js/main.js`, toda rota precisa de uma função exportada por `js/ui.js`, e toda rota precisa de um item no menu. Só usa o Node, sem navegador, e já roda no CI.
+- Conferido: com um link trocado em `js/ui.js` e um item trocado no menu, o script acusa os 3 problemas e sai com erro. Hoje passa com 69 referências (antes eram 28).
+- Sem mudança na página, então o `?v=` não sobe.
+
 ## [7.4.4] — 08/12/2026 · branch `feature/2026-12-08-secao-inexistente`
 ### Corrigido
 - Falhas tratadas (C6): um endereço de seção que não existe (por exemplo `#/relatorio`, sem o "s") mostrava a Visão geral sem dizer nada. Agora aparece o aviso 'A seção "relatorio" não existe', com `role="status"`, acima da Visão geral. O nome vem decodificado e sem caracteres de HTML.

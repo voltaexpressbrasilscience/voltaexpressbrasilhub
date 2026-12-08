@@ -28,5 +28,5 @@ Acreditamos que **um Hub em que cada número tem fonte e data** fará **as pesso
 | C8 | Acessibilidade básica | Parcial | axe WCAG 2.2 AA sem violações nas 9 seções, no computador e no celular, medido local em 08/12 (7.4.3); falta rodar no CI e no endereço publicado |
 | C9 | Segurança e conformidade | Não atende | ainda há documentos internos em `docs/`; saem com o B0 |
 | C10 | Entrega confiável | Parcial | CI roda também quando mudam a página, o `js/` e o `public/` (7.4.2); `main` sem proteção |
-| C11 | Testes dos fluxos críticos | Parcial | o validador de dados e a conferência das referências locais (7.4.2); sem teste no navegador |
+| C11 | Testes dos fluxos críticos | Parcial | o validador de dados, a conferência das referências locais (7.4.2) e das rotas da navegação (7.4.5), no CI; sem teste no navegador |
 | C12 | Documentação honesta | Parcial | README e este MVP.md revistos (esta entrega); falta publicar |

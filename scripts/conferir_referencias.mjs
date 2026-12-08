@@ -2,7 +2,8 @@
 // - index.html: todo href/src local aponta para um arquivo que existe;
 // - manifesto: os ícones e o start_url resolvem a partir da pasta do próprio manifesto;
 // - js/: todo import relativo, a partir de js/main.js, existe;
-// - data/: todo .json é JSON válido.
+// - data/: todo .json é JSON válido;
+// - rotas: os links "#/secao" da página e de js/ têm rota em js/main.js, função em js/ui.js e item no menu.
 // Uso: node scripts/conferir_referencias.mjs  (sai com 1 se algo estiver quebrado)
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -68,6 +69,39 @@ const jsons = (pasta) => readdirSync(pasta).flatMap((n) => {
 for (const arq of jsons(join(RAIZ, "data"))) {
   conferidas++;
   try { JSON.parse(readFileSync(arq, "utf8")); } catch (e) { erros.push(`${rel(arq)}: JSON inválido (${e.message})`); }
+}
+
+// 5. rotas: todo link "#/secao" (página e js/) tem rota em js/main.js, toda rota tem função em js/ui.js
+//    e item no menu da página. Só lê os arquivos; não abre o navegador.
+const mainJs = readFileSync(join(RAIZ, "js", "main.js"), "utf8");
+const uiJs = readFileSync(join(RAIZ, "js", "ui.js"), "utf8");
+const blocoRotas = mainJs.match(/const ROTAS = \{([\s\S]*?)\n\};/)?.[1] ?? "";
+const rotas = new Map(
+  [...blocoRotas.matchAll(/^\s*(?:"([^"]*)"|([a-z-]+)):\s*\{[^}]*render:\s*secoes\.(\w+)/gm)].map((m) => [m[1] ?? m[2], m[3]]),
+);
+const funcoesUi = new Set([...uiJs.matchAll(/^export (?:async )?function (\w+)/gm)].map((m) => m[1]));
+if (!rotas.has("")) erros.push('js/main.js: ROTAS sem a visão geral ("")');
+for (const [rota, funcao] of rotas) {
+  conferidas++;
+  if (!funcoesUi.has(funcao)) erros.push(`js/main.js: a rota "#/${rota}" chama secoes.${funcao}, que js/ui.js não exporta`);
+}
+const fontes = [
+  ["index.html", html],
+  ...readdirSync(join(RAIZ, "js"))
+    .filter((n) => n.endsWith(".js"))
+    .map((n) => [`js/${n}`, readFileSync(join(RAIZ, "js", n), "utf8")]),
+];
+for (const [origem, texto] of fontes) {
+  // Só links de verdade: "#/x" logo depois de aspas ou crase (os comentários ficam de fora).
+  for (const m of texto.matchAll(/["'`]#\/([a-z-]*)/g)) {
+    conferidas++;
+    if (!rotas.has(m[1])) erros.push(`${origem}: o link "#/${m[1]}" não tem rota em js/main.js`);
+  }
+}
+const menu = new Set([...html.matchAll(/href="#\/([a-z-]*)"/g)].map((m) => m[1]));
+for (const rota of rotas.keys()) {
+  conferidas++;
+  if (!menu.has(rota)) erros.push(`index.html: a rota "#/${rota}" não está no menu`);
 }
 
 if (erros.length) {
