@@ -1,5 +1,13 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.8] — 22/12/2026 · branch `feature/2026-12-22-ajustes-do-hub`
+### Corrigido
+- "Relatório não encontrado": o "Voltar à lista" vira botão, com 44 px de altura para o toque (C8).
+### Testes
+- Navegação: uma seção superada não tira o aviso de carregando da nova.
+- Peso: lê também `image-set()` sem `url()` e `await import()`; imagem puxada pelo CSS conta na soma da seção, não como código.
+- `?v=` do `main.js` e do `style.css` sobe para 7.4.8.
+
 ## [7.4.7] — 22/12/2026 · branch `feature/2026-12-22-avisos-da-navegacao`
 ### Corrigido
 - Falhas tratadas (C6): `#/visao-geral` abre a Visão geral. Antes, o endereço dizia que a seção não existe, logo acima da própria Visão geral.

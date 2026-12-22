@@ -22,12 +22,12 @@ const kb = (arquivos) => [...new Set(arquivos)].reduce((s, a) => s + statSync(re
 const lista = (arquivos) => [...new Set(arquivos)].map((a) => `${a} ${kb([a]).toFixed(0)} KB`).join(", ");
 const imagens = (html) => [...html.matchAll(/<img\b[^>]*?\ssrc="([^"]+)"/g)].map((m) => m[1]).filter((s) => !/^(?:https?:|data:|\/\/)/.test(s)).map(limpa);
 
-/** O módulo e tudo o que ele importa, com os caminhos a partir da raiz. */
+/** O módulo e tudo o que ele importa, inclusive com await import("…") (a mais, se for só depois de um clique), com os caminhos a partir da raiz. */
 function modulos(arquivo, vistos = new Set()) {
   if (vistos.has(arquivo)) return vistos;
   vistos.add(arquivo);
   const texto = readFileSync(resolve(RAIZ, arquivo), "utf8");
-  for (const m of texto.matchAll(/^\s*(?:import\s*|(?:import|export)\b[^;"']*?\bfrom\s*)["'](\.[^"']+)["']/gm)) modulos(new URL(m[1], `http://x/${arquivo}`).pathname.slice(1), vistos);
+  for (const m of texto.matchAll(/^(?:\s*(?:import\s*|(?:import|export)\b[^;"']*?\bfrom\s*)|.*\bawait\s+import\(\s*)["'](\.[^"']+)["']/gm)) modulos(new URL(m[1], `http://x/${arquivo}`).pathname.slice(1), vistos);
   return vistos;
 }
 
@@ -37,16 +37,20 @@ function folhas(arquivo, vistos = new Set()) {
   vistos.add(arquivo);
   if (!arquivo.endsWith(".css")) return vistos;
   const texto = readFileSync(resolve(RAIZ, arquivo), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-  for (const m of texto.matchAll(/(?:@import\s+(?=["'])|url\(\s*)["']?([^"')\s;]+)/g)) {
-    if (!/^(?:https?:|data:|\/\/|#)/.test(m[1])) folhas(limpa(new URL(m[1], `http://x/${arquivo}`).pathname.slice(1)), vistos);
-  }
+  const refs = [...texto.matchAll(/(?:@import\s+(?=["'])|url\(\s*)["']?([^"')\s;]+)/g)].map((m) => m[1]);
+  // image-set("a.webp" 1x, "b.webp" 2x), sem url(): conta todas, o pior caso. O type("image/webp") não é arquivo.
+  for (const m of texto.matchAll(/image-set\(((?:[^()]|\([^()]*\))*)\)/g)) refs.push(...[...m[1].replace(/(?:url|type)\([^()]*\)/g, "").matchAll(/["']([^"']+)["']/g)].map((r) => r[1]));
+  for (const r of refs) if (!/^(?:https?:|data:|\/\/|#)/.test(r)) folhas(limpa(new URL(r, `http://x/${arquivo}`).pathname.slice(1)), vistos);
   return vistos;
 }
 
 const pagina = readFileSync(resolve(RAIZ, "index.html"), "utf8");
 const estilos = [...pagina.matchAll(/<link rel="stylesheet" href="(\.[^"]+)"/g)].map((m) => limpa(m[1]));
 const entrada = limpa(pagina.match(/<script type="module" src="([^"]+)"/)[1]);
-const codigo = ["index.html", ...estilos.flatMap((e) => [...folhas(e)]), ...modulos(entrada)];
+const doEstilo = estilos.flatMap((e) => [...folhas(e)]);
+const codigo = ["index.html", ...doEstilo.filter((a) => a.endsWith(".css")), ...modulos(entrada)];
+/** Imagens e fontes que o CSS puxa: contam na soma de toda seção, não no teto de código. */
+const puxadosPeloEstilo = doEstilo.filter((a) => !a.endsWith(".css"));
 
 /** Desenha a seção com os dados reais e anota o que ela pediu à rede e as imagens que mostrou. */
 async function abrir(secao) {
@@ -87,7 +91,7 @@ if (process.env.PESO_SECAO) {
 
   for (const [secao, teto] of Object.entries(TETO_DA_SECAO_KB)) {
     test(`soma de ${secao}, com todas as imagens: até ${teto} KB`, () => {
-      const tudo = [...codigo, ...imagens(pagina), ...abertas[secao].dados, ...abertas[secao].imagens];
+      const tudo = [...codigo, ...puxadosPeloEstilo, ...imagens(pagina), ...abertas[secao].dados, ...abertas[secao].imagens];
       assert.ok(kb(tudo) <= teto, `${kb(tudo).toFixed(0)} KB em ${new Set(tudo).size} arquivos; os maiores: ${lista([...new Set(tudo)].sort((a, b) => kb([b]) - kb([a])).slice(0, 8))}`);
     });
   }

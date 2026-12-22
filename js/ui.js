@@ -1,6 +1,8 @@
 /**
  * Hub Volta Express — as 8 seções.
  * Cada função recebe o <main> e desenha a seção a partir dos dados de data/*.json.
+ * Escreva só com app.innerHTML = …: o js/main.js entrega um objeto que só tem isso, para uma seção atrasada não
+ * apagar a que foi aberta depois. app.querySelector e app.insertAdjacentHTML não existem nele.
  * Nenhum número é escrito à mão aqui: tudo vem dos dados (e cada dado tem fonte e data).
  */
 import { ROTULOS, CORES_PROJETO, PALETA, CONFIG } from "./config.js";
@@ -143,7 +145,7 @@ export async function relatorios(app, id) {
 
 async function lerRelatorio(app, r) {
   if (!r) {
-    app.innerHTML = `<div class="aviso" role="status"><i class="bx bx-info-circle" aria-hidden="true"></i><div><p><strong>Relatório não encontrado.</strong> <a href="#/relatorios">Voltar à lista</a></p></div></div>`;
+    app.innerHTML = `<div class="aviso" role="status"><i class="bx bx-info-circle" aria-hidden="true"></i><div><p><strong>Relatório não encontrado.</strong></p><a class="btn btn-ghost" href="#/relatorios">Voltar à lista</a></div></div>`;
     return;
   }
   const html = await carregarTexto(r.arquivo);

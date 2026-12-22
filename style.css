@@ -99,7 +99,7 @@ main { padding-block: clamp(24px, 4vw, 48px) clamp(48px, 6vw, 80px); min-height:
 .aviso .bx { color: var(--color-brand-text); font-size: 1.2rem; margin-top: 2px; }
 /* H-03: estados de carregando e de erro */
 .aviso-erro { flex-wrap: wrap; }
-.aviso-erro p + .btn, .aviso-erro .btn + p { margin-top: 0.75rem; }
+.aviso p + .btn, .aviso-erro .btn + p { margin-top: 0.75rem; }
 .aviso-erro .btn { min-height: var(--tap); }
 .carregando { display: flex; align-items: center; gap: 0.75rem; padding: 2rem; color: var(--color-text-muted); }
 .carregando-roda {

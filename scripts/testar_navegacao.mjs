@@ -110,7 +110,7 @@ test("todo relatório da lista abre pelo próprio link", async () => {
 test("relatório que não existe: avisa e oferece a lista", async () => {
   await ir("#/relatorios/nao-existe");
   assert.match(visivel(), /Relatório não encontrado/);
-  assert.match(app.innerHTML, /href="#\/relatorios"/);
+  assert.match(app.innerHTML, /<a class="btn[^"]*" href="#\/relatorios">Voltar à lista<\/a>/); // botão: alvo de toque de 44 px
   assert.match(app.innerHTML, /class="aviso" role="status"/);
 });
 
@@ -155,6 +155,26 @@ test("seção lenta: mostra o Carregando, e não escreve por cima da seção abe
     assert.equal(app.getAttribute("aria-busy"), null);
   } finally {
     relatorio.arquivo = arquivo;
+    rede.atraso = {};
+  }
+});
+
+test("seção superada termina antes: a nova continua marcada como carregando", async () => {
+  const { carregar } = await import("../js/data.js");
+  const [antigo, novo] = (await carregar("relatorios")).itens;
+  const arquivos = [antigo.arquivo, novo.arquivo];
+  antigo.arquivo += "?superada"; // endereços novos: não estão na memória
+  novo.arquivo += "?nova";
+  rede.atraso = { [arquivos[0].replace(/^\.\//, "")]: 100, [arquivos[1].replace(/^\.\//, "")]: 700 };
+  try {
+    const antiga = ir(`#/relatorios/${antigo.id}`);
+    const nova = ir(`#/relatorios/${novo.id}`);
+    await antiga;
+    assert.equal(app.getAttribute("aria-busy"), "true", "a superada tirou o aviso da nova");
+    await nova;
+    assert.equal(app.getAttribute("aria-busy"), null);
+  } finally {
+    [antigo.arquivo, novo.arquivo] = arquivos;
     rede.atraso = {};
   }
 });
