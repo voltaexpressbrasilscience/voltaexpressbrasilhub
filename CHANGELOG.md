@@ -1,5 +1,13 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.6] — 22/12/2026 · branch `feature/2026-12-22-teste-navegacao`
+### Corrigido
+- Falhas tratadas (C6): uma seção lenta escrevia por cima da seção aberta depois dela. Quem abria um relatório e logo clicava em Marca via o relatório de volta, com o menu marcando Marca. Agora só a última seção aberta escreve na tela.
+- Falhas tratadas (C6): um endereço de relatório com um "%" solto (por exemplo `#/relatorios/100%`) parava a navegação. Na primeira carga, a página ficava em branco. Agora aparece "Relatório não encontrado", com o link para a lista.
+- `?v=` do `main.js` sobe para 7.4.6.
+### Testes
+- Testes dos fluxos (C11): `scripts/testar_navegacao.mjs` abre as 9 seções e todos os relatórios com os dados reais, e confere o menu, o título, o foco, o erro de rede com "Tentar de novo", a seção e o relatório que não existem e os 2 erros acima. Usa só o Node 22, sem dependência e sem navegador. Ainda não roda no CI. Não mede aparência nem layout.
+
 ## [7.4.5] — 08/12/2026 · branch `feature/2026-12-08-conferir-rotas`
 ### Testes
 - Testes dos fluxos (C11): `scripts/conferir_referencias.mjs` passa a conferir também a navegação. Todo link "#/secao" da página e de `js/` precisa ter rota em `js/main.js`, toda rota precisa de uma função exportada por `js/ui.js`, e toda rota precisa de um item no menu. Só usa o Node, sem navegador, e já roda no CI.

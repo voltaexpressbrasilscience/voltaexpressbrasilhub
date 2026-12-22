@@ -1,0 +1,151 @@
+// Testa a navegação do Hub com os dados reais, sem navegador e sem dependências (só Node 22).
+// Uma página mínima de mentira faz o papel do navegador; js/main.js, js/ui.js e data/ são os de verdade.
+// Uso: node --test scripts/testar_navegacao.mjs
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { before, test } from "node:test";
+import { fileURLToPath } from "node:url";
+
+const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const pausa = (ms = 0) => new Promise((ok) => setTimeout(ok, ms));
+
+/* ---------- página de mentira ---------- */
+function elemento(extra = {}) {
+  const atributos = new Map();
+  const ouvintes = {};
+  return {
+    innerHTML: "", textContent: "", hidden: false, dataset: {}, focos: 0,
+    setAttribute: (n, v) => atributos.set(n, String(v)),
+    getAttribute: (n) => atributos.get(n) ?? null,
+    removeAttribute: (n) => atributos.delete(n),
+    addEventListener: (n, f) => (ouvintes[n] ??= []).push(f),
+    disparar: (n, e) => (ouvintes[n] ?? []).map((f) => f(e)),
+    insertAdjacentHTML(_, html) { this.innerHTML = html + this.innerHTML; },
+    querySelector: () => null,
+    focus() { this.focos++; },
+    ...extra,
+  };
+}
+const html = readFileSync(resolve(RAIZ, "index.html"), "utf8");
+const menu = [...html.matchAll(/data-rota="([^"]+)"/g)].map((m) => elemento({ dataset: { rota: m[1] } }));
+const app = elemento();
+const porId = { app };
+const pagina = elemento({
+  title: "",
+  getElementById: (id) => (porId[id] ??= elemento()),
+  querySelectorAll: (s) => (s === ".hub-tabs a" ? menu : []),
+});
+const janela = elemento({ scrollTo() {}, print() {} });
+
+/* ---------- rede de mentira: lê os arquivos do próprio repositório ---------- */
+const rede = { cair: false, atraso: {} };
+async function buscarArquivo(endereco) {
+  const caminho = String(endereco).replace(/^\.\//, "").split("?")[0];
+  const cair = rede.cair;
+  await pausa(rede.atraso[caminho] ?? 0);
+  if (cair) throw new TypeError("Failed to fetch");
+  const arquivo = resolve(RAIZ, caminho);
+  if (!existsSync(arquivo)) return { ok: false, status: 404 };
+  const texto = readFileSync(arquivo, "utf8");
+  return { ok: true, status: 200, json: async () => JSON.parse(texto), text: async () => texto };
+}
+
+const quieto = async () => { for (let i = 0; i < 200; i++) { await pausa(5); if (app.getAttribute("aria-busy") === null) return; } throw new Error("a seção não terminou de carregar"); };
+const ir = (hash) => { location.hash = hash; return Promise.all(janela.disparar("hashchange", {})); };
+const visivel = () => app.innerHTML.replace(/<(style|script)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ");
+const atual = () => menu.filter((a) => a.getAttribute("aria-current") === "page").map((a) => a.dataset.rota);
+const relatorios = JSON.parse(readFileSync(resolve(RAIZ, "data/relatorios.json"), "utf8")).itens;
+
+before(async () => {
+  Object.assign(globalThis, { document: pagina, window: janela, location: { hash: "", protocol: "https:" }, fetch: buscarArquivo });
+  console.error = () => {}; // o Hub registra no console o erro que os testes provocam
+  rede.cair = true; // a primeira carga acontece sem rede
+  await import("../js/main.js");
+  await quieto();
+});
+
+test("sem rede: avisa o erro, e o Tentar de novo busca outra vez e mostra a seção", async () => {
+  assert.match(app.innerHTML, /role="alert"/);
+  assert.match(visivel(), /Não foi possível carregar os dados desta seção/);
+  assert.match(app.innerHTML, /data-tentar-de-novo/);
+  rede.cair = false;
+  const clique = { target: { closest: (s) => (s === "[data-tentar-de-novo]" ? {} : null) } };
+  pagina.disparar("click", clique);
+  await quieto();
+  assert.doesNotMatch(app.innerHTML, /role="alert"/);
+  assert.match(visivel(), /Volta Express em números/);
+});
+
+const SECOES = { "": "visao-geral", negocios: "negocios", relatorios: "relatorios", pesquisa: "pesquisa", demonstracoes: "demonstracoes", explicacoes: "explicacoes", jornada: "jornada", marca: "marca", acervo: "acervo" };
+test("o menu tem as 9 seções testadas aqui", () => {
+  assert.deepEqual(menu.map((a) => a.dataset.rota).sort(), Object.values(SECOES).sort());
+});
+const titulos = new Set();
+for (const [hash, nome] of Object.entries(SECOES).reverse()) {
+  test(`seção ${nome}: abre com os dados reais, marca o menu e recebe o foco`, async () => {
+    const focos = app.focos;
+    await ir(`#/${hash}`);
+    assert.deepEqual(atual(), [nome]);
+    assert.match(pagina.title, /^.+ \| Hub Volta Express$/);
+    assert.ok(!titulos.has(pagina.title), "cada seção tem o seu título");
+    titulos.add(pagina.title);
+    assert.equal(app.focos, focos + 1);
+    assert.equal(app.getAttribute("aria-busy"), null);
+    assert.equal((app.innerHTML.match(/<h1[\s>]/g) ?? []).length, 1);
+    assert.doesNotMatch(app.innerHTML, /role="alert"|data-secao-inexistente/);
+    assert.doesNotMatch(visivel(), /\bundefined\b|\bNaN\b|\[object Object\]|Invalid Date/);
+  });
+}
+
+test("todo relatório da lista abre pelo próprio link", async () => {
+  assert.ok(relatorios.length > 0);
+  for (const r of relatorios) {
+    await ir(`#/relatorios/${encodeURIComponent(r.id)}`);
+    assert.doesNotMatch(app.innerHTML, /role="alert"|Relatório não encontrado/, r.id);
+    assert.ok(visivel().length > 300, `${r.id} abriu vazio`);
+  }
+});
+
+test("relatório que não existe: avisa e oferece a lista", async () => {
+  await ir("#/relatorios/nao-existe");
+  assert.match(visivel(), /Relatório não encontrado/);
+  assert.match(app.innerHTML, /href="#\/relatorios"/);
+});
+
+test("seção que não existe: avisa, sem deixar passar HTML, e mostra a Visão geral", async () => {
+  await ir(`#/${encodeURIComponent("<img src=x>")}`);
+  assert.match(app.innerHTML, /data-secao-inexistente/);
+  assert.doesNotMatch(app.innerHTML, /<img src=x>/);
+  assert.deepEqual(atual(), ["visao-geral"]);
+});
+
+test("endereço com % solto não deixa a página parada", async () => {
+  await ir("#/negocios");
+  await ir("#/relatorios/100%");
+  assert.deepEqual(atual(), ["relatorios"]);
+  assert.match(visivel(), /Relatório não encontrado/);
+});
+
+test("seção lenta: mostra o Carregando, e não escreve por cima da seção aberta depois", async () => {
+  const { carregar } = await import("../js/data.js");
+  const { itens } = await carregar("relatorios");
+  const relatorio = itens[0];
+  const arquivo = relatorio.arquivo;
+  relatorio.arquivo += "?lento"; // endereço novo: não está na memória, então a página busca de novo, devagar
+  rede.atraso[arquivo.replace(/^\.\//, "")] = 600;
+  try {
+    const antiga = ir(`#/relatorios/${relatorio.id}`);
+    await pausa(450);
+    assert.match(visivel(), /Carregando os dados desta seção/);
+    await ir("#/marca");
+    const tela = app.innerHTML;
+    await antiga;
+    assert.equal(app.innerHTML === tela, true, "a seção antiga escreveu por cima da nova");
+    assert.deepEqual(atual(), ["marca"]);
+    assert.equal(app.getAttribute("aria-busy"), null);
+  } finally {
+    relatorio.arquivo = arquivo;
+    rede.atraso = {};
+  }
+});

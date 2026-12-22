@@ -19,15 +19,23 @@ const ROTAS = {
   acervo: { nome: "acervo", titulo: "Acervo", render: secoes.acervo },
 };
 
+/** Decodifica um trecho do endereço; com um "%" solto, devolve como veio em vez de parar a página (C6). */
+function decodificar(texto) {
+  try { return decodeURIComponent(texto); } catch { return texto; }
+}
+
 /** "#/relatorios/plataforma-match" → { secao: "relatorios", id: "plataforma-match", parametros } */
 function lerHash() {
   const [caminho, consulta = ""] = location.hash.replace(/^#\/?/, "").split("?");
   const [secao = "", id = ""] = caminho.split("/");
-  return { secao, id: decodeURIComponent(id), parametros: new URLSearchParams(consulta) };
+  return { secao, id: decodificar(id), parametros: new URLSearchParams(consulta) };
 }
 
 let rotaAnterior = null;
 let navegacaoAtual = 0;
+
+/** Sinal interno: a pessoa já foi para outra seção, então esta não escreve mais na tela. */
+const SUPERADA = Symbol("navegação superada");
 
 /** Só mostra "Carregando" se demorar: em rede boa, evita o piscar da tela (H-03). */
 const ESPERA_CARREGANDO_MS = 300;
@@ -72,17 +80,22 @@ async function navegar() {
   const aviso = setTimeout(() => {
     if (minha === navegacaoAtual) mostrarCarregando(app);
   }, ESPERA_CARREGANDO_MS);
+  // As seções escrevem por aqui: a que terminar atrasada não apaga a que foi aberta depois (C6).
+  const tela = {
+    set innerHTML(html) {
+      if (minha !== navegacaoAtual) throw SUPERADA;
+      app.innerHTML = html;
+    },
+  };
   try {
-    await rota.render(app, rota.nome === "acervo" ? parametros : id);
+    await rota.render(tela, rota.nome === "acervo" ? parametros : id);
     // Endereço de seção que não existe: mostra a Visão geral, mas avisa (C6).
     if (secao && !ROTAS[secao] && minha === navegacaoAtual) {
-      let nome = secao;
-      try { nome = decodeURIComponent(secao); } catch { /* fica como veio */ }
-      nome = nome.replace(/[<>&"']/g, "").slice(0, 60);
+      const nome = decodificar(secao).replace(/[<>&"']/g, "").slice(0, 60);
       app.insertAdjacentHTML("afterbegin", `<div class="aviso" role="status" data-secao-inexistente><i class="bx bx-info-circle" aria-hidden="true"></i><div><p><strong>A seção "${nome}" não existe.</strong> Mostramos a Visão geral; use o menu acima para escolher outra seção.</p></div></div>`);
     }
   } catch (erro) {
-    console.error(erro);
+    if (erro !== SUPERADA) console.error(erro);
     if (minha === navegacaoAtual) mostrarErro(app, erro);
   } finally {
     clearTimeout(aviso);
