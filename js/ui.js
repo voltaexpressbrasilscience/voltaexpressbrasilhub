@@ -143,7 +143,7 @@ export async function relatorios(app, id) {
 
 async function lerRelatorio(app, r) {
   if (!r) {
-    app.innerHTML = `<p class="vazio">Relatório não encontrado. <a href="#/relatorios">Voltar à lista</a></p>`;
+    app.innerHTML = `<div class="aviso" role="status"><i class="bx bx-info-circle" aria-hidden="true"></i><div><p><strong>Relatório não encontrado.</strong> <a href="#/relatorios">Voltar à lista</a></p></div></div>`;
     return;
   }
   const html = await carregarTexto(r.arquivo);

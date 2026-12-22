@@ -1,5 +1,11 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.7] — 22/12/2026 · branch `feature/2026-12-22-avisos-da-navegacao`
+### Corrigido
+- Falhas tratadas (C6): `#/visao-geral` abre a Visão geral. Antes, o endereço dizia que a seção não existe, logo acima da própria Visão geral.
+- "Relatório não encontrado" usa o mesmo aviso da seção inexistente, com `role="status"`.
+- `?v=` do `main.js` sobe para 7.4.7. O teste da navegação cobre os 2 casos.
+
 ## [7.4.6] — 22/12/2026 · branch `feature/2026-12-22-teste-navegacao`
 ### Corrigido
 - Falhas tratadas (C6): uma seção lenta escrevia por cima da seção aberta depois dela. Quem abria um relatório e logo clicava em Marca via o relatório de volta, com o menu marcando Marca. Agora só a última seção aberta escreve na tela.

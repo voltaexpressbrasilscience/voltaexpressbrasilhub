@@ -111,6 +111,15 @@ test("relatório que não existe: avisa e oferece a lista", async () => {
   await ir("#/relatorios/nao-existe");
   assert.match(visivel(), /Relatório não encontrado/);
   assert.match(app.innerHTML, /href="#\/relatorios"/);
+  assert.match(app.innerHTML, /class="aviso" role="status"/);
+});
+
+test("#/visao-geral abre a Visão geral, sem dizer que a seção não existe", async () => {
+  await ir("#/marca");
+  await ir("#/visao-geral");
+  assert.deepEqual(atual(), ["visao-geral"]);
+  assert.match(visivel(), /Volta Express em números/);
+  assert.doesNotMatch(app.innerHTML, /data-secao-inexistente/);
 });
 
 test("seção que não existe: avisa, sem deixar passar HTML, e mostra a Visão geral", async () => {

@@ -28,7 +28,8 @@ function decodificar(texto) {
 function lerHash() {
   const [caminho, consulta = ""] = location.hash.replace(/^#\/?/, "").split("?");
   const [secao = "", id = ""] = caminho.split("/");
-  return { secao, id: decodificar(id), parametros: new URLSearchParams(consulta) };
+  // A Visão geral mora na raiz; quem digita o nome dela no endereço também chega lá.
+  return { secao: secao === "visao-geral" ? "" : secao, id: decodificar(id), parametros: new URLSearchParams(consulta) };
 }
 
 let rotaAnterior = null;
