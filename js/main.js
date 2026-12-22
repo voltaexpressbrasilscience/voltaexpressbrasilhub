@@ -100,7 +100,10 @@ async function navegar() {
     if (minha === navegacaoAtual) mostrarErro(app, erro);
   } finally {
     clearTimeout(aviso);
-    if (minha === navegacaoAtual) app.removeAttribute("aria-busy");
+    if (minha === navegacaoAtual) {
+      app.removeAttribute("aria-busy");
+      app.removeAttribute("data-abrindo");
+    }
   }
   if (minha !== navegacaoAtual) return;
   // Ao trocar de seção, o foco vai para o conteúdo (leitor de tela anuncia a nova página).

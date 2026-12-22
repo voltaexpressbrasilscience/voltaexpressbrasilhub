@@ -14,13 +14,18 @@
   <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" /></noscript>
 
   <link rel="stylesheet" href="./shared/tokens.css?v=7.0.0" />
-  <link rel="stylesheet" href="./style.css?v=7.4.8" />
+  <link rel="stylesheet" href="./style.css?v=7.4.9" />
 
   <link rel="apple-touch-icon" sizes="180x180" href="./public/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./public/favicon-32x32.png" />
   <link rel="manifest" href="./public/site.webmanifest" />
 
-  <script type="module" src="./js/main.js?v=7.4.8"></script>
+  <!-- Os módulos que o main.js importa: baixam juntos, e não um depois do outro -->
+  <link rel="modulepreload" href="./js/config.js" />
+  <link rel="modulepreload" href="./js/data.js" />
+  <link rel="modulepreload" href="./js/renderers.js" />
+  <link rel="modulepreload" href="./js/ui.js" />
+  <script type="module" src="./js/main.js?v=7.4.9"></script>
 </head>
 <body>
   <a class="skip-link" href="#app">Pular para o conteúdo</a>
@@ -50,7 +55,7 @@
     </nav>
   </header>
 
-  <main id="app" class="container" tabindex="-1" aria-live="polite">
+  <main id="app" class="container" data-abrindo tabindex="-1" aria-live="polite">
     <noscript>
       <div class="aviso">O Hub precisa de JavaScript para montar os relatórios a partir dos dados em <code>data/</code>. Os arquivos originais estão em <code>assets/</code> e os textos em <code>data/relatorios/</code>.</div>
     </noscript>

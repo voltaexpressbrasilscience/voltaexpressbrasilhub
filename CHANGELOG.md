@@ -1,5 +1,13 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.9] — 22/12/2026 · branch `feature/2026-12-22-abertura-do-hub`
+### Desempenho (C7)
+- O rodapé não aparece mais no alto da tela para depois ser empurrado: enquanto a seção carrega, ele espera fora da tela.
+- Os 4 módulos que o `main.js` importa baixam juntos, e não depois dele.
+- Medido só neste computador, em 4G lento simulado: o pulo da Visão geral (CLS) cai de 0,527 para 0,022, e o conteúdo principal aparece cerca de 0,3 s antes. Falta medir no ar.
+### Testes
+- Navegação: a espera do rodapé termina mesmo quando a carga falha. Peso: a lista de módulos adiantados confere com os imports.
+
 ## [7.4.8] — 22/12/2026 · branch `feature/2026-12-22-ajustes-do-hub`
 ### Corrigido
 - "Relatório não encontrado": o "Voltar à lista" vira botão, com 44 px de altura para o toque (C8).

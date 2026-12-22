@@ -49,6 +49,7 @@ const estilos = [...pagina.matchAll(/<link rel="stylesheet" href="(\.[^"]+)"/g)]
 const entrada = limpa(pagina.match(/<script type="module" src="([^"]+)"/)[1]);
 const doEstilo = estilos.flatMap((e) => [...folhas(e)]);
 const codigo = ["index.html", ...doEstilo.filter((a) => a.endsWith(".css")), ...modulos(entrada)];
+const adiantados = [...pagina.matchAll(/<link rel="modulepreload" href="([^"]+)"/g)].map((m) => m[1]);
 /** Imagens e fontes que o CSS puxa: contam na soma de toda seção, não no teto de código. */
 const puxadosPeloEstilo = doEstilo.filter((a) => !a.endsWith(".css"));
 
@@ -101,5 +102,10 @@ if (process.env.PESO_SECAO) {
     const todas = [...new Set([...imagens(pagina), ...SECOES.flatMap((s) => abertas[s].imagens), ...itens.flatMap((i) => [i.mini, i.capa]).filter(Boolean)])];
     assert.ok(todas.length > 100, "achou as imagens do acervo");
     assert.deepEqual(todas.filter((a) => kb([a]) > TETO_KB.imagem).map((a) => lista([a])), []);
+  });
+
+  test("abertura: os módulos que o main.js importa baixam juntos", () => {
+    // O endereço tem de ser igual ao do import, sem ?v=: diferente, o navegador baixaria o arquivo 2 vezes.
+    assert.deepEqual(adiantados.sort(), [...modulos(entrada)].filter((a) => a !== entrada).map((a) => `./${a}`).sort());
   });
 }

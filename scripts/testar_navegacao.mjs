@@ -60,9 +60,16 @@ const relatorios = JSON.parse(readFileSync(resolve(RAIZ, "data/relatorios.json")
 before(async () => {
   Object.assign(globalThis, { document: pagina, window: janela, location: { hash: "", protocol: "https:" }, fetch: buscarArquivo });
   console.error = () => {}; // o Hub registra no console o erro que os testes provocam
+  app.setAttribute("data-abrindo", ""); // como no index.html
   rede.cair = true; // a primeira carga acontece sem rede
   await import("../js/main.js");
   await quieto();
+});
+
+test("abertura: o rodapé espera fora da tela, e volta ao lugar mesmo se a carga falhar", () => {
+  assert.match(html, /<main id="app"[^>]* data-abrindo/);
+  assert.match(readFileSync(resolve(RAIZ, "style.css"), "utf8"), /main\[data-abrindo\], main\[aria-busy="true"\] \{ min-height: 100vh; \}/);
+  assert.equal(app.getAttribute("data-abrindo"), null);
 });
 
 test("sem rede: avisa o erro, e o Tentar de novo busca outra vez e mostra a seção", async () => {
