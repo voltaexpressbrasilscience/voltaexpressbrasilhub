@@ -6,7 +6,7 @@
 - Falhas tratadas (C6): um endereço de relatório com um "%" solto (por exemplo `#/relatorios/100%`) parava a navegação. Na primeira carga, a página ficava em branco. Agora aparece "Relatório não encontrado", com o link para a lista.
 - `?v=` do `main.js` sobe para 7.4.6.
 ### Testes
-- Testes dos fluxos (C11): `scripts/testar_navegacao.mjs` abre as 9 seções e todos os relatórios com os dados reais, e confere o menu, o título, o foco, o erro de rede com "Tentar de novo", a seção e o relatório que não existem e os 2 erros acima. Usa só o Node 22, sem dependência e sem navegador. Ainda não roda no CI. Não mede aparência nem layout.
+- Testes dos fluxos (C11): `scripts/testar_navegacao.mjs` abre as 9 seções e todos os relatórios com os dados reais, e confere o menu, o título, o foco, o erro de rede com "Tentar de novo", a seção e o relatório que não existem e os 2 erros acima. Usa só o Node 22, sem dependência e sem navegador, e roda no CI. Não mede aparência nem layout.
 
 ## [7.4.5] — 08/12/2026 · branch `feature/2026-12-08-conferir-rotas`
 ### Testes

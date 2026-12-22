@@ -23,10 +23,10 @@ Acreditamos que **um Hub em que cada número tem fonte e data** fará **as pesso
 | C3 | Fluxo principal completo (e2e no CI) | Não atende | sem teste de ponta a ponta no CI |
 | C4 | Escopo enxuto | Parcial | a seção "Fora do MVP" acima, ainda a aprovar |
 | C5 | Medição de uso | Não atende | sem medição de visitas |
-| C6 | Falhas tratadas | Parcial | "Carregando" e erro com "Tentar de novo" (7.4.0) e aviso de seção inexistente (7.4.4), checados no navegador; seção lenta não apaga a nova e endereço com "%" solto não para a página (7.4.6), com teste local; falta publicar |
+| C6 | Falhas tratadas | Parcial | "Carregando" e erro com "Tentar de novo" (7.4.0) e aviso de seção inexistente (7.4.4), checados no navegador; seção lenta não apaga a nova e endereço com "%" solto não para a página (7.4.6), com teste no CI; falta publicar |
 | C7 | Desempenho (LCP ≤ 2,5 s no ar) | Não atende | sem site no endereço novo |
 | C8 | Acessibilidade básica | Parcial | axe WCAG 2.2 AA sem violações nas 9 seções, no computador e no celular, medido local em 08/12 (7.4.3); falta rodar no CI e no endereço publicado |
 | C9 | Segurança e conformidade | Não atende | ainda há documentos internos em `docs/`; saem com o B0 |
 | C10 | Entrega confiável | Parcial | CI roda também quando mudam a página, o `js/` e o `public/` (7.4.2); `main` sem proteção |
-| C11 | Testes dos fluxos críticos | Parcial | o validador de dados, a conferência das referências locais (7.4.2) e das rotas da navegação (7.4.5), no CI; o teste que abre as 9 seções e os relatórios com os dados reais (7.4.6), ainda só local; sem teste no navegador |
+| C11 | Testes dos fluxos críticos | Parcial | o validador de dados, a conferência das referências locais (7.4.2) e das rotas da navegação (7.4.5), e o teste que abre as 9 seções e os relatórios com os dados reais (7.4.6), no CI; sem teste no navegador |
 | C12 | Documentação honesta | Parcial | README e este MVP.md revistos (esta entrega); falta publicar |
