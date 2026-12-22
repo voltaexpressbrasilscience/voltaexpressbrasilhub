@@ -1,6 +1,7 @@
-// C7 — Teto de peso do Hub: o que cada seção baixa para abrir. Sem navegador e sem dependências (só Node 22).
+// C7 — Teto de peso do Hub: o que cada seção usa, com todas as imagens que ela mostra ao abrir.
+// Sem navegador e sem dependências (só Node 22).
 // Soma o tamanho dos arquivos, sem compressão; no ar, com gzip, o texto pesa menos. Fontes e CDN ficam fora.
-// As imagens de lista têm loading="lazy", então aqui cada uma tem o seu teto, e não a soma delas.
+// As imagens de lista têm loading="lazy": quem não rola baixa menos que a soma daqui. A soma é o pior caso.
 // Passou do teto? Primeiro otimize (scripts/otimizar_midia.py). Só suba o número com o motivo no commit.
 // Uso: node --test scripts/testar_peso.mjs
 import assert from "node:assert/strict";
@@ -11,8 +12,10 @@ import { test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const TETO_KB = { codigo: 110, dadosPorSecao: 300, visaoGeral: 380, imagem: 80 };
-const SECOES = ["visaoGeral", "negocios", "relatorios", "pesquisa", "demonstracoes", "explicacoes", "jornada", "marca", "acervo"];
+const TETO_KB = { codigo: 110, dadosPorSecao: 300, imagem: 80 };
+/** Soma de cada seção: código, dados e imagens. O valor de 22/12/2026 com pouca folga; as galerias ainda podem emagrecer. */
+const TETO_DA_SECAO_KB = { visaoGeral: 380, negocios: 660, relatorios: 150, pesquisa: 150, demonstracoes: 1470, explicacoes: 150, jornada: 150, marca: 1330, acervo: 985 };
+const SECOES = Object.keys(TETO_DA_SECAO_KB);
 
 const limpa = (ref) => decodeURI(ref.replace(/^\.\//, "").split(/[?#]/)[0]);
 const kb = (arquivos) => [...new Set(arquivos)].reduce((s, a) => s + statSync(resolve(RAIZ, a)).size / 1024, 0);
@@ -24,14 +27,26 @@ function modulos(arquivo, vistos = new Set()) {
   if (vistos.has(arquivo)) return vistos;
   vistos.add(arquivo);
   const texto = readFileSync(resolve(RAIZ, arquivo), "utf8");
-  for (const m of texto.matchAll(/^\s*(?:import|export)\b[^;"']*?\bfrom\s*["'](\.[^"']+)["']/gm)) modulos(new URL(m[1], `http://x/${arquivo}`).pathname.slice(1), vistos);
+  for (const m of texto.matchAll(/^\s*(?:import\s*|(?:import|export)\b[^;"']*?\bfrom\s*)["'](\.[^"']+)["']/gm)) modulos(new URL(m[1], `http://x/${arquivo}`).pathname.slice(1), vistos);
+  return vistos;
+}
+
+/** A folha de estilo e tudo o que ela puxa: @import, fundo e fonte locais. */
+function folhas(arquivo, vistos = new Set()) {
+  if (vistos.has(arquivo)) return vistos;
+  vistos.add(arquivo);
+  if (!arquivo.endsWith(".css")) return vistos;
+  const texto = readFileSync(resolve(RAIZ, arquivo), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  for (const m of texto.matchAll(/(?:@import\s+(?=["'])|url\(\s*)["']?([^"')\s;]+)/g)) {
+    if (!/^(?:https?:|data:|\/\/|#)/.test(m[1])) folhas(limpa(new URL(m[1], `http://x/${arquivo}`).pathname.slice(1)), vistos);
+  }
   return vistos;
 }
 
 const pagina = readFileSync(resolve(RAIZ, "index.html"), "utf8");
 const estilos = [...pagina.matchAll(/<link rel="stylesheet" href="(\.[^"]+)"/g)].map((m) => limpa(m[1]));
 const entrada = limpa(pagina.match(/<script type="module" src="([^"]+)"/)[1]);
-const codigo = ["index.html", ...estilos, ...modulos(entrada)];
+const codigo = ["index.html", ...estilos.flatMap((e) => [...folhas(e)]), ...modulos(entrada)];
 
 /** Desenha a seção com os dados reais e anota o que ela pediu à rede e as imagens que mostrou. */
 async function abrir(secao) {
@@ -70,10 +85,12 @@ if (process.env.PESO_SECAO) {
     });
   }
 
-  test(`abertura da Visão geral, a primeira tela: até ${TETO_KB.visaoGeral} KB`, () => {
-    const tudo = [...codigo, ...imagens(pagina), ...abertas.visaoGeral.dados, ...abertas.visaoGeral.imagens];
-    assert.ok(kb(tudo) <= TETO_KB.visaoGeral, `${kb(tudo).toFixed(0)} KB: ${lista(tudo)}`);
-  });
+  for (const [secao, teto] of Object.entries(TETO_DA_SECAO_KB)) {
+    test(`soma de ${secao}, com todas as imagens: até ${teto} KB`, () => {
+      const tudo = [...codigo, ...imagens(pagina), ...abertas[secao].dados, ...abertas[secao].imagens];
+      assert.ok(kb(tudo) <= teto, `${kb(tudo).toFixed(0)} KB em ${new Set(tudo).size} arquivos; os maiores: ${lista([...new Set(tudo)].sort((a, b) => kb([b]) - kb([a])).slice(0, 8))}`);
+    });
+  }
 
   test(`cada imagem de lista: até ${TETO_KB.imagem} KB`, () => {
     const { itens } = JSON.parse(readFileSync(resolve(RAIZ, "data/conteudo.json"), "utf8"));
