@@ -1,5 +1,12 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.10] — 23/12/2026 · branch `feature/2026-12-23-aviso-e-peso`
+### Corrigido
+- Nas páginas que só têm um aviso (erro de rede, relatório que não existe), o rodapé não sobe mais no fim da carga.
+### Testes
+- O teste de peso conta também `import("…")` sem `await`, e os leitores de JS e CSS dele têm exemplos próprios.
+- `?v=` do `main.js` e do `style.css` sobe para 7.4.10.
+
 ## [7.4.9] — 22/12/2026 · branch `feature/2026-12-22-abertura-do-hub`
 ### Desempenho (C7)
 - O rodapé não aparece mais no alto da tela para depois ser empurrado: enquanto a seção carrega, ele espera fora da tela.

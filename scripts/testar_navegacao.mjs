@@ -69,6 +69,8 @@ before(async () => {
 test("abertura: o rodapé espera fora da tela, e volta ao lugar mesmo se a carga falhar", () => {
   assert.match(html, /<main id="app"[^>]* data-abrindo/);
   assert.match(readFileSync(resolve(RAIZ, "style.css"), "utf8"), /main\[data-abrindo\], main\[aria-busy="true"\] \{ min-height: 100vh; \}/);
+  // Aviso sozinho: mesma altura. Em regra própria, porque um navegador sem :has() descartaria a lista inteira.
+  assert.match(readFileSync(resolve(RAIZ, "style.css"), "utf8"), /^main:has\(> \.aviso:only-child\) \{ min-height: 100vh; \}/m);
   assert.equal(app.getAttribute("data-abrindo"), null);
 });
 

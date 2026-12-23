@@ -22,13 +22,30 @@ const kb = (arquivos) => [...new Set(arquivos)].reduce((s, a) => s + statSync(re
 const lista = (arquivos) => [...new Set(arquivos)].map((a) => `${a} ${kb([a]).toFixed(0)} KB`).join(", ");
 const imagens = (html) => [...html.matchAll(/<img\b[^>]*?\ssrc="([^"]+)"/g)].map((m) => m[1]).filter((s) => !/^(?:https?:|data:|\/\/)/.test(s)).map(limpa);
 
-/** O módulo e tudo o que ele importa, inclusive com await import("…") (a mais, se for só depois de um clique), com os caminhos a partir da raiz. */
+/** Os caminhos que um texto de JS importa: import, export … from e import("…"), com ou sem await. Comentário e algo.import("…") não contam. */
+function importados(js) {
+  const texto = js.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+  const fixos = texto.matchAll(/^\s*(?:import\s*|(?:import|export)\b[^;"']*?\bfrom\s*)["'](\.[^"']+)["']/gm);
+  const naHora = texto.matchAll(/(?<![.\w$])import\(\s*["'`](\.[^"'`$]+)["'`]/g);
+  return [...fixos, ...naHora].map((m) => m[1]);
+}
+
+/** O módulo e tudo o que ele importa (a mais, se um import("…") for só depois de um clique), com os caminhos a partir da raiz. */
 function modulos(arquivo, vistos = new Set()) {
   if (vistos.has(arquivo)) return vistos;
   vistos.add(arquivo);
   const texto = readFileSync(resolve(RAIZ, arquivo), "utf8");
-  for (const m of texto.matchAll(/^(?:\s*(?:import\s*|(?:import|export)\b[^;"']*?\bfrom\s*)|.*\bawait\s+import\(\s*)["'](\.[^"']+)["']/gm)) modulos(new URL(m[1], `http://x/${arquivo}`).pathname.slice(1), vistos);
+  for (const i of importados(texto)) modulos(new URL(i, `http://x/${arquivo}`).pathname.slice(1), vistos);
   return vistos;
+}
+
+/** Os endereços que um texto de CSS puxa: @import, url() e image-set(). Comentário não conta. */
+function puxados(css) {
+  const texto = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  const refs = [...texto.matchAll(/(?:@import\s+(?=["'])|url\(\s*)["']?([^"')\s;]+)/g)].map((m) => m[1]);
+  // image-set("a.webp" 1x, "b.webp" 2x), sem url(): conta todas, o pior caso. O type("image/webp") não é arquivo.
+  for (const m of texto.matchAll(/image-set\(((?:[^()]|\([^()]*\))*)\)/g)) refs.push(...[...m[1].replace(/(?:url|type)\([^()]*\)/g, "").matchAll(/["']([^"']+)["']/g)].map((r) => r[1]));
+  return refs;
 }
 
 /** A folha de estilo e tudo o que ela puxa: @import, fundo e fonte locais. */
@@ -36,11 +53,7 @@ function folhas(arquivo, vistos = new Set()) {
   if (vistos.has(arquivo)) return vistos;
   vistos.add(arquivo);
   if (!arquivo.endsWith(".css")) return vistos;
-  const texto = readFileSync(resolve(RAIZ, arquivo), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-  const refs = [...texto.matchAll(/(?:@import\s+(?=["'])|url\(\s*)["']?([^"')\s;]+)/g)].map((m) => m[1]);
-  // image-set("a.webp" 1x, "b.webp" 2x), sem url(): conta todas, o pior caso. O type("image/webp") não é arquivo.
-  for (const m of texto.matchAll(/image-set\(((?:[^()]|\([^()]*\))*)\)/g)) refs.push(...[...m[1].replace(/(?:url|type)\([^()]*\)/g, "").matchAll(/["']([^"']+)["']/g)].map((r) => r[1]));
-  for (const r of refs) if (!/^(?:https?:|data:|\/\/|#)/.test(r)) folhas(limpa(new URL(r, `http://x/${arquivo}`).pathname.slice(1)), vistos);
+  for (const r of puxados(readFileSync(resolve(RAIZ, arquivo), "utf8"))) if (!/^(?:https?:|data:|\/\/|#)/.test(r)) folhas(limpa(new URL(r, `http://x/${arquivo}`).pathname.slice(1)), vistos);
   return vistos;
 }
 
@@ -102,6 +115,21 @@ if (process.env.PESO_SECAO) {
     const todas = [...new Set([...imagens(pagina), ...SECOES.flatMap((s) => abertas[s].imagens), ...itens.flatMap((i) => [i.mini, i.capa]).filter(Boolean)])];
     assert.ok(todas.length > 100, "achou as imagens do acervo");
     assert.deepEqual(todas.filter((a) => kb([a]) > TETO_KB.imagem).map((a) => lista([a])), []);
+  });
+
+  // Hoje o Hub não usa import("…") nem image-set(): sem estes exemplos, o leitor poderia quebrar sem ninguém ver.
+  test("leitor do JS: acha todo import, com ou sem await", () => {
+    const js = [
+      'import "./a.js";', 'import { b } from "./b.js";', 'import {\n  c,\n} from "./c.js";', 'export * from "./d.js";',
+      'const e = await import("./e.js");', 'botao.onclick = () => import("./f.js");', 'await Promise.all([import("./g.js"), import(\n  `./h.js`)]);',
+      '// import("./nao1.js")', '/* import "./nao2.js"; */', 'algo.import("./nao3.js");', 'import x from "https://fora.test/nao4.js";',
+    ].join("\n");
+    assert.deepEqual(importados(js).sort(), ["a", "b", "c", "d", "e", "f", "g", "h"].map((n) => `./${n}.js`));
+  });
+
+  test("leitor do CSS: acha @import, url() e image-set()", () => {
+    const css = '@import "a.css"; @import url(b.css); i { background: url("c.webp"); } /* url(nao.webp) */ b { background: image-set("d.webp" type("image/webp") 1x, url(e.webp) 2x, "f.webp" 3x); }';
+    assert.deepEqual(puxados(css).sort(), ["a.css", "b.css", "c.webp", "d.webp", "e.webp", "f.webp"]);
   });
 
   test("abertura: os módulos que o main.js importa baixam juntos", () => {
