@@ -1,5 +1,11 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.11] — 23/12/2026 · branch `feature/2026-12-23-aba-a-vista`
+### Corrigido
+- No celular e no tablet, a aba da seção aberta fica à vista. Antes, em Marca e Acervo, ela ficava fora da tela.
+### Testes
+- Navegação: a aba ativa vai para o meio da faixa. `?v=` do `main.js` e do `style.css` sobe para 7.4.11.
+
 ## [7.4.10] — 23/12/2026 · branch `feature/2026-12-23-aviso-e-peso`
 ### Corrigido
 - Nas páginas que só têm um aviso (erro de rede, relatório que não existe), o rodapé não sobe mais no fim da carga.

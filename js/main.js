@@ -60,6 +60,15 @@ function mostrarErro(app, erro) {
     </div></div>`;
 }
 
+/** No celular, a faixa de abas é mais larga que a tela: leva a aba ativa para o meio, sem mexer na rolagem da página. */
+function mostrarAbaAtiva() {
+  const faixa = document.querySelector(".hub-tabs");
+  const aba = [...document.querySelectorAll(".hub-tabs a")].find((a) => a.getAttribute("aria-current") === "page");
+  if (!faixa || !aba) return;
+  const f = faixa.getBoundingClientRect(), a = aba.getBoundingClientRect();
+  faixa.scrollLeft += a.left + a.width / 2 - (f.left + f.width / 2);
+}
+
 async function navegar() {
   const app = document.getElementById("app");
   const { secao, id, parametros } = lerHash();
@@ -72,6 +81,7 @@ async function navegar() {
     if (a.dataset.rota === rota.nome) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
+  if (mudouDeSecao) mostrarAbaAtiva();
   document.title = `${rota.titulo} | Hub Volta Express`;
 
   // H-03: "carregando" enquanto os dados chegam, erro com "Tentar de novo", e uma navegação

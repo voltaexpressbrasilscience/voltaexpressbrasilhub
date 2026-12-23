@@ -28,12 +28,15 @@ function elemento(extra = {}) {
   };
 }
 const html = readFileSync(resolve(RAIZ, "index.html"), "utf8");
-const menu = [...html.matchAll(/data-rota="([^"]+)"/g)].map((m) => elemento({ dataset: { rota: m[1] } }));
+const menu = [...html.matchAll(/data-rota="([^"]+)"/g)].map((m, i) => elemento({ dataset: { rota: m[1] }, getBoundingClientRect: () => ({ left: i * 100 - faixa.scrollLeft, width: 100 }) }));
+/** A faixa de abas num celular: 300 px à vista, 100 px por aba. */
+const faixa = elemento({ scrollLeft: 0, getBoundingClientRect: () => ({ left: 0, width: 300 }) });
 const app = elemento();
 const porId = { app };
 const pagina = elemento({
   title: "",
   getElementById: (id) => (porId[id] ??= elemento()),
+  querySelector: (s) => (s === ".hub-tabs" ? faixa : null),
   querySelectorAll: (s) => (s === ".hub-tabs a" ? menu : []),
 });
 const janela = elemento({ scrollTo() {}, print() {} });
@@ -186,4 +189,11 @@ test("seção superada termina antes: a nova continua marcada como carregando", 
     [antigo.arquivo, novo.arquivo] = arquivos;
     rede.atraso = {};
   }
+});
+
+test("faixa de abas: a aba da seção aberta vai para o meio da faixa", async () => {
+  await ir("#/marca");
+  const aba = menu.find((a) => a.dataset.rota === "marca").getBoundingClientRect();
+  assert.equal(aba.left + aba.width / 2, 150);
+  await ir("#/");
 });
