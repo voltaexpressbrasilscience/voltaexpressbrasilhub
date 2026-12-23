@@ -28,7 +28,8 @@ function elemento(extra = {}) {
   };
 }
 const html = readFileSync(resolve(RAIZ, "index.html"), "utf8");
-const menu = [...html.matchAll(/data-rota="([^"]+)"/g)].map((m, i) => elemento({ dataset: { rota: m[1] }, getBoundingClientRect: () => ({ left: i * 100 - faixa.scrollLeft, width: 100 }) }));
+const abas = { largura: 100, mudou: null };
+const menu = [...html.matchAll(/data-rota="([^"]+)"/g)].map((m, i) => elemento({ dataset: { rota: m[1] }, getBoundingClientRect: () => ({ left: i * abas.largura - faixa.scrollLeft, width: abas.largura }) }));
 /** A faixa de abas num celular: 300 px à vista, 100 px por aba. */
 const faixa = elemento({ scrollLeft: 0, getBoundingClientRect: () => ({ left: 0, width: 300 }) });
 const app = elemento();
@@ -36,10 +37,11 @@ const porId = { app };
 const pagina = elemento({
   title: "",
   getElementById: (id) => (porId[id] ??= elemento()),
-  querySelector: (s) => (s === ".hub-tabs" ? faixa : null),
+  querySelector: (s) => (s === ".hub-tabs" ? faixa : s === ".hub-tabs ul" ? abas : null),
   querySelectorAll: (s) => (s === ".hub-tabs a" ? menu : []),
 });
-const janela = elemento({ scrollTo() {}, print() {} });
+class ObservadorDeTamanho { constructor(aviso) { this.aviso = aviso; } observe(alvo) { alvo.mudou = this.aviso; } }
+const janela = elemento({ scrollTo() {}, print() {}, ResizeObserver: ObservadorDeTamanho });
 
 /* ---------- rede de mentira: lê os arquivos do próprio repositório ---------- */
 const rede = { cair: false, atraso: {} };
@@ -61,7 +63,7 @@ const atual = () => menu.filter((a) => a.getAttribute("aria-current") === "page"
 const relatorios = JSON.parse(readFileSync(resolve(RAIZ, "data/relatorios.json"), "utf8")).itens;
 
 before(async () => {
-  Object.assign(globalThis, { document: pagina, window: janela, location: { hash: "", protocol: "https:" }, fetch: buscarArquivo });
+  Object.assign(globalThis, { document: pagina, window: janela, ResizeObserver: ObservadorDeTamanho, location: { hash: "", protocol: "https:" }, fetch: buscarArquivo });
   console.error = () => {}; // o Hub registra no console o erro que os testes provocam
   app.setAttribute("data-abrindo", ""); // como no index.html
   rede.cair = true; // a primeira carga acontece sem rede
@@ -193,7 +195,11 @@ test("seção superada termina antes: a nova continua marcada como carregando", 
 
 test("faixa de abas: a aba da seção aberta vai para o meio da faixa", async () => {
   await ir("#/marca");
-  const aba = menu.find((a) => a.dataset.rota === "marca").getBoundingClientRect();
-  assert.equal(aba.left + aba.width / 2, 150);
+  const meio = () => { const aba = menu.find((a) => a.dataset.rota === "marca").getBoundingClientRect(); return aba.left + aba.width / 2; };
+  assert.equal(meio(), 150);
+  abas.largura = 110; // a fonte chegou depois e alargou as abas
+  abas.mudou();
+  assert.equal(meio(), 150);
+  abas.largura = 100;
   await ir("#/");
 });

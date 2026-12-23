@@ -2,9 +2,9 @@
 
 ## [7.4.11] — 23/12/2026 · branch `feature/2026-12-23-aba-a-vista`
 ### Corrigido
-- No celular e no tablet, a aba da seção aberta fica à vista. Antes, em Marca e Acervo, ela ficava fora da tela.
+- No celular e no tablet, a aba da seção aberta fica à vista. Antes, em Marca e Acervo, ela ficava fora da tela. Continua à vista quando a fonte e os ícones chegam depois e alargam as abas.
 ### Testes
-- Navegação: a aba ativa vai para o meio da faixa. `?v=` do `main.js` e do `style.css` sobe para 7.4.11.
+- Navegação: a aba ativa vai para o meio da faixa, e volta para lá se as abas mudarem de largura. `?v=` do `main.js` e do `style.css` sobe para 7.4.11.
 
 ## [7.4.10] — 23/12/2026 · branch `feature/2026-12-23-aviso-e-peso`
 ### Corrigido
