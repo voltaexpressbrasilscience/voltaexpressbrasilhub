@@ -203,3 +203,9 @@ test("faixa de abas: a aba da seção aberta vai para o meio da faixa", async ()
   abas.largura = 100;
   await ir("#/");
 });
+
+// O cartão esconde o que passa da borda: a 320 px, uma palavra comprida no título saía cortada.
+test("cartão: o título quebra palavra comprida", () => {
+  const css = readFileSync(resolve(RAIZ, "style.css"), "utf8");
+  assert.match(css.match(/\.peca-info strong\s*{([^}]*)}/)?.[1] ?? "", /overflow-wrap:\s*anywhere/);
+});

@@ -1,5 +1,11 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.14] — 24/12/2026 · branch `feature/2026-12-24-toque-e-largura`
+### Corrigido
+- Em celular de 320 px, uma palavra comprida no título de um cartão ("transportadora", "desenvolvimento") saía cortada. Agora ela quebra a linha.
+### Testes
+- Navegação: o título do cartão quebra palavra comprida. `?v=` do `style.css` sobe para 7.4.14.
+
 ## [7.4.13] — 24/12/2026 · branch `feature/2026-12-24-fonte-sem-pulo`
 ### Corrigido
 - A letra de reserva dos títulos ganha a sua própria medida, igual à da landing. O maior pulo medido com a fonte atrasada fica em 0,030.

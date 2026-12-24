@@ -245,7 +245,7 @@ details.dados summary { cursor: pointer; color: var(--color-primary); font-weigh
 .peca-img .bx { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2.4rem; color: var(--color-text-soft); }
 .peca-img .play { position: absolute; right: 8px; bottom: 8px; background: #0f172a; color: #fff; border-radius: var(--radius-pill); padding: 0.15rem 0.55rem; font-size: 0.78rem; font-weight: 600; }
 .peca-info { padding: 0.6rem 0.75rem 0.75rem; }
-.peca-info strong { display: block; font-size: 0.9rem; line-height: 1.3; }
+.peca-info strong { display: block; font-size: 0.9rem; line-height: 1.3; overflow-wrap: anywhere; hyphens: auto; } /* o cartão corta o que passa da borda */
 .peca-info span { font-size: 0.78rem; color: var(--color-text-soft); }
 .galeria-grande { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 
