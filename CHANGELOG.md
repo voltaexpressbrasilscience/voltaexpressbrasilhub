@@ -1,5 +1,11 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.12] — 24/12/2026 · branch `feature/2026-12-24-fonte-sem-pulo`
+### Corrigido
+- A página não pula mais quando a fonte Poppins chega. A letra de reserva (Arial ou Roboto, do próprio aparelho) passa a ocupar o mesmo espaço dela, sem baixar nada. Medida local, com a fonte atrasada de propósito: no tablet, a Pesquisa cai de 0,366 para 0,004, e o Acervo de 0,325 para 0 (o recomendado é até 0,1). Resolve também o cabeçalho que se ajustava a 320 px.
+### Testes
+- `scripts/testar_fonte.mjs`: a letra de reserva existe, vem do aparelho e está logo depois da Poppins. `?v=` do `tokens.css` sobe para 7.4.12. O mesmo bloco vale na landing.
+
 ## [7.4.11] — 23/12/2026 · branch `feature/2026-12-23-aba-a-vista`
 ### Corrigido
 - No celular e no tablet, a aba da seção aberta fica à vista. Antes, em Marca e Acervo, ela ficava fora da tela. Continua à vista quando a fonte e os ícones chegam depois e alargam as abas.
