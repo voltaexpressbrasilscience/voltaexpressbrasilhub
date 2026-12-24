@@ -1,5 +1,11 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.13] — 24/12/2026 · branch `feature/2026-12-24-fonte-sem-pulo`
+### Corrigido
+- A letra de reserva dos títulos ganha a sua própria medida, igual à da landing. O maior pulo medido com a fonte atrasada fica em 0,030.
+### Testes
+- `scripts/testar_fonte.mjs` acusa também uma medida trocada. `?v=` do `tokens.css` sobe para 7.4.13.
+
 ## [7.4.12] — 24/12/2026 · branch `feature/2026-12-24-fonte-sem-pulo`
 ### Corrigido
 - A página não pula mais quando a fonte Poppins chega. A letra de reserva (Arial ou Roboto, do próprio aparelho) passa a ocupar o mesmo espaço dela, sem baixar nada. Medida local, com a fonte atrasada de propósito: no tablet, a Pesquisa cai de 0,366 para 0,004, e o Acervo de 0,325 para 0 (o recomendado é até 0,1). Resolve também o cabeçalho que se ajustava a 320 px.
