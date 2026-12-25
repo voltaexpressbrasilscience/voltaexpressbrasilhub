@@ -31,4 +31,4 @@ Acreditamos que **um Hub em que cada número tem fonte e data** fará **as pesso
 | C11 | Testes dos fluxos críticos | Parcial | o validador de dados, a conferência das referências locais (7.4.2) e das rotas da navegação (7.4.5), no CI; o teste que abre as 9 seções e os relatórios com os dados reais (7.4.6), ainda só local; sem teste no navegador |
 | C12 | Documentação honesta | Parcial | README e este MVP.md revistos (esta entrega); falta publicar |
 
-**C7, medido só local:** há teto de peso da abertura e de cada seção, e a página não pula na abertura nem quando a fonte chega (7.4.9 a 7.4.13).
+**C7, medido só local:** há teto de peso da abertura e de cada seção, o rodapé não empurra mais a abertura (7.4.9: CLS da Visão geral de 0,527 para 0,022) e a troca da fonte quase não move a página (7.4.12 e 7.4.13: CLS da Pesquisa, a 768 px, de 0,366 para 0,004).
