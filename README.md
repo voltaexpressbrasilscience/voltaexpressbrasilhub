@@ -20,15 +20,27 @@ Site estático, sem build, com os dados gerados por script e validados por JSON 
 Se os dados de uma seção demoram, o Hub mostra "Carregando". Se falham, mostra o motivo e um botão "Tentar de novo".
 
 ## Como rodar
-Precisa do Python 3.10 ou mais novo.
+Precisa do Node 22. Não há nada para instalar.
 
 ```bash
-python scripts/servir.py    # abre o Hub localmente
+node scripts/servir.mjs    # abre em http://localhost:5502 (Ctrl+C para)
 ```
+
+Quem tem o Python 3.10 ou mais novo também pode usar `python scripts/servir.py`, em http://localhost:8080.
 
 Abrir o `index.html` direto (`file://`) não funciona: o navegador bloqueia a leitura dos JSON.
 
+## Como testar
+```bash
+node scripts/conferir_referencias.mjs    # os arquivos citados pela página existem
+node --test scripts/testar_*.mjs         # navegação, fonte, peso e servidor local
+```
+
+O site não tem build: os arquivos são publicados como estão.
+
 ## Atualizar e validar os dados
+Só esta parte precisa do Python 3.10 ou mais novo.
+
 ```bash
 pip install -r scripts/requirements.txt
 python scripts/gerar_tudo.py       # gera o catálogo, a jornada, os relatórios e a pesquisa, e valida
@@ -40,13 +52,21 @@ Os geradores leem os repositórios vizinhos (plataforma e landing) clonados na m
 **Regra de dados:** nada de dado pessoal nem documento interno no repositório. As pastas privadas ficam na lista `PRIVADO` de `scripts/comum.py`, e o CI barra o PR que as inclua. A pesquisa só aparece em agregado: grupos com menos de 3 respostas viram "Outros" e o local vai só até a UF.
 
 ## Como contribuir
-- `main` é a produção, publicada pelo GitHub Pages.
+- `main` é a versão de produção (ver Hospedagem).
 - Cada tarefa tem uma branch `feature/AAAA-MM-DD-assunto`, que vira PR com o CI verde.
 - Registre cada versão no [CHANGELOG](CHANGELOG.md).
+
+## Hospedagem
+O GitHub Pages publica a `main` em https://voltaexpressbrasilscience.github.io/voltaexpressbrasilhub/.
 
 ## Documentação
 - [MVP e critérios](docs/MVP.md)
 - [Histórico de versões](CHANGELOG.md)
+
+Os documentos com o aviso "Registro histórico" no topo não valem como estado atual.
+
+## Licença
+Este repositório ainda não tem arquivo de licença.
 
 ## Projetos relacionados
 - [Plataforma](https://github.com/voltaexpressbrasilscience/voltaexpressbrasil)

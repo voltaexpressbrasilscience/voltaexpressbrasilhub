@@ -1,5 +1,8 @@
 # Plano de Ação — Hub Volta Express Brasil
 
+> **Registro histórico.** Plano da v7, de 27/10/2026. O estado atual está em [MVP.md](MVP.md).
+
+
 Legenda: ✅ feito · 🔄 com você (manual) · ⬜ a fazer. Atualizado em 27/10/2026.
 
 ## B0 — Proteção de dados (prioridade máxima)

@@ -11,7 +11,7 @@
 pip install -r scripts/requirements.txt
 python scripts/gerar_tudo.py       # regenera catálogo, jornada, pesquisa e relatórios (lê os outros repositórios em C:\veb)
 python scripts/validar_dados.py    # schemas (JSON Schema draft-07), arquivos citados, nada privado, pesquisa sem dado pessoal
-python scripts/servir.py           # servidor local
+node scripts/servir.mjs            # servidor local, sem Python (ou python scripts/servir.py)
 ```
 Antes de cada merge, rode `validar_dados.py`. O CI (`.github/workflows/validar-dados.yml`) roda o mesmo.
 

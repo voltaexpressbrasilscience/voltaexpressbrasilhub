@@ -1,5 +1,8 @@
 # Relatório — Hub Volta Express Brasil
 
+> **Registro histórico.** Relatório da v7.0, de 27/10/2026. O estado atual está em [MVP.md](MVP.md).
+
+
 > Atualizado em 27/10/2026, versão 7.0 (branch `features/dashboard-inteligente-v1`). O Hub deixa de ser um navegador de arquivos e passa a ser uma central de evidências: relatórios, pesquisa, demonstrações, explicações, jornada e marca, com cada número ligado a uma fonte e uma data.
 
 ## 1. Objetivo

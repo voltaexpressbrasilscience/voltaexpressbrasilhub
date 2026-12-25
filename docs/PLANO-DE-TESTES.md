@@ -1,5 +1,8 @@
 # Plano de testes — Hub v7
 
+> **Registro histórico.** Roteiro da v7: a pasta, a branch e os números mudaram. Para abrir e testar hoje, veja o [README](../README.md).
+
+
 ## 1. Rodar localmente
 ```bash
 cd /c/veb/voltaexpressbrasil-hub

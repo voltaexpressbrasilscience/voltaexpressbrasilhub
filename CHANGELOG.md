@@ -1,5 +1,13 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.15] — 25/12/2026 · branch `feature/2026-12-25-readme-confere`
+### Adicionado
+- `scripts/servir.mjs` abre o Hub no computador só com o Node, em http://localhost:5502. O `servir.py` continua valendo.
+### Documentação
+- README com os comandos conferidos, a hospedagem e a situação da licença. Documentos antigos ganham o aviso "Registro histórico".
+### Testes
+- `scripts/testar_servir.mjs`: a página e os módulos abrem com o tipo certo, e nada fora da pasta é servido. Nenhum `?v=` muda: o site é o mesmo.
+
 ## [7.4.14] — 24/12/2026 · branch `feature/2026-12-24-toque-e-largura`
 ### Corrigido
 - Em celular de 320 px, uma palavra comprida no título de um cartão ("transportadora", "desenvolvimento") saía cortada. Agora ela quebra a linha.

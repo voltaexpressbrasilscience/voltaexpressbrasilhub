@@ -1,5 +1,8 @@
 # Status e caminho até o MVP — Hub Volta Express Brasil
 
+> **Registro histórico.** Retrato de novembro de 2026. O estado atual está em [MVP.md](MVP.md).
+
+
 > Atualizado em 10/11/2026. Fonte: `docs/PLANO-DE-ACAO.md`, `docs/B0-PROTECAO-DE-DADOS.md`, `docs/DECISOES.md`, `CHANGELOG.md` e o estado do repositório.
 > **MVP** aqui é: um Hub público sem nenhum dado interno no repositório nem no histórico, com o acervo histórico curado e pelo menos a North Star alimentada por dados reais da plataforma.
 
