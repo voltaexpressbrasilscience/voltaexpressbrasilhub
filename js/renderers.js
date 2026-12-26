@@ -65,8 +65,9 @@ export function comparacao(indicadores) {
     </li>`).join("")}</ul>`;
 }
 
-export function tabela(colunas, linhas) {
-  return `<div class="tabela-wrap"><table class="tabela">
+/** `nome` identifica a tabela para o leitor de tela. A área recebe foco: no celular, ela rola de lado e o teclado precisa alcançar o fim. */
+export function tabela(colunas, linhas, nome = "Dados em tabela") {
+  return `<div class="tabela-wrap" role="region" tabindex="0" aria-label="${esc(nome)}"><table class="tabela">
     <thead><tr>${colunas.map((c) => `<th class="${c.num ? "num" : ""}" scope="col">${esc(c.titulo)}</th>`).join("")}</tr></thead>
     <tbody>${linhas.map((l) => `<tr>${colunas.map((c) => `<td class="${c.num ? "num" : ""}">${c.html ? l[c.chave] : esc(l[c.chave])}</td>`).join("")}</tr>`).join("")}</tbody>
   </table></div>`;
@@ -89,7 +90,7 @@ export function barrasHorizontais(dados, { total, titulo, cor = "var(--color-pri
   return `<figure class="barras-fig">
     <ul class="barras" aria-label="${esc(titulo || "Gráfico de barras")}">${linhas}</ul>
     <details class="dados"><summary>Ver dados em tabela</summary>
-      ${tabela([{ titulo: "Categoria", chave: "rotulo" }, { titulo: "Valor", chave: "valor", num: true }, ...(comPct ? [{ titulo: "%", chave: "pct", num: true }] : [])], dados.map((d) => ({ rotulo: d.rotulo, valor: num(d.valor, 1), pct: comPct ? `${pct(d.valor, soma)}%` : "" })))}
+      ${tabela([{ titulo: "Categoria", chave: "rotulo" }, { titulo: "Valor", chave: "valor", num: true }, ...(comPct ? [{ titulo: "%", chave: "pct", num: true }] : [])], dados.map((d) => ({ rotulo: d.rotulo, valor: num(d.valor, 1), pct: comPct ? `${pct(d.valor, soma)}%` : "" })), titulo)}
     </details>
   </figure>`;
 }
@@ -117,7 +118,10 @@ export function colunasEmpilhadas(periodos, series, { titulo } = {}) {
       return `<rect x="${x}" y="${y1}" width="${w}" height="${h}" fill="${sr.cor}"><title>${esc(sr.nome)} · ${data(p)}: ${v}</title></rect>`;
     }).join("");
     const mostraRotulo = i === 0 || p.endsWith("-01") || i === periodos.length - 1;
-    const rotulo = mostraRotulo ? `<text class="eixo" x="${x + w / 2}" y="${base + 16}" text-anchor="middle">${data(p)}</text>` : "";
+    // O primeiro e o último ficam alinhados pela borda: no celular a letra é maior e sairia do cartão.
+    const [xr, ancora] = i === 0 ? [x, "start"] : i === periodos.length - 1 ? [x + w, "end"] : [x + w / 2, "middle"];
+    // No meio, só o ano, na coluna de janeiro.
+    const rotulo = mostraRotulo ? `<text class="eixo eixo-x" x="${xr}" y="${base + 16}" text-anchor="${ancora}">${ancora === "middle" ? p.slice(0, 4) : data(p)}</text>` : "";
     return blocos + rotulo;
   }).join("");
   const legenda = series.map((s) => `<span><i style="background:${s.cor}"></i>${esc(s.nome)}</span>`).join("");
@@ -126,7 +130,7 @@ export function colunasEmpilhadas(periodos, series, { titulo } = {}) {
     <svg class="grafico" viewBox="0 0 ${L} ${H}" role="img" aria-label="${esc(titulo || "Gráfico de colunas")}">${grade}${colunas}</svg>
     <div class="legenda">${legenda}</div>
     <details class="dados"><summary>Ver dados em tabela (meses com commits)</summary>
-      ${tabela([{ titulo: "Mês", chave: "mes" }, ...series.map((s) => ({ titulo: s.nome, chave: s.nome, num: true })), { titulo: "Total", chave: "total", num: true }], linhas)}
+      ${tabela([{ titulo: "Mês", chave: "mes" }, ...series.map((s) => ({ titulo: s.nome, chave: s.nome, num: true })), { titulo: "Total", chave: "total", num: true }], linhas, titulo)}
     </details>
   </figure>`;
 }

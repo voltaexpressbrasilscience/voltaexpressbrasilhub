@@ -334,12 +334,12 @@ export async function negocios(app) {
 
     <section class="section">
       <h2>Ofertas</h2>
-      ${tabela([{ titulo: "Oferta", chave: "nome" }, { titulo: "Para quem", chave: "para" }, { titulo: "Cobrança (hipótese a validar)", chave: "cobranca" }], neg.ofertas)}
+      ${tabela([{ titulo: "Oferta", chave: "nome" }, { titulo: "Para quem", chave: "para" }, { titulo: "Cobrança (hipótese a validar)", chave: "cobranca" }], neg.ofertas, "Ofertas")}
     </section>
 
     <section class="section">
       <h2>Roteiro</h2>
-      ${tabela([{ titulo: "Fase", chave: "fase" }, { titulo: "Quando", chave: "quando" }, { titulo: "Entrega", chave: "entrega" }, { titulo: "Portão para a próxima", chave: "portao" }], neg.roteiro)}
+      ${tabela([{ titulo: "Fase", chave: "fase" }, { titulo: "Quando", chave: "quando" }, { titulo: "Entrega", chave: "entrega" }, { titulo: "Portão para a próxima", chave: "portao" }], neg.roteiro, "Roteiro")}
       ${fonte(neg.fonte, `atualizado em ${data(neg.atualizado)}`)}
     </section>
 
@@ -381,7 +381,7 @@ export async function explicacoes(app) {
         <div class="card"><h3>Capacidade de peso (t)</h3>${barrasHorizontais(tipos.tabela.map((t) => ({ rotulo: t.tipo, valor: t.peso_t })), { titulo: "Capacidade de peso por tipo de caminhão", sufixo: " t" })}</div>
         <div class="card"><h3>Capacidade de volume (m³)</h3>${barrasHorizontais(tipos.tabela.map((t) => ({ rotulo: t.tipo, valor: t.volume_m3 })), { titulo: "Capacidade de volume por tipo de caminhão", sufixo: " m³", cor: "var(--color-whatsapp)" })}</div>
       </div>
-      ${truck ? `<div class="aviso" style="margin-top:1rem"><i class="bx bx-link" aria-hidden="true"></i><span>Ligação com a pesquisa: o <strong>Truck</strong> (11 t, 58 m³) foi o tipo mais citado pelos caminhoneiros — ${truck} de ${nCam} respostas. <a href="#/pesquisa">Ver pesquisa →</a></span></div>` : ""}
+      ${truck ? `<div class="aviso" style="margin-top:1rem"><i class="bx bx-link" aria-hidden="true"></i><span>Ligação com a pesquisa: o <strong>Truck</strong> (11 t, 58 m³) foi o tipo mais citado pelos caminhoneiros — ${truck} de ${nCam} respostas. <a class="link-alvo" href="#/pesquisa">Ver pesquisa →</a></span></div>` : ""}
       ${fonte(tipos.fonte)}
     </section>`);
   }
@@ -391,7 +391,7 @@ export async function explicacoes(app) {
     <section class="section">
       <h2>${esc(compat.titulo)}</h2>
       <p class="section-lead">${esc(compat.resumo)}</p>
-      ${tabela([{ titulo: "Categoria da carga", chave: "carga" }, { titulo: "Carrocerias aceitas", chave: "carrocerias" }], compat.compatibilidade)}
+      ${tabela([{ titulo: "Categoria da carga", chave: "carga" }, { titulo: "Carrocerias aceitas", chave: "carrocerias" }], compat.compatibilidade, "Categorias de carga e carrocerias aceitas")}
       ${fonte(compat.fonte)}
     </section>`);
 

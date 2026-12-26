@@ -108,6 +108,10 @@ for (const [hash, nome] of Object.entries(SECOES).reverse()) {
     assert.equal(app.getAttribute("aria-busy"), null);
     assert.equal((app.innerHTML.match(/<h1[\s>]/g) ?? []).length, 1);
     assert.doesNotMatch(app.innerHTML, /role="alert"|data-secao-inexistente/);
+    // Tabela larga rola de lado no celular: sem foco, o teclado não alcança o fim.
+    const tabelas = app.innerHTML.match(/<div class="tabela-wrap"[^>]*>/g) ?? [];
+    for (const t of tabelas) assert.match(t, /role="region" tabindex="0" aria-label="[^"]+"/);
+    assert.ok(tabelas.length > 0 || !["negocios", "explicacoes", "pesquisa", "jornada"].includes(nome), `${nome} sem tabela`);
     assert.doesNotMatch(visivel(), /\bundefined\b|\bNaN\b|\[object Object\]|Invalid Date/);
   });
 }

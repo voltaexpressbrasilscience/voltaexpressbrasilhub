@@ -1,5 +1,13 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.16] — 25/12/2026 · branch `feature/2026-12-25-tabela-e-links`
+### Corrigido
+- Acessibilidade (C8 do MVP): as tabelas recebem foco e nome, e as setas do teclado rolam a tabela no celular.
+- Os links de fonte de Negócios e "Ver pesquisa", em Explicações, passam a ter pelo menos 24 px de altura.
+- O gráfico da Jornada fica legível no celular: os números e as datas dos eixos tinham cerca de 4 px e passam a ter pelo menos 11. As datas do meio mostram só o ano.
+### Testes
+- `scripts/testar_navegacao.mjs`: toda tabela das 9 seções tem foco e nome.
+
 ## [7.4.15] — 25/12/2026 · branch `feature/2026-12-25-readme-confere`
 ### Adicionado
 - `scripts/servir.mjs` abre o Hub no computador só com o Node, em http://localhost:5502. O `servir.py` continua valendo.

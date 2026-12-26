@@ -193,7 +193,12 @@ a.card:hover { border-color: var(--color-primary); transform: translateY(-3px); 
 .grafico text { font-family: var(--font-sans); fill: var(--color-text); }
 .grafico .rotulo { font-size: 13px; }
 .grafico .valor { font-size: 13px; font-weight: 600; }
-.grafico .eixo { font-size: 11px; fill: var(--color-text-soft); }
+.grafico .eixo { font-size: 13px; fill: var(--color-text-soft); }
+/* O desenho encolhe com a tela, e a letra junto: a medida abaixo é do desenho e dá de 11 a 18 px na tela. */
+@media (max-width: 1040px) { .grafico .eixo { font-size: 19px; } .grafico .eixo-x { transform: translateY(4px); } }
+@media (max-width: 720px) { .grafico .eixo { font-size: 29px; } .grafico .eixo-x { transform: translateY(10px); } }
+@media (max-width: 480px) { .grafico .eixo { font-size: 40px; } .grafico .eixo-x { transform: translateY(17px); } }
+@media (max-width: 360px) { .grafico .eixo { font-size: 44px; } .grafico .eixo-x { transform: translateY(20px); } }
 .grafico .grade { stroke: var(--color-border); stroke-width: 1; }
 .legenda { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.75rem; font-size: 0.88rem; }
 .legenda span { display: inline-flex; align-items: center; gap: 0.4rem; }
@@ -219,6 +224,7 @@ details.dados summary { cursor: pointer; color: var(--color-primary); font-weigh
 .filtros input[type="search"] { flex: 1 1 220px; min-width: 0; width: 100%; }
 .filtros select { flex: 1 1 160px; max-width: 100%; }
 .filtros input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--color-primary); }
+.link-alvo, .kpi-fonte a { display: inline-flex; align-items: center; min-height: 24px; }
 /* Links "ver mais" fora de parágrafo: alvo de toque de pelo menos 24 px (WCAG 2.2, 2.5.8). */
 .fonte > a:only-child { display: inline-flex; align-items: center; min-height: 32px; font-weight: var(--fw-semibold); }
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
