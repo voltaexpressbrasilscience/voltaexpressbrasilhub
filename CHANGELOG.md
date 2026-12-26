@@ -1,5 +1,11 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.17] — 26/12/2026 · branch `feature/2026-12-26-links-dos-relatorios`
+### Corrigido
+- Relatórios: 14 links entre documentos davam 404, porque apontavam para o arquivo `.md` de origem. Agora abrem o relatório publicado no Hub. O documento que não está no Hub aparece como texto, sem link.
+### Testes
+- `scripts/testar_navegacao.mjs`: nenhum relatório aponta para um arquivo `.md`, e todo link entre relatórios leva a um que existe.
+
 ## [7.4.16] — 25/12/2026 · branch `feature/2026-12-25-tabela-e-links`
 ### Corrigido
 - Acessibilidade (C8 do MVP): a tabela que rola de lado recebe foco e nome, e as setas do teclado a rolam no celular. A que cabe na tela não para no Tab.

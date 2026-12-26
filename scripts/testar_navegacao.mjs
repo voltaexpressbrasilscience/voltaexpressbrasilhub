@@ -123,7 +123,20 @@ test("todo relatório da lista abre pelo próprio link", async () => {
     await ir(`#/relatorios/${encodeURIComponent(r.id)}`);
     assert.doesNotMatch(app.innerHTML, /role="alert"|Relatório não encontrado/, r.id);
     assert.ok(visivel().length > 300, `${r.id} abriu vazio`);
+    // Um documento cita o outro pelo arquivo .md, que não existe no Hub (dava 404).
+    assert.doesNotMatch(app.innerHTML, /href="(?!https?:)[^"]*\.md[#"]/, `${r.id} aponta para um arquivo .md`);
+    for (const [, id] of app.innerHTML.matchAll(/href="#\/relatorios\/([^"]+)"/g)) assert.ok(relatorios.some((x) => x.id === id), `${r.id} → ${id}`);
   }
+});
+
+test("documento citado: abre o relatório publicado, e vira texto quando não está no Hub", async () => {
+  await ir("#/relatorios/plataforma-relatorio");
+  const artigo = app.innerHTML.slice(app.innerHTML.indexOf('<article class="artigo">'));
+  // Cada projeto tem o seu DECISOES.md: o link fica no mesmo projeto.
+  for (const id of ["plataforma-arquitetura", "plataforma-match", "plataforma-decisoes"]) assert.ok(artigo.includes(`href="#/relatorios/${id}"`), id);
+  assert.doesNotMatch(artigo, /relatorios\/landing-decisoes/);
+  assert.match(artigo, /AMBIENTE-LOCAL/);
+  assert.doesNotMatch(artigo, /<a [^>]*>[^<]*AMBIENTE-LOCAL/);
 });
 
 test("relatório que não existe: avisa e oferece a lista", async () => {

@@ -118,7 +118,7 @@ export async function visaoGeral(app) {
    ====================================================================== */
 export async function relatorios(app, id) {
   const { itens, gerado_em } = await carregar("relatorios");
-  if (id) return lerRelatorio(app, itens.find((r) => r.id === id));
+  if (id) return lerRelatorio(app, itens.find((r) => r.id === id), itens);
   const projetos = ["Landing", "Plataforma", "Hub"];
   app.innerHTML = `
     ${imprimirCabecalho("Relatórios")}
@@ -143,12 +143,22 @@ export async function relatorios(app, id) {
     }).join("")}`;
 }
 
-async function lerRelatorio(app, r) {
+/** Os documentos citam uns aos outros pelo arquivo ("MATCH.md"), que não existe no Hub: o link leva ao relatório publicado,
+    e vira só texto quando o documento citado não está na lista. */
+function ligarDocumentos(html, r, itens) {
+  const pasta = r.fonte.replace(/[^/]*$/, "");
+  return html.replace(/<a href="(?![a-z]+:|[#/])([^"#]+\.md)(?:#[^"]*)?"[^>]*>([\s\S]*?)<\/a>/gi, (_, arquivo, texto) => {
+    const citado = itens.find((x) => x.fonte === pasta + arquivo.replace(/^\.\//, ""));
+    return citado ? `<a href="#/relatorios/${esc(citado.id)}">${texto}</a>` : texto;
+  });
+}
+
+async function lerRelatorio(app, r, itens) {
   if (!r) {
     app.innerHTML = `<div class="aviso" role="status"><i class="bx bx-info-circle" aria-hidden="true"></i><div><p><strong>Relatório não encontrado.</strong></p><a class="btn btn-ghost" href="#/relatorios">Voltar à lista</a></div></div>`;
     return;
   }
-  const html = await carregarTexto(r.arquivo);
+  const html = ligarDocumentos(await carregarTexto(r.arquivo), r, itens);
   app.innerHTML = `
     ${imprimirCabecalho(r.titulo)}
     <p><a class="btn btn-ghost btn-sm" href="#/relatorios"><i class="bx bx-arrow-back" aria-hidden="true"></i> Todos os relatórios</a></p>
