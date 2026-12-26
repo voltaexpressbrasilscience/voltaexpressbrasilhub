@@ -1,5 +1,9 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.24] — 26/12/2026 · branch `feature/2026-12-26-whatsapp-num-lugar-so`
+### Testes
+- `scripts/testar_whatsapp.mjs`: o número do WhatsApp mora só em `data/curadoria.json`. Para trocar, mude lá e rode `python scripts/gerar_catalogo.py`; se sobrar outro número no site, o teste diz onde. O número não mudou e o site é o mesmo.
+
 ## [7.4.23] — 26/12/2026 · branch `feature/2026-12-26-altura-do-cabecalho`
 ### Alterado
 - Acessibilidade (C8 do MVP): a folga entre o cabeçalho e o item em foco era fixa e sobrava até 49 px. Agora acompanha a altura do cabeçalho, com 12 px.

@@ -33,7 +33,7 @@ Abrir o `index.html` direto (`file://`) não funciona: o navegador bloqueia a le
 ## Como testar
 ```bash
 node scripts/conferir_referencias.mjs    # os arquivos citados pela página existem
-node --test scripts/testar_*.mjs         # navegação, fonte, peso e servidor local
+node --test scripts/testar_*.mjs         # navegação, fonte, peso, servidor local e WhatsApp
 ```
 
 O site não tem build: os arquivos são publicados como estão.
