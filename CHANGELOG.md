@@ -3,6 +3,7 @@
 ## [7.4.29] — 26/12/2026 · branch `final/2026-12-26-mvp`
 ### Alterado
 - O link do GitHub, no rodapé e na lista de canais, leva à conta de hoje.
+- As senhas de teste saíram do README histórico de 2023. O documento fica.
 ### Testes
 - Os testes de navegador rodam no GitHub em todo PR.
 
