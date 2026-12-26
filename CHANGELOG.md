@@ -1,5 +1,11 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.25] — 26/12/2026 · branch `feature/2026-12-26-desenhos-no-acervo`
+### Alterado
+- Acervo: desenhos nossos no lugar de 4 fotos com marca d'água de banco de imagens. As fotos continuam no repositório, escondidas pela curadoria e fora da publicação (`_config.yml`).
+### Testes
+- `scripts/testar_fotos.mjs`: as 4 fotos não voltam ao acervo.
+
 ## [7.4.24] — 26/12/2026 · branch `feature/2026-12-26-whatsapp-num-lugar-so`
 ### Testes
 - `scripts/testar_whatsapp.mjs`: o número do WhatsApp mora só em `data/curadoria.json`. Para trocar, mude lá e rode `python scripts/gerar_catalogo.py`; se sobrar outro número no site, o teste diz onde. O número não mudou e o site é o mesmo.

@@ -1,9 +1,9 @@
 {
   "resumo": {
-    "gerado_em": "2026-11-16",
+    "gerado_em": "2026-12-26",
     "total": 270,
     "duplicados": 0,
-    "ocultos_pela_curadoria": 32,
+    "ocultos_pela_curadoria": 36,
     "por_formato": {
       "texto": 1,
       "codigo": 12,
@@ -2495,23 +2495,6 @@
       "altura": 1104
     },
     {
-      "id": "quero-carregar-transportador/buscar-carga/deposito-2.jpg",
-      "titulo": "Logística de Armazenamento 02",
-      "resumo": "Visão interna de pátio e logística de armazenamento.",
-      "formato": "imagem",
-      "finalidade": "demonstracao",
-      "persona": "caminhoneiro",
-      "colecao": "Fluxo: buscar carga",
-      "fonte": "Acervo Volta Express",
-      "data": "2026-08-20",
-      "arquivo": "assets/quero-carregar-transportador/buscar-carga/deposito-2.jpg",
-      "bytes": 86280,
-      "mini": "midia/quero-carregar-transportador/buscar-carga/deposito-2-mini.webp",
-      "grande": "midia/quero-carregar-transportador/buscar-carga/deposito-2-grande.webp",
-      "largura": 598,
-      "altura": 900
-    },
-    {
       "id": "quero-carregar-transportador/buscar-carga/deposito-3.jpg",
       "titulo": "Galpão Logístico 03",
       "resumo": "Ativo de suporte visual para localização de fretes em galpões.",
@@ -2544,6 +2527,23 @@
       "grande": "midia/quero-carregar-transportador/buscar-carga/deposito-4-grande.webp",
       "largura": 736,
       "altura": 981
+    },
+    {
+      "id": "quero-carregar-transportador/buscar-carga/desenho-deposito.png",
+      "titulo": "Desenho: depósito",
+      "resumo": "Desenho de caixas empilhadas e paleteira, usado nos cartões de exemplo da landing.",
+      "formato": "imagem",
+      "finalidade": "demonstracao",
+      "persona": "caminhoneiro",
+      "colecao": "Fluxo: buscar carga",
+      "fonte": "Acervo Volta Express",
+      "data": "2026-12-26",
+      "arquivo": "assets/quero-carregar-transportador/buscar-carga/desenho-deposito.png",
+      "bytes": 41333,
+      "mini": "midia/quero-carregar-transportador/buscar-carga/desenho-deposito-mini.webp",
+      "grande": "midia/quero-carregar-transportador/buscar-carga/desenho-deposito-grande.webp",
+      "largura": 1200,
+      "altura": 900
     },
     {
       "id": "quero-carregar-transportador/buscar-carga/estoque-1.jpg",
@@ -3107,23 +3107,6 @@
       "altura": 2049
     },
     {
-      "id": "quero-transportar-embarcador/buscar-caminhao/caminhao-azul-1.jpg",
-      "titulo": "Veículo Disponível - Azul 01",
-      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
-      "formato": "imagem",
-      "finalidade": "demonstracao",
-      "persona": "embarcador",
-      "colecao": "Fluxo: buscar caminhão",
-      "fonte": "Acervo Volta Express",
-      "data": "2026-08-20",
-      "arquivo": "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-azul-1.jpg",
-      "bytes": 88368,
-      "mini": "midia/quero-transportar-embarcador/buscar-caminhao/caminhao-azul-1-mini.webp",
-      "grande": "midia/quero-transportar-embarcador/buscar-caminhao/caminhao-azul-1-grande.webp",
-      "largura": 400,
-      "altura": 532
-    },
-    {
       "id": "quero-transportar-embarcador/buscar-caminhao/caminhao-azul-10.jpg",
       "titulo": "Veículo Disponível - Azul 03",
       "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
@@ -3175,23 +3158,6 @@
       "altura": 479
     },
     {
-      "id": "quero-transportar-embarcador/buscar-caminhao/caminhao-frota-4.jpg",
-      "titulo": "Frota Comercial",
-      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
-      "formato": "imagem",
-      "finalidade": "demonstracao",
-      "persona": "embarcador",
-      "colecao": "Fluxo: buscar caminhão",
-      "fonte": "Acervo Volta Express",
-      "data": "2026-08-20",
-      "arquivo": "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-frota-4.jpg",
-      "bytes": 157333,
-      "mini": "midia/quero-transportar-embarcador/buscar-caminhao/caminhao-frota-4-mini.webp",
-      "grande": "midia/quero-transportar-embarcador/buscar-caminhao/caminhao-frota-4-grande.webp",
-      "largura": 1024,
-      "altura": 682
-    },
-    {
       "id": "quero-transportar-embarcador/buscar-caminhao/caminhao-frota-frigorifico-2.jpg",
       "titulo": "Veículo Frigorífico / Refrigerado",
       "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
@@ -3207,23 +3173,6 @@
       "grande": "midia/quero-transportar-embarcador/buscar-caminhao/caminhao-frota-frigorifico-2-grande.webp",
       "largura": 1862,
       "altura": 1259
-    },
-    {
-      "id": "quero-transportar-embarcador/buscar-caminhao/caminhao-laranja-3.jpg",
-      "titulo": "Veículo Disponível - Laranja",
-      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
-      "formato": "imagem",
-      "finalidade": "demonstracao",
-      "persona": "embarcador",
-      "colecao": "Fluxo: buscar caminhão",
-      "fonte": "Acervo Volta Express",
-      "data": "2026-08-20",
-      "arquivo": "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-laranja-3.jpg",
-      "bytes": 62103,
-      "mini": "midia/quero-transportar-embarcador/buscar-caminhao/caminhao-laranja-3-mini.webp",
-      "grande": "midia/quero-transportar-embarcador/buscar-caminhao/caminhao-laranja-3-grande.webp",
-      "largura": 537,
-      "altura": 423
     },
     {
       "id": "quero-transportar-embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao (2).jpg",
@@ -3343,6 +3292,57 @@
       "grande": "midia/quero-transportar-embarcador/buscar-caminhao/caminhao-grande.webp",
       "largura": 1024,
       "altura": 569
+    },
+    {
+      "id": "quero-transportar-embarcador/buscar-caminhao/desenho-caminhao-azul.png",
+      "titulo": "Desenho: caminhão azul",
+      "resumo": "Desenho de caminhão de carroceria aberta, usado nos cartões de exemplo da landing.",
+      "formato": "imagem",
+      "finalidade": "demonstracao",
+      "persona": "embarcador",
+      "colecao": "Fluxo: buscar caminhão",
+      "fonte": "Acervo Volta Express",
+      "data": "2026-12-26",
+      "arquivo": "assets/quero-transportar-embarcador/buscar-caminhao/desenho-caminhao-azul.png",
+      "bytes": 56065,
+      "mini": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-caminhao-azul-mini.webp",
+      "grande": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-caminhao-azul-grande.webp",
+      "largura": 1200,
+      "altura": 900
+    },
+    {
+      "id": "quero-transportar-embarcador/buscar-caminhao/desenho-carreta-laranja.png",
+      "titulo": "Desenho: carreta laranja",
+      "resumo": "Desenho de carreta sider, usado nos cartões de exemplo da landing.",
+      "formato": "imagem",
+      "finalidade": "demonstracao",
+      "persona": "embarcador",
+      "colecao": "Fluxo: buscar caminhão",
+      "fonte": "Acervo Volta Express",
+      "data": "2026-12-26",
+      "arquivo": "assets/quero-transportar-embarcador/buscar-caminhao/desenho-carreta-laranja.png",
+      "bytes": 52921,
+      "mini": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-carreta-laranja-mini.webp",
+      "grande": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-carreta-laranja-grande.webp",
+      "largura": 1200,
+      "altura": 900
+    },
+    {
+      "id": "quero-transportar-embarcador/buscar-caminhao/desenho-frota.png",
+      "titulo": "Desenho: frota no pátio",
+      "resumo": "Desenho de três caminhões-baú, usado nos cartões de exemplo da landing.",
+      "formato": "imagem",
+      "finalidade": "demonstracao",
+      "persona": "embarcador",
+      "colecao": "Fluxo: buscar caminhão",
+      "fonte": "Acervo Volta Express",
+      "data": "2026-12-26",
+      "arquivo": "assets/quero-transportar-embarcador/buscar-caminhao/desenho-frota.png",
+      "bytes": 49435,
+      "mini": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-frota-mini.webp",
+      "grande": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-frota-grande.webp",
+      "largura": 1200,
+      "altura": 900
     },
     {
       "id": "quero-transportar-embarcador/marca-embarcador/android-chrome-192x192.png",

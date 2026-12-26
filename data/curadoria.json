@@ -344,7 +344,9 @@
     },
     "assets/quero-carregar-transportador/buscar-carga/deposito-2.jpg": {
       "titulo": "Logística de Armazenamento 02",
-      "resumo": "Visão interna de pátio e logística de armazenamento."
+      "resumo": "Visão interna de pátio e logística de armazenamento.",
+      "publico": false,
+      "motivo": "Foto com marca d'água de banco de imagens; licença não confirmada"
     },
     "assets/quero-carregar-transportador/buscar-carga/deposito-3.jpg": {
       "titulo": "Galpão Logístico 03",
@@ -353,6 +355,10 @@
     "assets/quero-carregar-transportador/buscar-carga/deposito-4.jpg": {
       "titulo": "Centro de Transbordo 04",
       "resumo": "Imagem de operações logísticas em centro de transbordo."
+    },
+    "assets/quero-carregar-transportador/buscar-carga/desenho-deposito.png": {
+      "titulo": "Desenho: depósito",
+      "resumo": "Desenho de caixas empilhadas e paleteira, usado nos cartões de exemplo da landing."
     },
     "assets/quero-carregar-transportador/buscar-carga/estoque-1.jpg": {
       "titulo": "Mercadorias Aguardando Frete 01",
@@ -492,7 +498,9 @@
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-azul-1.jpg": {
       "titulo": "Veículo Disponível - Azul 01",
-      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador."
+      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
+      "publico": false,
+      "motivo": "Foto com marca d'água de banco de imagens; licença não confirmada"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-azul-10.jpg": {
       "titulo": "Veículo Disponível - Azul 03",
@@ -508,7 +516,9 @@
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-frota-4.jpg": {
       "titulo": "Frota Comercial",
-      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador."
+      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
+      "publico": false,
+      "motivo": "Foto com marca d'água de banco de imagens; licença não confirmada"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-frota-frigorifico-2.jpg": {
       "titulo": "Veículo Frigorífico / Refrigerado",
@@ -516,7 +526,9 @@
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-laranja-3.jpg": {
       "titulo": "Veículo Disponível - Laranja",
-      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador."
+      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
+      "publico": false,
+      "motivo": "Foto com marca d'água de banco de imagens; licença não confirmada"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao (2).jpg": {
       "titulo": "Veículo em Pátio de CD 01",
@@ -545,6 +557,18 @@
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao.png": {
       "titulo": "Frota Disponível (Ícone Gráfico)",
       "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador."
+    },
+    "assets/quero-transportar-embarcador/buscar-caminhao/desenho-frota.png": {
+      "titulo": "Desenho: frota no pátio",
+      "resumo": "Desenho de três caminhões-baú, usado nos cartões de exemplo da landing."
+    },
+    "assets/quero-transportar-embarcador/buscar-caminhao/desenho-carreta-laranja.png": {
+      "titulo": "Desenho: carreta laranja",
+      "resumo": "Desenho de carreta sider, usado nos cartões de exemplo da landing."
+    },
+    "assets/quero-transportar-embarcador/buscar-caminhao/desenho-caminhao-azul.png": {
+      "titulo": "Desenho: caminhão azul",
+      "resumo": "Desenho de caminhão de carroceria aberta, usado nos cartões de exemplo da landing."
     },
     "assets/quero-transportar-embarcador/marca-embarcador/android-chrome-192x192.png": {
       "titulo": "Atalhos PWA Android (192x192)",

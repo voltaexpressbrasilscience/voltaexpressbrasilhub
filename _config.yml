@@ -1,0 +1,15 @@
+# GitHub Pages: o que fica no repositório, mas fora do site.
+exclude:
+  # Fotos com marca d'água de banco de imagens, enquanto não houver licença (ver data/curadoria.json).
+  - assets/quero-carregar-transportador/buscar-carga/deposito-2.jpg
+  - assets/quero-transportar-embarcador/buscar-caminhao/caminhao-azul-1.jpg
+  - assets/quero-transportar-embarcador/buscar-caminhao/caminhao-frota-4.jpg
+  - assets/quero-transportar-embarcador/buscar-caminhao/caminhao-laranja-3.jpg
+  - midia/quero-carregar-transportador/buscar-carga/deposito-2-grande.webp
+  - midia/quero-carregar-transportador/buscar-carga/deposito-2-mini.webp
+  - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-azul-1-grande.webp
+  - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-azul-1-mini.webp
+  - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-frota-4-grande.webp
+  - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-frota-4-mini.webp
+  - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-laranja-3-grande.webp
+  - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-laranja-3-mini.webp

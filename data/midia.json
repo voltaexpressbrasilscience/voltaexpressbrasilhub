@@ -2321,6 +2321,24 @@
     },
     "sha1": "00cceffece16ca58bec264b5d468a10cc0360fac"
   },
+  "assets/quero-carregar-transportador/buscar-carga/desenho-deposito.png": {
+    "largura": 1200,
+    "altura": 900,
+    "bytes_original": 41333,
+    "mini": {
+      "arquivo": "midia/quero-carregar-transportador/buscar-carga/desenho-deposito-mini.webp",
+      "largura": 480,
+      "altura": 360,
+      "bytes": 6160
+    },
+    "grande": {
+      "arquivo": "midia/quero-carregar-transportador/buscar-carga/desenho-deposito-grande.webp",
+      "largura": 1200,
+      "altura": 900,
+      "bytes": 11516
+    },
+    "sha1": "56607f1970e7817f9c568bb3f296bd5c91188b10"
+  },
   "assets/quero-carregar-transportador/buscar-carga/estoque-1.jpg": {
     "largura": 1365,
     "altura": 768,
@@ -3166,6 +3184,60 @@
       "bytes": 59940
     },
     "sha1": "10ed94a3593ec571bcf0cfffe4a7e58fa0ce3e12"
+  },
+  "assets/quero-transportar-embarcador/buscar-caminhao/desenho-caminhao-azul.png": {
+    "largura": 1200,
+    "altura": 900,
+    "bytes_original": 56065,
+    "mini": {
+      "arquivo": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-caminhao-azul-mini.webp",
+      "largura": 480,
+      "altura": 360,
+      "bytes": 5240
+    },
+    "grande": {
+      "arquivo": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-caminhao-azul-grande.webp",
+      "largura": 1200,
+      "altura": 900,
+      "bytes": 11804
+    },
+    "sha1": "ae8d12d48d4c06aeabe2dec4a306fd48c25c01e8"
+  },
+  "assets/quero-transportar-embarcador/buscar-caminhao/desenho-carreta-laranja.png": {
+    "largura": 1200,
+    "altura": 900,
+    "bytes_original": 52921,
+    "mini": {
+      "arquivo": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-carreta-laranja-mini.webp",
+      "largura": 480,
+      "altura": 360,
+      "bytes": 5626
+    },
+    "grande": {
+      "arquivo": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-carreta-laranja-grande.webp",
+      "largura": 1200,
+      "altura": 900,
+      "bytes": 12436
+    },
+    "sha1": "40099258e9855de61ad74aae1c0f48304059a1d8"
+  },
+  "assets/quero-transportar-embarcador/buscar-caminhao/desenho-frota.png": {
+    "largura": 1200,
+    "altura": 900,
+    "bytes_original": 49435,
+    "mini": {
+      "arquivo": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-frota-mini.webp",
+      "largura": 480,
+      "altura": 360,
+      "bytes": 5686
+    },
+    "grande": {
+      "arquivo": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-frota-grande.webp",
+      "largura": 1200,
+      "altura": 900,
+      "bytes": 12064
+    },
+    "sha1": "b3310644bad49de0a729afa40980fbda1fc4eaa9"
   },
   "assets/quero-transportar-embarcador/marca-embarcador/android-chrome-192x192.png": {
     "largura": 192,
