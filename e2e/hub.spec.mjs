@@ -1,0 +1,128 @@
+// O Hub num navegador de verdade: as 9 seções, um relatório, o visualizador, os erros, o axe e o teclado.
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+const SECOES = ["", "negocios", "relatorios", "pesquisa", "demonstracoes", "explicacoes", "jornada", "marca", "acervo"];
+const app = (page) => page.locator("#app");
+const abrir = async (page, secao) => {
+  await page.goto(`/#/${secao}`);
+  await expect(app(page).locator("h1").first()).toBeVisible();
+  await expect(app(page)).not.toHaveAttribute("aria-busy", "true");
+};
+
+test.use({ reducedMotion: "reduce" });
+test.beforeEach(({ context }) => context.route((u) => u.hostname !== "localhost", (r) => r.abort()));
+
+test("C3: pelo menu, as 9 seções abrem com título próprio, e um relatório abre e volta à lista", async ({ page }) => {
+  const erros = [];
+  page.on("pageerror", (e) => erros.push(e.message));
+  await abrir(page, "");
+  const titulos = new Set();
+  for (const secao of SECOES) {
+    const aba = page.locator(`.hub-tabs a[href="#/${secao}"]`);
+    await aba.click();
+    await expect(aba).toHaveAttribute("aria-current", "page");
+    await expect(page).toHaveTitle(`${(await aba.innerText()).trim()} | Hub Volta Express`);
+    await expect(app(page)).not.toHaveAttribute("aria-busy", "true");
+    await expect(app(page).locator("h1")).toBeVisible();
+    titulos.add(await app(page).locator("h1").innerText());
+  }
+  expect(titulos.size).toBe(SECOES.length);
+
+  await page.locator('.hub-tabs a[href="#/relatorios"]').click();
+  await app(page).locator('a[href^="#/relatorios/"]').first().click();
+  await expect(app(page)).not.toHaveAttribute("aria-busy", "true");
+  await app(page).getByRole("link", { name: "Todos os relatórios" }).click();
+  await expect(page).toHaveURL(/#\/relatorios$/);
+  expect(erros).toEqual([]);
+});
+
+test("C3: o acervo abre um material só com o teclado, e o foco volta a ele", async ({ page }) => {
+  await abrir(page, "acervo");
+  const peca = page.locator("button.peca").first();
+  await peca.focus();
+  await page.keyboard.press("Enter");
+  const janela = page.locator("#visualizador");
+  await expect(janela).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(janela).toBeHidden();
+  await expect(peca).toBeFocused();
+});
+
+test("C6: dados que falham mostram o aviso, e \"Tentar de novo\" abre a seção", async ({ page }) => {
+  let falhar = true;
+  await page.route(/\/data\/.*\.json/, (r) => (falhar ? r.fulfill({ status: 503, body: "fora" }) : r.continue()));
+  await page.goto("/#/");
+  const alerta = app(page).getByRole("alert");
+  await expect(alerta).toContainText("Não foi possível carregar os dados desta seção.");
+  falhar = false;
+  await page.getByRole("button", { name: "Tentar de novo" }).click();
+  await expect(alerta).toHaveCount(0);
+  await expect(app(page).locator("h1")).toBeVisible();
+});
+
+test("C6: seção que não existe avisa e mostra a Visão geral", async ({ page }) => {
+  await page.goto("/#/secao-inexistente");
+  await expect(page.locator("[data-secao-inexistente]")).toContainText('A seção "secao-inexistente" não existe');
+  await expect(page.locator('.hub-tabs a[aria-current="page"]')).toHaveAttribute("data-rota", "visao-geral");
+});
+
+for (const secao of [...SECOES, "relatorios/plataforma-match"]) {
+  test(`C8: axe em #/${secao}`, async ({ page }) => {
+    await abrir(page, secao);
+    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
+  });
+
+  test(`C8: Shift+Tab, o cabeçalho não cobre o item em foco em #/${secao}`, async ({ page }) => {
+    test.slow();
+    await abrir(page, secao);
+    await page.locator("a[href]:visible").last().focus();
+    const cobertos = [];
+    let paradas = 0;
+    for (; paradas < 250; paradas++) {
+      const item = await page.evaluate(() => {
+        const e = document.activeElement, topo = document.querySelector(".hub-header");
+        if (e === document.body || topo.contains(e)) return null;
+        const livre = innerHeight - topo.offsetHeight; // mais alto que isso não cabe de jeito nenhum
+        return { px: e.offsetHeight > livre ? 0 : topo.getBoundingClientRect().bottom - e.getBoundingClientRect().top, nome: e.textContent.trim().slice(0, 40) };
+      });
+      if (!item) break;
+      if (item.px > 0) cobertos.push(`"${item.nome}": ${Math.round(item.px)} px`);
+      await page.keyboard.press("Shift+Tab");
+    }
+    expect(cobertos).toEqual([]);
+    expect(paradas).toBeGreaterThan(1);
+  });
+}
+
+for (const width of [320, 375]) {
+  test(`C8: letra larga (Verdana) a ${width} px, nenhuma seção rola de lado`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    const rolam = [];
+    for (const secao of SECOES) {
+      await abrir(page, secao);
+      await page.addStyleTag({ content: '*, *::before, *::after { font-family: Verdana, "DejaVu Sans", sans-serif !important }' });
+      const sobra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (sobra > 0) rolam.push(`#/${secao}: ${sobra} px`);
+    }
+    expect(rolam).toEqual([]);
+  });
+}
+
+test("C8: com a página rolada, o Shift+Tab pelas abas do cabeçalho não move a página", async ({ page }) => {
+  await abrir(page, "negocios");
+  await page.evaluate(() => window.scrollTo({ top: 1600, behavior: "instant" }));
+  await page.locator(".hub-tabs a").last().focus({ preventScroll: true });
+  const antes = await page.evaluate(() => scrollY);
+  expect(antes).toBeGreaterThan(500);
+  const paradas = [];
+  for (let i = 0; i < 9; i++) {
+    await page.keyboard.press("Shift+Tab");
+    const p = await page.evaluate(() => (document.activeElement.closest(".hub-header") ? { y: scrollY, nome: document.activeElement.textContent.trim() } : null));
+    if (!p) break;
+    paradas.push(p);
+  }
+  expect(paradas.length).toBeGreaterThan(5);
+  expect(paradas.filter((p) => p.y !== antes)).toEqual([]);
+});

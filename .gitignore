@@ -30,3 +30,8 @@ data/curadoria-pastas.json
 # Python (gerado ao rodar os scripts)
 __pycache__/
 *.pyc
+
+# Testes de navegador
+node_modules/
+test-results/
+playwright-report/
