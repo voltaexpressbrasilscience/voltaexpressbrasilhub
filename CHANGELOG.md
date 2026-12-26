@@ -1,5 +1,11 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.21] — 26/12/2026 · branch `feature/2026-12-26-foco-e-menu`
+### Corrigido
+- Acessibilidade (C8 do MVP): a folga da 7.4.20 fazia a página subir a cada Tab nas abas do cabeçalho. Agora ela vale só para o conteúdo e o rodapé.
+### Testes
+- `scripts/testar_navegacao.mjs`: a folga não pode voltar para a página inteira.
+
 ## [7.4.20] — 26/12/2026 · branch `feature/2026-12-26-foco-e-menu`
 ### Corrigido
 - Acessibilidade (C8 do MVP): com Shift+Tab, o item em foco ficava atrás do cabeçalho fixo. Agora a página deixa a altura do cabeçalho livre.

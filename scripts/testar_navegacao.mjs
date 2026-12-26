@@ -320,7 +320,9 @@ test("só a tabela que rola de lado para no Tab, e isso muda com a largura", asy
 test("teclado: o cabeçalho fixo não cobre o que recebe foco", () => {
   const css = readFileSync(resolve(RAIZ, "style.css"), "utf8");
   // O cabeçalho chega a 143 px a 320 px de largura. Aqui não há tela: a medida é do teste de navegador.
-  assert.match(css, /^html \{ scroll-padding-top: 10rem; \}/m);
+  assert.match(css, /^:where\(main, main \*, footer \*\) \{ scroll-margin-top: 10rem; \}/m);
+  // No html, a folga valeria também para as abas, e cada Tab nelas faria a página subir.
+  assert.doesNotMatch(css, /scroll-padding-top:/);
 });
 
 test("cartão: o título quebra palavra comprida", () => {
