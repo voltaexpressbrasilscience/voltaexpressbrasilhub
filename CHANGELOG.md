@@ -1,5 +1,11 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.29] — 26/12/2026 · branch `final/2026-12-26-mvp`
+### Alterado
+- O link do GitHub, no rodapé e na lista de canais, leva à conta de hoje.
+### Testes
+- Os testes de navegador rodam no GitHub em todo PR.
+
 ## [7.4.28] — 26/12/2026 · branch `feature/2026-12-26-fotos-fora-do-site`
 ### Alterado
 - Acervo: a cópia da foto do caminhão azul 6, que estava com outro nome, também fica escondida e fora da publicação. Continua no repositório.
