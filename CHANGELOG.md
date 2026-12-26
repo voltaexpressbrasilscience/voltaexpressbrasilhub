@@ -1,5 +1,11 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.20] — 26/12/2026 · branch `feature/2026-12-26-foco-e-menu`
+### Corrigido
+- Acessibilidade (C8 do MVP): com Shift+Tab, o item em foco ficava atrás do cabeçalho fixo. Agora a página deixa a altura do cabeçalho livre.
+### Testes
+- `scripts/testar_navegacao.mjs`: a folga do cabeçalho está no CSS.
+
 ## [7.4.19] — 26/12/2026 · branch `feature/2026-12-26-visualizador-no-teclado`
 ### Corrigido
 - Visualizador (C8 do MVP): o código de um protótipo, que rola por dentro, recebe foco e nome em todo navegador. Antes, isso dependia de o navegador fazer sozinho.

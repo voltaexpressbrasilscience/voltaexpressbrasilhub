@@ -317,6 +317,12 @@ test("só a tabela que rola de lado para no Tab, e isso muda com a largura", asy
   tabelasNaTela.length = 0;
 });
 
+test("teclado: o cabeçalho fixo não cobre o que recebe foco", () => {
+  const css = readFileSync(resolve(RAIZ, "style.css"), "utf8");
+  // O cabeçalho chega a 143 px a 320 px de largura. Aqui não há tela: a medida é do teste de navegador.
+  assert.match(css, /^html \{ scroll-padding-top: 10rem; \}/m);
+});
+
 test("cartão: o título quebra palavra comprida", () => {
   const css = readFileSync(resolve(RAIZ, "style.css"), "utf8");
   assert.match(css.match(/\.peca-info strong\s*{([^}]*)}/)?.[1] ?? "", /overflow-wrap:\s*anywhere/);
