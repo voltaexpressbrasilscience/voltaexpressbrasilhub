@@ -1,6 +1,6 @@
 # GitHub Pages: o que fica no repositório, mas fora do site.
 exclude:
-  # Fotos que saíram dos cards da landing, enquanto não houver licença (ver data/curadoria.json). Quatro têm marca d'água de banco de imagens.
+  # Imagens fora da publicação.
   - assets/quero-carregar-transportador/buscar-carga/caminhao-caixas-1.jpg
   - assets/quero-carregar-transportador/buscar-carga/caminhao-caixas-2.jpg
   - assets/quero-carregar-transportador/buscar-carga/caminhao-caixas-3.jpg
@@ -48,7 +48,7 @@ exclude:
   - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-laranja-3-mini.webp
   - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-preto-5-grande.webp
   - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-preto-5-mini.webp
-  # Mais 9 fotos com marca d'água de banco de imagens, até haver licença.
+  # Imagens fora da publicação.
   - assets/quero-carregar-transportador/buscar-carga/estrada.jpg
   - assets/quero-transportar-embarcador/buscar-caminhao/caminhao-branco-12.jpg
   - assets/quero-transportar-embarcador/buscar-caminhao/caminhao-container-11.jpg
@@ -76,7 +76,7 @@ exclude:
   - midia/voltaexpressbrasil/veb-mkt-3/volta-express-painel-1-mini.webp
   - midia/voltaexpressbrasil/veb-mkt-3/volta-express-porto-1-grande.webp
   - midia/voltaexpressbrasil/veb-mkt-3/volta-express-porto-1-mini.webp
-  # Cópia, com outro nome, de uma foto que saiu dos cards.
+  # Imagens fora da publicação.
   - assets/quero-carregar-transportador/anunciar-caminhao/anunciar-caminhao-6.png
   - midia/quero-carregar-transportador/anunciar-caminhao/anunciar-caminhao-6-grande.webp
   - midia/quero-carregar-transportador/anunciar-caminhao/anunciar-caminhao-6-mini.webp

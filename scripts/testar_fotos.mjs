@@ -1,4 +1,4 @@
-// As fotos que saíram dos cards da landing (quatro com marca d'água de banco de imagens): sem licença, ficam no repositório, mas fora do acervo e do site.
+// Imagens fora da publicação: ficam no repositório, mas não no acervo nem no site.
 // Uso: node --test scripts/testar_fotos.mjs
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
@@ -24,7 +24,7 @@ const FOTOS = [
   "quero-transportar-embarcador/buscar-caminhao/caminhao-laranja-3",
   "quero-transportar-embarcador/buscar-caminhao/caminhao-preto-5",
 ];
-// Mais 9 com marca d'água, e uma versão repetida da pauta (o acervo usa a outra).
+// Mais 9, e uma versão repetida da pauta (o acervo usa a outra).
 const OUTRAS = [
   "quero-carregar-transportador/buscar-carga/estrada",
   "quero-transportar-embarcador/buscar-caminhao/caminhao-branco-12",

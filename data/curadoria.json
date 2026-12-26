@@ -242,7 +242,7 @@
       "titulo": "Formulário de Cadastro de Veículo 01",
       "resumo": "Elemento de interface do formulário de anúncio de caminhão.",
       "publico": false,
-      "motivo": "Cópia de uma foto trocada por desenho nosso na landing; licença não confirmada"
+      "motivo": "Fora da publicação"
     },
     "assets/quero-carregar-transportador/anunciar-caminhao/anunciar-caminhao-7.png": {
       "titulo": "Formulário de Cadastro de Veículo 02",
@@ -324,55 +324,55 @@
       "titulo": "Embarque de Mercadorias 01",
       "resumo": "Imagem de veículo carregado com caixas e mercadorias.",
       "publico": false,
-      "motivo": "Foto trocada por desenho nosso na landing; licença não confirmada"
+      "motivo": "Fora da publicação"
     },
     "assets/quero-carregar-transportador/buscar-carga/caminhao-caixas-2.jpg": {
       "titulo": "Embarque de Mercadorias 02",
       "resumo": "Variação de foto de caminhão em processo de carga.",
       "publico": false,
-      "motivo": "Foto trocada por desenho nosso na landing; licença não confirmada"
+      "motivo": "Fora da publicação"
     },
     "assets/quero-carregar-transportador/buscar-carga/caminhao-caixas-3.jpg": {
       "titulo": "Frete Fracionado",
       "resumo": "Ativo visual de transporte de frete fracionado.",
       "publico": false,
-      "motivo": "Foto trocada por desenho nosso na landing; licença não confirmada"
+      "motivo": "Fora da publicação"
     },
     "assets/quero-carregar-transportador/buscar-carga/caminhao-caixas-4.jpg": {
       "titulo": "Composição de Cargas na Vitrine",
       "resumo": "Fotografia de composição de veículo para vitrine de fretes.",
       "publico": false,
-      "motivo": "Foto trocada por desenho nosso na landing; licença não confirmada"
+      "motivo": "Fora da publicação"
     },
     "assets/quero-carregar-transportador/buscar-carga/caminhao-caixas-5.jpg": {
       "titulo": "Carga Pronta para Embarque",
       "resumo": "Imagem demonstrativa de carga pronta para embarque.",
       "publico": false,
-      "motivo": "Foto trocada por desenho nosso na landing; licença não confirmada"
+      "motivo": "Fora da publicação"
     },
     "assets/quero-carregar-transportador/buscar-carga/deposito-1.jpg": {
       "titulo": "Centro de Distribuição 01",
       "resumo": "Fotografia de centro de distribuição e depósito.",
       "publico": false,
-      "motivo": "Foto trocada por desenho nosso na landing; licença não confirmada"
+      "motivo": "Fora da publicação"
     },
     "assets/quero-carregar-transportador/buscar-carga/deposito-2.jpg": {
       "titulo": "Logística de Armazenamento 02",
       "resumo": "Visão interna de pátio e logística de armazenamento.",
       "publico": false,
-      "motivo": "Foto com marca d'água de banco de imagens; licença não confirmada"
+      "motivo": "Fora da publicação"
     },
     "assets/quero-carregar-transportador/buscar-carga/deposito-3.jpg": {
       "titulo": "Galpão Logístico 03",
       "resumo": "Ativo de suporte visual para localização de fretes em galpões.",
       "publico": false,
-      "motivo": "Foto trocada por desenho nosso na landing; licença não confirmada"
+      "motivo": "Fora da publicação"
     },
     "assets/quero-carregar-transportador/buscar-carga/deposito-4.jpg": {
       "titulo": "Centro de Transbordo 04",
       "resumo": "Imagem de operações logísticas em centro de transbordo.",
       "publico": false,
-      "motivo": "Foto trocada por desenho nosso na landing; licença não confirmada"
+      "motivo": "Fora da publicação"
     },
     "assets/quero-carregar-transportador/buscar-carga/desenho-sacas.png": {
       "titulo": "Desenho: sacas",
@@ -402,7 +402,7 @@
       "titulo": "Visão Geral de Rotas Rodoviárias",
       "resumo": "Fotografia panorâmica de rodovia para compor a busca de rotas.",
       "publico": false,
-      "motivo": "Foto com marca d'água de banco de imagens; licença não confirmada"
+      "motivo": "Fora da publicação"
     },
     "assets/quero-carregar-transportador/marca-transportador/android-chrome-192x192.png": {
       "titulo": "Atalhos PWA Android (192x192)",
@@ -528,13 +528,13 @@
       "titulo": "Veículo Disponível - Amarelo",
       "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
       "publico": false,
-      "motivo": "Foto trocada por desenho nosso na landing; licença não confirmada"
+      "motivo": "Fora da publicação"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-azul-1.jpg": {
       "titulo": "Veículo Disponível - Azul 01",
       "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
       "publico": false,
-      "motivo": "Foto com marca d'água de banco de imagens; licença não confirmada"
+      "motivo": "Fora da publicação"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-azul-10.jpg": {
       "titulo": "Veículo Disponível - Azul 03",
@@ -544,31 +544,31 @@
       "titulo": "Veículo Disponível - Branco",
       "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
       "publico": false,
-      "motivo": "Foto com marca d'água de banco de imagens; licença não confirmada"
+      "motivo": "Fora da publicação"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-container-11.jpg": {
       "titulo": "Veículo Porta-Contêiner",
       "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
       "publico": false,
-      "motivo": "Foto com marca d'água de banco de imagens; licença não confirmada"
+      "motivo": "Fora da publicação"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-frota-4.jpg": {
       "titulo": "Frota Comercial",
       "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
       "publico": false,
-      "motivo": "Foto com marca d'água de banco de imagens; licença não confirmada"
+      "motivo": "Fora da publicação"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-frota-frigorifico-2.jpg": {
       "titulo": "Veículo Frigorífico / Refrigerado",
       "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
       "publico": false,
-      "motivo": "Foto trocada por desenho nosso na landing; licença não confirmada"
+      "motivo": "Fora da publicação"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-laranja-3.jpg": {
       "titulo": "Veículo Disponível - Laranja",
       "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
       "publico": false,
-      "motivo": "Foto com marca d'água de banco de imagens; licença não confirmada"
+      "motivo": "Fora da publicação"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao (2).jpg": {
       "titulo": "Veículo em Pátio de CD 01",
@@ -578,13 +578,13 @@
       "titulo": "Veículo em Pátio de CD 02",
       "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
       "publico": false,
-      "motivo": "Foto com marca d'água de banco de imagens; licença não confirmada"
+      "motivo": "Fora da publicação"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao.jpg": {
       "titulo": "Veículo em Pátio de CD 03",
       "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
       "publico": false,
-      "motivo": "Foto com marca d'água de banco de imagens; licença não confirmada"
+      "motivo": "Fora da publicação"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-no-deposito.jpg": {
       "titulo": "Veículo em Galpão / Depósito",
@@ -594,13 +594,13 @@
       "titulo": "Veículo Disponível - Preto",
       "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
       "publico": false,
-      "motivo": "Foto trocada por desenho nosso na landing; licença não confirmada"
+      "motivo": "Fora da publicação"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-verde-9.jpg": {
       "titulo": "Veículo Disponível - Verde 02",
       "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
       "publico": false,
-      "motivo": "Foto com marca d'água de banco de imagens; licença não confirmada"
+      "motivo": "Fora da publicação"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao.png": {
       "titulo": "Frota Disponível (Ícone Gráfico)",
@@ -983,7 +983,7 @@
       "titulo": "Painel de Controle de Veículo",
       "resumo": "Foto do painel de controle de veículo.",
       "publico": false,
-      "motivo": "Foto com marca d'água de banco de imagens; licença não confirmada"
+      "motivo": "Fora da publicação"
     },
     "assets/voltaexpressbrasil/veb-mkt-3/Volta-Express-parceiro-1.png": {
       "titulo": "Selo de Parceiro Oficial 01",
@@ -997,13 +997,13 @@
       "titulo": "Operação Logística Portuária",
       "resumo": "Foto de logística portuária e contêineres.",
       "publico": false,
-      "motivo": "Foto com marca d'água de banco de imagens; licença não confirmada"
+      "motivo": "Fora da publicação"
     },
     "assets/voltaexpressbrasil/veb-mkt-3/caminhao-na-mecanica.jpg": {
       "titulo": "Caminhão em Oficina Mecânica",
       "resumo": "Foto temática de caminhão em oficina mecânica.",
       "publico": false,
-      "motivo": "Foto com marca d'água de banco de imagens; licença não confirmada"
+      "motivo": "Fora da publicação"
     },
     "assets/voltaexpressbrasil/veb-mkt-3/caminhao-no-tunel.jpg": {
       "titulo": "Caminhão em Rodovia (Túnel)",
@@ -1398,7 +1398,7 @@
     },
     "assets/historico/v1-ferrex-2023/fotos/IMG-20230617-WA0001.jpg": {
       "titulo": "Cronograma de reunião do Ferrex",
-      "resumo": "Pauta com horários e responsáveis de uma reunião de estudos (jun/2023).",
+      "resumo": "Pauta de uma reunião de estudos (jun/2023).",
       "publico": false,
       "motivo": "O acervo usa outra versão da mesma pauta"
     },

@@ -8,7 +8,7 @@
 
 ## [7.4.27] — 26/12/2026 · branch `feature/2026-12-26-fotos-fora-do-site`
 ### Alterado
-- Acervo: mais 9 fotos com marca d'água de banco de imagens ficam escondidas pela curadoria e fora da publicação, porque a licença não está confirmada. Continuam no repositório.
+- Acervo: mais 9 fotos ficam escondidas pela curadoria e fora da publicação. Continuam no repositório.
 - A pauta de junho de 2023 estava em duas versões. Fica uma só no acervo e na publicação.
 - `data/midia.json`, usado só pelos geradores, deixa de ser publicado: ele lista também as fotos escondidas.
 ### Testes
@@ -16,13 +16,13 @@
 
 ## [7.4.26] — 26/12/2026 · branch `feature/2026-12-26-desenhos-no-acervo`
 ### Alterado
-- Acervo: o mesmo conjunto de 8 desenhos dos cartões da landing. As outras 11 fotos que estavam nos cartões também ficam escondidas pela curadoria e fora da publicação, porque a licença não está confirmada. Continuam no repositório.
+- Acervo: o mesmo conjunto de 8 desenhos dos cartões da landing. As outras 11 fotos que estavam nos cartões também ficam escondidas pela curadoria e fora da publicação. Continuam no repositório.
 ### Testes
 - `scripts/testar_fotos.mjs`: as 15 fotos não voltam ao acervo, e os 8 desenhos têm os arquivos.
 
 ## [7.4.25] — 26/12/2026 · branch `feature/2026-12-26-desenhos-no-acervo`
 ### Alterado
-- Acervo: desenhos nossos no lugar de 4 fotos com marca d'água de banco de imagens. As fotos continuam no repositório, escondidas pela curadoria e fora da publicação (`_config.yml`).
+- Acervo: desenhos nossos no lugar de 4 fotos. As fotos continuam no repositório, escondidas pela curadoria e fora da publicação (`_config.yml`).
 ### Testes
 - `scripts/testar_fotos.mjs`: as 4 fotos não voltam ao acervo.
 
