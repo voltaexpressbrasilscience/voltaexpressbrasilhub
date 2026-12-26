@@ -33,12 +33,15 @@ const menu = [...html.matchAll(/data-rota="([^"]+)"/g)].map((m, i) => elemento({
 /** A faixa de abas num celular: 300 px à vista, 100 px por aba. */
 const faixa = elemento({ scrollLeft: 0, getBoundingClientRect: () => ({ left: 0, width: 300 }) });
 const app = elemento();
+const cabecalho = { offsetHeight: 143, mudou: null };
+const estiloDaPagina = new Map();
 const porId = { app };
 const tabelasNaTela = [];
 const pagina = elemento({
+  documentElement: { style: { setProperty: (n, v) => estiloDaPagina.set(n, v) } },
   title: "",
   getElementById: (id) => (porId[id] ??= elemento()),
-  querySelector: (s) => (s === ".hub-tabs" ? faixa : s === ".hub-tabs ul" ? abas : null),
+  querySelector: (s) => (s === ".hub-tabs" ? faixa : s === ".hub-tabs ul" ? abas : s === ".hub-header" ? cabecalho : null),
   querySelectorAll: (s) => (s === ".hub-tabs a" ? menu : s.startsWith("#app .tabela-wrap") ? tabelasNaTela : []),
 });
 class ObservadorDeTamanho { constructor(aviso) { this.aviso = aviso; } observe(alvo) { alvo.mudou = this.aviso; } disconnect() {} }
@@ -320,7 +323,12 @@ test("só a tabela que rola de lado para no Tab, e isso muda com a largura", asy
 test("teclado: o cabeçalho fixo não cobre o que recebe foco", () => {
   const css = readFileSync(resolve(RAIZ, "style.css"), "utf8");
   // O cabeçalho chega a 143 px a 320 px de largura. Aqui não há tela: a medida é do teste de navegador.
-  assert.match(css, /^:where\(main, main \*, footer \*\) \{ scroll-margin-top: 10rem; \}/m);
+  assert.match(css, /^:where\(main, main \*, footer \*\) \{ scroll-margin-top: calc\(var\(--altura-cabecalho, 9\.25rem\) \+ 12px\); \}/m);
+  cabecalho.mudou();
+  assert.equal(estiloDaPagina.get("--altura-cabecalho"), "143px");
+  cabecalho.offsetHeight = 111;
+  cabecalho.mudou();
+  assert.equal(estiloDaPagina.get("--altura-cabecalho"), "111px");
   // No html, a folga valeria também para as abas, e cada Tab nelas faria a página subir.
   assert.doesNotMatch(css, /scroll-padding-top:/);
 });

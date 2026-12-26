@@ -1,5 +1,11 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.23] — 26/12/2026 · branch `feature/2026-12-26-altura-do-cabecalho`
+### Alterado
+- Acessibilidade (C8 do MVP): a folga entre o cabeçalho e o item em foco era fixa e sobrava até 49 px. Agora acompanha a altura do cabeçalho, com 12 px.
+### Testes
+- `scripts/testar_navegacao.mjs` e `e2e/`: a folga segue a altura medida.
+
 ## [7.4.22] — 26/12/2026 · branch `feature/2026-12-26-testes-de-navegador-2`
 ### Testes
 - Pasta `e2e/`: as 9 seções, um relatório, o acervo, os avisos de erro, o axe, o Shift+Tab, a página parada quando o foco anda no cabeçalho e a letra larga, num navegador de verdade. Ainda não roda no GitHub; quando rodar, teste que só passa na 2ª tentativa também reprova. O site é o mesmo, então nenhum `?v=` muda.

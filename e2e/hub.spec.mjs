@@ -126,3 +126,14 @@ test("C8: com a página rolada, o Shift+Tab pelas abas do cabeçalho não move a
   expect(paradas.length).toBeGreaterThan(5);
   expect(paradas.filter((p) => p.y !== antes)).toEqual([]);
 });
+
+for (const width of [320, 375, 1280]) {
+  test(`C8: a ${width} px, a folga do conteúdo acompanha a altura do cabeçalho`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await abrir(page, "negocios");
+    const vao = () => page.evaluate(() => parseFloat(getComputedStyle(document.querySelector("#app a, #app button")).scrollMarginTop) - document.querySelector(".hub-header").offsetHeight);
+    await expect.poll(vao).toBe(12);
+    await page.addStyleTag({ content: ".hub-header { padding-bottom: 40px }" }); // cabeçalho que cresce
+    await expect.poll(vao).toBe(12);
+  });
+}

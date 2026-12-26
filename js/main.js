@@ -169,3 +169,7 @@ navegar();
 /* A fonte e os ícones chegam depois e alargam as abas: sem isto, a última (Acervo) sairia da tela. */
 const listaDeAbas = document.querySelector(".hub-tabs ul");
 if (listaDeAbas && "ResizeObserver" in window) new ResizeObserver(mostrarAbaAtiva).observe(listaDeAbas);
+
+/* A folga que não deixa o foco atrás do cabeçalho (style.css) acompanha a altura dele, que muda com a tela e a fonte. */
+const cabecalho = document.querySelector(".hub-header");
+if (cabecalho && "ResizeObserver" in window) new ResizeObserver(() => document.documentElement.style.setProperty("--altura-cabecalho", `${cabecalho.offsetHeight}px`)).observe(cabecalho, { box: "border-box" });
