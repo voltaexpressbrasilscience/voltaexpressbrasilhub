@@ -1,5 +1,11 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.26] — 26/12/2026 · branch `feature/2026-12-26-desenhos-no-acervo`
+### Alterado
+- Acervo: o mesmo conjunto de 8 desenhos dos cartões da landing. As outras 11 fotos que estavam nos cartões também ficam escondidas pela curadoria e fora da publicação, porque a licença não está confirmada. Continuam no repositório.
+### Testes
+- `scripts/testar_fotos.mjs`: as 15 fotos não voltam ao acervo, e os 8 desenhos têm os arquivos.
+
 ## [7.4.25] — 26/12/2026 · branch `feature/2026-12-26-desenhos-no-acervo`
 ### Alterado
 - Acervo: desenhos nossos no lugar de 4 fotos com marca d'água de banco de imagens. As fotos continuam no repositório, escondidas pela curadoria e fora da publicação (`_config.yml`).

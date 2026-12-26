@@ -320,27 +320,39 @@
     },
     "assets/quero-carregar-transportador/buscar-carga/caminhao-caixas-1.jpg": {
       "titulo": "Embarque de Mercadorias 01",
-      "resumo": "Imagem de veículo carregado com caixas e mercadorias."
+      "resumo": "Imagem de veículo carregado com caixas e mercadorias.",
+      "publico": false,
+      "motivo": "Foto trocada por desenho nosso na landing; licença não confirmada"
     },
     "assets/quero-carregar-transportador/buscar-carga/caminhao-caixas-2.jpg": {
       "titulo": "Embarque de Mercadorias 02",
-      "resumo": "Variação de foto de caminhão em processo de carga."
+      "resumo": "Variação de foto de caminhão em processo de carga.",
+      "publico": false,
+      "motivo": "Foto trocada por desenho nosso na landing; licença não confirmada"
     },
     "assets/quero-carregar-transportador/buscar-carga/caminhao-caixas-3.jpg": {
       "titulo": "Frete Fracionado",
-      "resumo": "Ativo visual de transporte de frete fracionado."
+      "resumo": "Ativo visual de transporte de frete fracionado.",
+      "publico": false,
+      "motivo": "Foto trocada por desenho nosso na landing; licença não confirmada"
     },
     "assets/quero-carregar-transportador/buscar-carga/caminhao-caixas-4.jpg": {
       "titulo": "Composição de Cargas na Vitrine",
-      "resumo": "Fotografia de composição de veículo para vitrine de fretes."
+      "resumo": "Fotografia de composição de veículo para vitrine de fretes.",
+      "publico": false,
+      "motivo": "Foto trocada por desenho nosso na landing; licença não confirmada"
     },
     "assets/quero-carregar-transportador/buscar-carga/caminhao-caixas-5.jpg": {
       "titulo": "Carga Pronta para Embarque",
-      "resumo": "Imagem demonstrativa de carga pronta para embarque."
+      "resumo": "Imagem demonstrativa de carga pronta para embarque.",
+      "publico": false,
+      "motivo": "Foto trocada por desenho nosso na landing; licença não confirmada"
     },
     "assets/quero-carregar-transportador/buscar-carga/deposito-1.jpg": {
       "titulo": "Centro de Distribuição 01",
-      "resumo": "Fotografia de centro de distribuição e depósito."
+      "resumo": "Fotografia de centro de distribuição e depósito.",
+      "publico": false,
+      "motivo": "Foto trocada por desenho nosso na landing; licença não confirmada"
     },
     "assets/quero-carregar-transportador/buscar-carga/deposito-2.jpg": {
       "titulo": "Logística de Armazenamento 02",
@@ -350,11 +362,27 @@
     },
     "assets/quero-carregar-transportador/buscar-carga/deposito-3.jpg": {
       "titulo": "Galpão Logístico 03",
-      "resumo": "Ativo de suporte visual para localização de fretes em galpões."
+      "resumo": "Ativo de suporte visual para localização de fretes em galpões.",
+      "publico": false,
+      "motivo": "Foto trocada por desenho nosso na landing; licença não confirmada"
     },
     "assets/quero-carregar-transportador/buscar-carga/deposito-4.jpg": {
       "titulo": "Centro de Transbordo 04",
-      "resumo": "Imagem de operações logísticas em centro de transbordo."
+      "resumo": "Imagem de operações logísticas em centro de transbordo.",
+      "publico": false,
+      "motivo": "Foto trocada por desenho nosso na landing; licença não confirmada"
+    },
+    "assets/quero-carregar-transportador/buscar-carga/desenho-sacas.png": {
+      "titulo": "Desenho: sacas",
+      "resumo": "Desenho de sacas empilhadas em palete, usado nos cartões de exemplo da landing."
+    },
+    "assets/quero-carregar-transportador/buscar-carga/desenho-construcao.png": {
+      "titulo": "Desenho: material de construção",
+      "resumo": "Desenho de tijolos e sacos de cimento em palete, usado nos cartões de exemplo da landing."
+    },
+    "assets/quero-carregar-transportador/buscar-carga/desenho-mudanca.png": {
+      "titulo": "Desenho: mudança",
+      "resumo": "Desenho de sofá, geladeira e caixas de mudança, usado nos cartões de exemplo da landing."
     },
     "assets/quero-carregar-transportador/buscar-carga/desenho-deposito.png": {
       "titulo": "Desenho: depósito",
@@ -494,7 +522,9 @@
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-amarelo-8.jpg": {
       "titulo": "Veículo Disponível - Amarelo",
-      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador."
+      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
+      "publico": false,
+      "motivo": "Foto trocada por desenho nosso na landing; licença não confirmada"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-azul-1.jpg": {
       "titulo": "Veículo Disponível - Azul 01",
@@ -522,7 +552,9 @@
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-frota-frigorifico-2.jpg": {
       "titulo": "Veículo Frigorífico / Refrigerado",
-      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador."
+      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
+      "publico": false,
+      "motivo": "Foto trocada por desenho nosso na landing; licença não confirmada"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-laranja-3.jpg": {
       "titulo": "Veículo Disponível - Laranja",
@@ -548,7 +580,9 @@
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-preto-5.jpg": {
       "titulo": "Veículo Disponível - Preto",
-      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador."
+      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
+      "publico": false,
+      "motivo": "Foto trocada por desenho nosso na landing; licença não confirmada"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-verde-9.jpg": {
       "titulo": "Veículo Disponível - Verde 02",
@@ -558,13 +592,17 @@
       "titulo": "Frota Disponível (Ícone Gráfico)",
       "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador."
     },
-    "assets/quero-transportar-embarcador/buscar-caminhao/desenho-frota.png": {
-      "titulo": "Desenho: frota no pátio",
-      "resumo": "Desenho de três caminhões-baú, usado nos cartões de exemplo da landing."
-    },
     "assets/quero-transportar-embarcador/buscar-caminhao/desenho-carreta-laranja.png": {
       "titulo": "Desenho: carreta laranja",
       "resumo": "Desenho de carreta sider, usado nos cartões de exemplo da landing."
+    },
+    "assets/quero-transportar-embarcador/buscar-caminhao/desenho-van.png": {
+      "titulo": "Desenho: van",
+      "resumo": "Desenho de van de entrega na cidade, usado nos cartões de exemplo da landing."
+    },
+    "assets/quero-transportar-embarcador/buscar-caminhao/desenho-caminhao-bau.png": {
+      "titulo": "Desenho: caminhão-baú",
+      "resumo": "Desenho de caminhão com baú fechado, usado nos cartões de exemplo da landing."
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/desenho-caminhao-azul.png": {
       "titulo": "Desenho: caminhão azul",

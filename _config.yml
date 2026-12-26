@@ -1,15 +1,50 @@
 # GitHub Pages: o que fica no repositório, mas fora do site.
 exclude:
-  # Fotos com marca d'água de banco de imagens, enquanto não houver licença (ver data/curadoria.json).
+  # Fotos que saíram dos cards da landing, enquanto não houver licença (ver data/curadoria.json). Quatro têm marca d'água de banco de imagens.
+  - assets/quero-carregar-transportador/buscar-carga/caminhao-caixas-1.jpg
+  - assets/quero-carregar-transportador/buscar-carga/caminhao-caixas-2.jpg
+  - assets/quero-carregar-transportador/buscar-carga/caminhao-caixas-3.jpg
+  - assets/quero-carregar-transportador/buscar-carga/caminhao-caixas-4.jpg
+  - assets/quero-carregar-transportador/buscar-carga/caminhao-caixas-5.jpg
+  - assets/quero-carregar-transportador/buscar-carga/deposito-1.jpg
   - assets/quero-carregar-transportador/buscar-carga/deposito-2.jpg
+  - assets/quero-carregar-transportador/buscar-carga/deposito-3.jpg
+  - assets/quero-carregar-transportador/buscar-carga/deposito-4.jpg
+  - assets/quero-transportar-embarcador/buscar-caminhao/caminhao-amarelo-8.jpg
   - assets/quero-transportar-embarcador/buscar-caminhao/caminhao-azul-1.jpg
   - assets/quero-transportar-embarcador/buscar-caminhao/caminhao-frota-4.jpg
+  - assets/quero-transportar-embarcador/buscar-caminhao/caminhao-frota-frigorifico-2.jpg
   - assets/quero-transportar-embarcador/buscar-caminhao/caminhao-laranja-3.jpg
+  - assets/quero-transportar-embarcador/buscar-caminhao/caminhao-preto-5.jpg
+  - midia/quero-carregar-transportador/buscar-carga/caminhao-caixas-1-grande.webp
+  - midia/quero-carregar-transportador/buscar-carga/caminhao-caixas-1-mini.webp
+  - midia/quero-carregar-transportador/buscar-carga/caminhao-caixas-2-grande.webp
+  - midia/quero-carregar-transportador/buscar-carga/caminhao-caixas-2-mini.webp
+  - midia/quero-carregar-transportador/buscar-carga/caminhao-caixas-3-grande.webp
+  - midia/quero-carregar-transportador/buscar-carga/caminhao-caixas-3-mini.webp
+  - midia/quero-carregar-transportador/buscar-carga/caminhao-caixas-4-grande.webp
+  - midia/quero-carregar-transportador/buscar-carga/caminhao-caixas-4-mini.webp
+  - midia/quero-carregar-transportador/buscar-carga/caminhao-caixas-5-grande.webp
+  - midia/quero-carregar-transportador/buscar-carga/caminhao-caixas-5-mini.webp
+  - midia/quero-carregar-transportador/buscar-carga/deposito-1-grande.webp
+  - midia/quero-carregar-transportador/buscar-carga/deposito-1-mini.webp
   - midia/quero-carregar-transportador/buscar-carga/deposito-2-grande.webp
   - midia/quero-carregar-transportador/buscar-carga/deposito-2-mini.webp
+  - midia/quero-carregar-transportador/buscar-carga/deposito-3-grande.webp
+  - midia/quero-carregar-transportador/buscar-carga/deposito-3-mini.webp
+  - midia/quero-carregar-transportador/buscar-carga/deposito-4-grande.webp
+  - midia/quero-carregar-transportador/buscar-carga/deposito-4-mini.webp
+  - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-amarelo-8-grande.webp
+  - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-amarelo-8-mini.webp
   - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-azul-1-grande.webp
   - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-azul-1-mini.webp
+  - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-azul-6-grande.webp
+  - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-azul-6-mini.webp
   - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-frota-4-grande.webp
   - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-frota-4-mini.webp
+  - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-frota-frigorifico-2-grande.webp
+  - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-frota-frigorifico-2-mini.webp
   - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-laranja-3-grande.webp
   - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-laranja-3-mini.webp
+  - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-preto-5-grande.webp
+  - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-preto-5-mini.webp

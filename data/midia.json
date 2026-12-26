@@ -2321,6 +2321,24 @@
     },
     "sha1": "00cceffece16ca58bec264b5d468a10cc0360fac"
   },
+  "assets/quero-carregar-transportador/buscar-carga/desenho-construcao.png": {
+    "largura": 1200,
+    "altura": 900,
+    "bytes_original": 46662,
+    "mini": {
+      "arquivo": "midia/quero-carregar-transportador/buscar-carga/desenho-construcao-mini.webp",
+      "largura": 480,
+      "altura": 360,
+      "bytes": 4768
+    },
+    "grande": {
+      "arquivo": "midia/quero-carregar-transportador/buscar-carga/desenho-construcao-grande.webp",
+      "largura": 1200,
+      "altura": 900,
+      "bytes": 9450
+    },
+    "sha1": "39e74fe073a77cfb3e2c05df0928f67a31f4116e"
+  },
   "assets/quero-carregar-transportador/buscar-carga/desenho-deposito.png": {
     "largura": 1200,
     "altura": 900,
@@ -2338,6 +2356,42 @@
       "bytes": 11516
     },
     "sha1": "56607f1970e7817f9c568bb3f296bd5c91188b10"
+  },
+  "assets/quero-carregar-transportador/buscar-carga/desenho-mudanca.png": {
+    "largura": 1200,
+    "altura": 900,
+    "bytes_original": 37584,
+    "mini": {
+      "arquivo": "midia/quero-carregar-transportador/buscar-carga/desenho-mudanca-mini.webp",
+      "largura": 480,
+      "altura": 360,
+      "bytes": 3390
+    },
+    "grande": {
+      "arquivo": "midia/quero-carregar-transportador/buscar-carga/desenho-mudanca-grande.webp",
+      "largura": 1200,
+      "altura": 900,
+      "bytes": 7948
+    },
+    "sha1": "d7744e8f519e6f6d6ec7bb3146f7557cab523a06"
+  },
+  "assets/quero-carregar-transportador/buscar-carga/desenho-sacas.png": {
+    "largura": 1200,
+    "altura": 900,
+    "bytes_original": 58762,
+    "mini": {
+      "arquivo": "midia/quero-carregar-transportador/buscar-carga/desenho-sacas-mini.webp",
+      "largura": 480,
+      "altura": 360,
+      "bytes": 6138
+    },
+    "grande": {
+      "arquivo": "midia/quero-carregar-transportador/buscar-carga/desenho-sacas-grande.webp",
+      "largura": 1200,
+      "altura": 900,
+      "bytes": 13902
+    },
+    "sha1": "d67cb5938d1b39e3548c06fb6358f09eb2fea642"
   },
   "assets/quero-carregar-transportador/buscar-carga/estoque-1.jpg": {
     "largura": 1365,
@@ -3203,6 +3257,24 @@
     },
     "sha1": "ae8d12d48d4c06aeabe2dec4a306fd48c25c01e8"
   },
+  "assets/quero-transportar-embarcador/buscar-caminhao/desenho-caminhao-bau.png": {
+    "largura": 1200,
+    "altura": 900,
+    "bytes_original": 51098,
+    "mini": {
+      "arquivo": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-caminhao-bau-mini.webp",
+      "largura": 480,
+      "altura": 360,
+      "bytes": 4532
+    },
+    "grande": {
+      "arquivo": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-caminhao-bau-grande.webp",
+      "largura": 1200,
+      "altura": 900,
+      "bytes": 10070
+    },
+    "sha1": "fab248b03b7c014695e0925d85771a406ee90eef"
+  },
   "assets/quero-transportar-embarcador/buscar-caminhao/desenho-carreta-laranja.png": {
     "largura": 1200,
     "altura": 900,
@@ -3221,23 +3293,23 @@
     },
     "sha1": "40099258e9855de61ad74aae1c0f48304059a1d8"
   },
-  "assets/quero-transportar-embarcador/buscar-caminhao/desenho-frota.png": {
+  "assets/quero-transportar-embarcador/buscar-caminhao/desenho-van.png": {
     "largura": 1200,
     "altura": 900,
-    "bytes_original": 49435,
+    "bytes_original": 42654,
     "mini": {
-      "arquivo": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-frota-mini.webp",
+      "arquivo": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-van-mini.webp",
       "largura": 480,
       "altura": 360,
-      "bytes": 5686
+      "bytes": 3820
     },
     "grande": {
-      "arquivo": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-frota-grande.webp",
+      "arquivo": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-van-grande.webp",
       "largura": 1200,
       "altura": 900,
-      "bytes": 12064
+      "bytes": 8324
     },
-    "sha1": "b3310644bad49de0a729afa40980fbda1fc4eaa9"
+    "sha1": "dd4e82b8b0fdaed468a7f3acc7699bc9cff7a747"
   },
   "assets/quero-transportar-embarcador/marca-embarcador/android-chrome-192x192.png": {
     "largura": 192,
