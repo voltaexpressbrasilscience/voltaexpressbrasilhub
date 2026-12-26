@@ -1,5 +1,11 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.18] — 26/12/2026 · branch `feature/2026-12-26-acessibilidade-das-secoes`
+### Corrigido
+- Acessibilidade (C8 do MVP): em Demonstrações e Marca, 3 pares de links tinham o mesmo texto (como "Ver os 12 no acervo") e levavam a coleções diferentes. Agora cada um diz o nome da coleção.
+### Testes
+- `scripts/testar_navegacao.mjs`: nas 9 seções e em todos os relatórios, os títulos não pulam nível, toda imagem tem texto alternativo, todo link e botão tem nome, e links de mesmo texto levam ao mesmo lugar.
+
 ## [7.4.17] — 26/12/2026 · branch `feature/2026-12-26-links-dos-relatorios`
 ### Corrigido
 - Relatórios: 14 links entre documentos davam 404, porque apontavam para o arquivo `.md` de origem. Agora abrem o relatório publicado no Hub. O documento que não está no Hub aparece como texto, sem link.

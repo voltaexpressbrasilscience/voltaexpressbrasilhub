@@ -271,7 +271,7 @@ function galeriaColecao(nome, itens, limite = 8) {
   return `<section class="section">
     <h2>${esc(nome)} <span class="tag">${itens.length}</span></h2>
     <div class="galeria">${itens.slice(0, limite).map(peca).join("")}</div>
-    ${itens.length > limite ? `<p class="fonte"><a href="${link}">Ver os ${itens.length} no acervo →</a></p>` : ""}
+    ${itens.length > limite ? `<p class="fonte"><a href="${link}">Ver os ${itens.length} no acervo: ${esc(nome)} →</a></p>` : ""}
   </section>`;
 }
 

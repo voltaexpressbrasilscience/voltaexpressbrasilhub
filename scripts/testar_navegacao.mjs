@@ -129,6 +129,35 @@ test("todo relatório da lista abre pelo próprio link", async () => {
   }
 });
 
+// C8: o que dá para conferir no HTML, sem navegador. Contraste e tamanho continuam com o axe.
+test("acessibilidade: títulos, nomes e imagens nas 9 seções e em todo relatório", async () => {
+  const texto = (h) => h.replace(/<[^>]+>/g, " ").replace(/&[a-z]+;|&#\d+;/g, " ").replace(/\s+/g, " ").trim();
+  const atributo = (tag, nome) => tag.match(new RegExp(`\\s${nome}="([^"]*)"`))?.[1];
+  let links = 0, imagens = 0;
+  for (const hash of [...Object.keys(SECOES), ...relatorios.map((r) => `relatorios/${encodeURIComponent(r.id)}`)]) {
+    await ir(`#/${hash}`);
+    const onde = hash || "visao-geral", tela = app.innerHTML;
+    let anterior = 0;
+    for (const [, n, dentro] of tela.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/g)) {
+      assert.ok(texto(dentro), `${onde}: título vazio`);
+      assert.ok(!anterior || +n <= anterior + 1, `${onde}: de h${anterior} para h${n} em "${texto(dentro)}"`);
+      anterior = +n;
+    }
+    for (const [tag] of tela.matchAll(/<img\b[^>]*>/g)) { imagens++; assert.notEqual(atributo(tag, "alt"), undefined, `${onde}: imagem sem alt: ${tag}`); }
+    const destinos = new Map();
+    for (const [, tipo, atributos, dentro] of tela.matchAll(/<(a|button)\b([^>]*)>([\s\S]*?)<\/\1>/g)) {
+      const nome = atributo(atributos, "aria-label") ?? texto(dentro.replace(/<img\b[^>]*>/g, (i) => ` ${atributo(i, "alt") ?? ""} `));
+      assert.ok(nome, `${onde}: ${tipo} sem nome: ${atributos}`);
+      if (tipo === "button") continue;
+      links++;
+      const destino = atributo(atributos, "href");
+      assert.equal(destinos.get(nome) ?? destino, destino, `${onde}: "${nome}" leva a 2 lugares`);
+      destinos.set(nome, destino);
+    }
+  }
+  assert.ok(links > 50 && imagens > 50, `mediu pouco: ${links} links e ${imagens} imagens`);
+});
+
 test("documento citado: abre o relatório publicado, e vira texto quando não está no Hub", async () => {
   await ir("#/relatorios/plataforma-relatorio");
   const artigo = app.innerHTML.slice(app.innerHTML.indexOf('<article class="artigo">'));
