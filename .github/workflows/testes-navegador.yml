@@ -1,0 +1,44 @@
+# Abre o Hub num navegador a cada push nas branches de desenvolvimento e em cada pull request:
+# as 9 seções, um relatório, o acervo, os avisos de erro, o axe e o teclado. Só confere, não publica nada.
+name: Testes do Hub no navegador
+
+on:
+  push:
+    branches: [main, "developer-*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: navegador-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  navegador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: e2e
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: e2e/package-lock.json
+      - run: npm ci
+      - name: Instalar o Chromium do Playwright
+        run: npm run instalar
+      - name: Testes no navegador
+        run: npm test
+      - name: Relatório dos testes
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-playwright
+          path: e2e/playwright-report/
+          retention-days: 14
