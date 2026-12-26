@@ -65,9 +65,9 @@ export function comparacao(indicadores) {
     </li>`).join("")}</ul>`;
 }
 
-/** `nome` identifica a tabela para o leitor de tela. A área recebe foco: no celular, ela rola de lado e o teclado precisa alcançar o fim. */
+/** `nome` identifica a tabela para o leitor de tela. A área nasce com foco, para o teclado rolar até o fim no celular; o js/main.js tira o foco das que cabem na tela. */
 export function tabela(colunas, linhas, nome = "Dados em tabela") {
-  return `<div class="tabela-wrap" role="region" tabindex="0" aria-label="${esc(nome)}"><table class="tabela">
+  return `<div class="tabela-wrap" role="region" tabindex="0" aria-label="${esc(nome)}" data-nome="${esc(nome)}"><table class="tabela">
     <thead><tr>${colunas.map((c) => `<th class="${c.num ? "num" : ""}" scope="col">${esc(c.titulo)}</th>`).join("")}</tr></thead>
     <tbody>${linhas.map((l) => `<tr>${colunas.map((c) => `<td class="${c.num ? "num" : ""}">${c.html ? l[c.chave] : esc(l[c.chave])}</td>`).join("")}</tr>`).join("")}</tbody>
   </table></div>`;

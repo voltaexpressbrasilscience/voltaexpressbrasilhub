@@ -34,13 +34,14 @@ const menu = [...html.matchAll(/data-rota="([^"]+)"/g)].map((m, i) => elemento({
 const faixa = elemento({ scrollLeft: 0, getBoundingClientRect: () => ({ left: 0, width: 300 }) });
 const app = elemento();
 const porId = { app };
+const tabelasNaTela = [];
 const pagina = elemento({
   title: "",
   getElementById: (id) => (porId[id] ??= elemento()),
   querySelector: (s) => (s === ".hub-tabs" ? faixa : s === ".hub-tabs ul" ? abas : null),
-  querySelectorAll: (s) => (s === ".hub-tabs a" ? menu : []),
+  querySelectorAll: (s) => (s === ".hub-tabs a" ? menu : s.startsWith("#app .tabela-wrap") ? tabelasNaTela : []),
 });
-class ObservadorDeTamanho { constructor(aviso) { this.aviso = aviso; } observe(alvo) { alvo.mudou = this.aviso; } }
+class ObservadorDeTamanho { constructor(aviso) { this.aviso = aviso; } observe(alvo) { alvo.mudou = this.aviso; } disconnect() {} }
 const janela = elemento({ scrollTo() {}, print() {}, ResizeObserver: ObservadorDeTamanho });
 
 /* ---------- rede de mentira: lê os arquivos do próprio repositório ---------- */
@@ -209,6 +210,22 @@ test("faixa de abas: a aba da seção aberta vai para o meio da faixa", async ()
 });
 
 // O cartão esconde o que passa da borda: a 320 px, uma palavra comprida no título saía cortada.
+test("só a tabela que rola de lado para no Tab, e isso muda com a largura", async () => {
+  const area = elemento({ dataset: { nome: "Ofertas" }, scrollWidth: 430, clientWidth: 341 });
+  tabelasNaTela.push(area);
+  await ir("#/negocios");
+  const estado = () => ["role", "tabindex", "aria-label"].map((n) => area.getAttribute(n));
+  area.mudou();
+  assert.deepEqual(estado(), ["region", "0", "Ofertas"]);
+  area.clientWidth = 430;
+  area.mudou();
+  assert.deepEqual(estado(), [null, null, null]);
+  area.clientWidth = 341;
+  area.mudou();
+  assert.deepEqual(estado(), ["region", "0", "Ofertas"]);
+  tabelasNaTela.length = 0;
+});
+
 test("cartão: o título quebra palavra comprida", () => {
   const css = readFileSync(resolve(RAIZ, "style.css"), "utf8");
   assert.match(css.match(/\.peca-info strong\s*{([^}]*)}/)?.[1] ?? "", /overflow-wrap:\s*anywhere/);

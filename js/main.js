@@ -69,6 +69,26 @@ function mostrarAbaAtiva() {
   faixa.scrollLeft += a.left + a.width / 2 - (f.left + f.width / 2);
 }
 
+/** Só a tabela que rola de lado para no Tab; a que cabe na tela não vira parada sem ação (C8). */
+function ajustarFocoDasTabelas() {
+  document.querySelectorAll("#app .tabela-wrap").forEach((area) => {
+    if (area.scrollWidth > area.clientWidth) {
+      area.setAttribute("role", "region");
+      area.setAttribute("tabindex", "0");
+      area.setAttribute("aria-label", area.dataset.nome);
+    } else if (area !== document.activeElement) {
+      ["role", "tabindex", "aria-label"].forEach((nome) => area.removeAttribute(nome));
+    }
+  });
+}
+/* Confere de novo quando a largura muda ou quando "Ver dados em tabela" abre. */
+const observadorDeTabelas = "ResizeObserver" in window ? new ResizeObserver(ajustarFocoDasTabelas) : null;
+function observarTabelas() {
+  if (!observadorDeTabelas) return;
+  observadorDeTabelas.disconnect();
+  document.querySelectorAll("#app .tabela-wrap, #app .tabela-wrap > table").forEach((e) => observadorDeTabelas.observe(e));
+}
+
 async function navegar() {
   const app = document.getElementById("app");
   const { secao, id, parametros } = lerHash();
@@ -116,6 +136,7 @@ async function navegar() {
     }
   }
   if (minha !== navegacaoAtual) return;
+  observarTabelas();
   // Ao trocar de seção, o foco vai para o conteúdo (leitor de tela anuncia a nova página).
   // Na primeira carga não: o Tab deve começar pelo "Pular para o conteúdo" e pelo menu.
   if (mudouDeSecao && !primeiraCarga) {

@@ -2,11 +2,11 @@
 
 ## [7.4.16] — 25/12/2026 · branch `feature/2026-12-25-tabela-e-links`
 ### Corrigido
-- Acessibilidade (C8 do MVP): as tabelas recebem foco e nome, e as setas do teclado rolam a tabela no celular.
+- Acessibilidade (C8 do MVP): a tabela que rola de lado recebe foco e nome, e as setas do teclado a rolam no celular. A que cabe na tela não para no Tab.
 - Os links de fonte de Negócios e "Ver pesquisa", em Explicações, passam a ter pelo menos 24 px de altura.
 - O gráfico da Jornada fica legível no celular: os números e as datas dos eixos tinham cerca de 4 px e passam a ter pelo menos 11. As datas do meio mostram só o ano.
 ### Testes
-- `scripts/testar_navegacao.mjs`: toda tabela das 9 seções tem foco e nome.
+- `scripts/testar_navegacao.mjs`: toda tabela das 9 seções nasce com foco e nome, e só a que rola continua com eles.
 
 ## [7.4.15] — 25/12/2026 · branch `feature/2026-12-25-readme-confere`
 ### Adicionado
