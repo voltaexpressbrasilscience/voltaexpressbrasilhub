@@ -240,6 +240,55 @@ test("seção superada termina antes: a nova continua marcada como carregando", 
   }
 });
 
+// C8: o Esc, o foco preso na janela e a volta ao material são do <dialog> do navegador. Aqui fica o que é código do Hub.
+test("visualizador: abre um material de cada formato com título e Fechar, fecha e se esvazia", async () => {
+  const dialogo = porId.visualizador;
+  Object.assign(dialogo, { open: false, showModal() { this.open = true; }, close() { this.open = false; this.disparar("close", {}); } });
+  assert.match(html, /<dialog[^>]* id="visualizador"[^>]* aria-labelledby="vis-titulo"/);
+  const { itens } = JSON.parse(readFileSync(resolve(RAIZ, "data/conteudo.json"), "utf8"));
+  // O código vem de um arquivo: a janela só abre quando ele chega.
+  const abrir = async (id) => {
+    pagina.disparar("click", { target: { closest: (s) => (s === "[data-peca]" ? { dataset: { peca: id } } : null) } });
+    for (let i = 0; i < 400 && !dialogo.open; i++) await pausa(5);
+  };
+  const alvo = (seletor) => ({ target: { closest: (s) => (s === seletor ? {} : null) } });
+  const formatos = [...new Set(itens.map((i) => i.formato))];
+  assert.ok(formatos.length >= 5, formatos.join());
+  for (const formato of formatos) {
+    await abrir(itens.find((i) => i.formato === formato).id);
+    assert.equal(dialogo.open, true, formato);
+    assert.match(dialogo.innerHTML, /<h2 id="vis-titulo">[^<]+<\/h2>/, formato);
+    // O primeiro que recebe o foco é o Fechar.
+    assert.match(dialogo.innerHTML.match(/<(?:a|button|video|iframe|pre)\b[^>]*>/)[0], /^<button[^>]* aria-label="Fechar" data-fechar>/, formato);
+    if (formato === "codigo") assert.match(dialogo.innerHTML, /<pre tabindex="0" role="region" aria-label="Código de [^"]+"><code>[^<]{50}/);
+    dialogo.disparar("click", alvo("[data-fechar]"));
+    assert.equal(dialogo.open, false, formato);
+    assert.equal(dialogo.innerHTML, "", formato);
+  }
+  // Clique fora da janela também fecha; dentro dela, não.
+  await abrir(itens[0].id);
+  dialogo.disparar("click", alvo("nada"));
+  assert.equal(dialogo.open, true);
+  dialogo.disparar("click", { target: dialogo });
+  assert.equal(dialogo.open, false);
+  // Arquivo de código que não existe: avisa, em vez de mostrar a página 404.
+  const { carregar } = await import("../js/data.js");
+  const codigo = (await carregar("conteudo")).itens.find((i) => i.formato === "codigo");
+  const { arquivo } = codigo;
+  const { fetch } = globalThis;
+  codigo.arquivo = "nao-existe.html";
+  globalThis.fetch = async () => ({ ok: false, status: 404, text: async () => "página 404" });
+  try {
+    await abrir(codigo.id);
+    assert.match(dialogo.innerHTML, /Não foi possível carregar o arquivo/);
+    assert.doesNotMatch(dialogo.innerHTML, /página 404/);
+  } finally {
+    codigo.arquivo = arquivo;
+    globalThis.fetch = fetch;
+    dialogo.close();
+  }
+});
+
 test("faixa de abas: a aba da seção aberta vai para o meio da faixa", async () => {
   await ir("#/marca");
   const meio = () => { const aba = menu.find((a) => a.dataset.rota === "marca").getBoundingClientRect(); return aba.left + aba.width / 2; };

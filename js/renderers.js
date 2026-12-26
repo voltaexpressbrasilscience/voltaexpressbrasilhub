@@ -162,8 +162,9 @@ export async function abrirVisualizador(item) {
       ? `<iframe width="960" height="540" src="https://www.youtube-nocookie.com/embed/${esc(item.youtube)}" title="${esc(item.titulo)}" allowfullscreen></iframe>`
       : `<video src="${esc(item.arquivo)}" ${item.capa ? `poster="${esc(item.capa)}"` : ""} controls preload="none"></video>`;
   } else if (item.formato === "codigo") {
-    const texto = await fetch(item.arquivo).then((r) => r.text()).catch(() => "Não foi possível carregar o arquivo.");
-    corpo = `<pre><code>${esc(texto)}</code></pre>`;
+    const texto = await fetch(item.arquivo).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.text(); }).catch(() => "Não foi possível carregar o arquivo.");
+    // O código rola por dentro: com foco e nome, o teclado o alcança em todo navegador (C8).
+    corpo = `<pre tabindex="0" role="region" aria-label="Código de ${esc(item.titulo)}"><code>${esc(texto)}</code></pre>`;
   } else {
     corpo = `<p>Pré-visualização indisponível para este formato.</p>`;
   }

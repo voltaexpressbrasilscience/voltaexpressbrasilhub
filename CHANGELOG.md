@@ -1,5 +1,12 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.19] — 26/12/2026 · branch `feature/2026-12-26-visualizador-no-teclado`
+### Corrigido
+- Visualizador (C8 do MVP): o código de um protótipo, que rola por dentro, recebe foco e nome em todo navegador. Antes, isso dependia de o navegador fazer sozinho.
+- Visualizador (C6): se o arquivo de código não existir, aparece "Não foi possível carregar o arquivo", e não o conteúdo da página de erro.
+### Testes
+- `scripts/testar_navegacao.mjs`: o visualizador abre um material de cada formato com título e "Fechar", fecha e se esvazia.
+
 ## [7.4.18] — 26/12/2026 · branch `feature/2026-12-26-acessibilidade-das-secoes`
 ### Corrigido
 - Acessibilidade (C8 do MVP): em Demonstrações e Marca, 3 pares de links tinham o mesmo texto (como "Ver os 12 no acervo") e levavam a coleções diferentes. Agora cada um diz o nome da coleção.
