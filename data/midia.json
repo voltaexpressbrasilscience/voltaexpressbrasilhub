@@ -845,24 +845,6 @@
     },
     "sha1": "bcc4f83f33c9ab2a9d2fd0f7c516040db90c6bbd"
   },
-  "assets/historico/v1-ferrex-2023/fotos/IMG-20230617-WA0001.jpg": {
-    "largura": 1273,
-    "altura": 718,
-    "bytes_original": 119678,
-    "mini": {
-      "arquivo": "midia/historico/v1-ferrex-2023/fotos/img-20230617-wa0001-mini.webp",
-      "largura": 480,
-      "altura": 271,
-      "bytes": 9566
-    },
-    "grande": {
-      "arquivo": "midia/historico/v1-ferrex-2023/fotos/img-20230617-wa0001-grande.webp",
-      "largura": 1273,
-      "altura": 718,
-      "bytes": 37512
-    },
-    "sha1": "2bc388f9ff16971418a3554d45ff1e98339ccd21"
-  },
   "assets/historico/versoes-1-a-4/originais/ferrex-3-v2-desktop.jpg": {
     "largura": 1649,
     "altura": 1002,

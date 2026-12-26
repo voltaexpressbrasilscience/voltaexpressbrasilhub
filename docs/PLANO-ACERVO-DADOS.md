@@ -1,7 +1,7 @@
 # Plano: o acervo da `veb-para-hub` como dado para decisão
 
 > 21/11/2026 · DG veb · pedido do Douglas: "cada item que está em C:\veb\veb-para-hub esteja no repositório e seja exibido de forma de dado e oriente tomadas de decisão no voltaexpressbrasilhub".
-> Controle item a item: [`catalogo-veb-para-hub.json`](catalogo-veb-para-hub.json) (163 linhas: origem, destino no Hub, se está no Git, se é exibido, coleção).
+> Controle item a item: [`catalogo-veb-para-hub.json`](catalogo-veb-para-hub.json) (162 linhas, sem a versão repetida de uma pauta: origem, destino no Hub, se está no Git, se é exibido, coleção).
 
 ## 1. Onde estamos
 

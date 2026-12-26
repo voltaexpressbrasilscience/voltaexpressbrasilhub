@@ -1,29 +1,29 @@
 {
   "resumo": {
     "gerado_em": "2026-12-26",
-    "total": 263,
+    "total": 253,
     "duplicados": 0,
-    "ocultos_pela_curadoria": 47,
+    "ocultos_pela_curadoria": 57,
     "por_formato": {
       "texto": 1,
       "codigo": 12,
-      "imagem": 236,
+      "imagem": 226,
       "documento": 12,
       "video": 2
     },
     "por_finalidade": {
       "explicacao": 2,
-      "demonstracao": 132,
-      "marca": 95,
-      "pesquisa": 20,
+      "demonstracao": 126,
+      "marca": 92,
+      "pesquisa": 19,
       "analise": 4,
       "relatorio": 8,
       "dashboard": 2
     },
     "por_persona": {
-      "institucional": 147,
-      "caminhoneiro": 64,
-      "embarcador": 52
+      "institucional": 143,
+      "caminhoneiro": 63,
+      "embarcador": 47
     }
   },
   "itens": [
@@ -994,23 +994,6 @@
       "grande": "midia/historico/v1-ferrex-2023/fotos/img-20230615-wa0012-grande.webp",
       "largura": 1600,
       "altura": 900
-    },
-    {
-      "id": "historico/v1-ferrex-2023/fotos/IMG-20230617-WA0001.jpg",
-      "titulo": "Cronograma de reunião do Ferrex",
-      "resumo": "Pauta com horários e responsáveis de uma reunião de estudos (jun/2023).",
-      "formato": "imagem",
-      "finalidade": "pesquisa",
-      "persona": "institucional",
-      "colecao": "Origem: Ferrex (2023): fotos e estudos da equipe",
-      "fonte": "Fotos e prints da equipe em junho de 2023, quando a Volta Express Brasil nasceu com o nome Ferrex",
-      "data": "2023-06-17",
-      "arquivo": "assets/historico/v1-ferrex-2023/fotos/IMG-20230617-WA0001.jpg",
-      "bytes": 119678,
-      "mini": "midia/historico/v1-ferrex-2023/fotos/img-20230617-wa0001-mini.webp",
-      "grande": "midia/historico/v1-ferrex-2023/fotos/img-20230617-wa0001-grande.webp",
-      "largura": 1273,
-      "altura": 718
     },
     {
       "id": "historico/versoes-1-a-4/originais/ferrex-3-v2-desktop.jpg",
@@ -2495,23 +2478,6 @@
       "altura": 345
     },
     {
-      "id": "quero-carregar-transportador/buscar-carga/estrada.jpg",
-      "titulo": "Visão Geral de Rotas Rodoviárias",
-      "resumo": "Fotografia panorâmica de rodovia para compor a busca de rotas.",
-      "formato": "imagem",
-      "finalidade": "demonstracao",
-      "persona": "caminhoneiro",
-      "colecao": "Fluxo: buscar carga",
-      "fonte": "Acervo Volta Express",
-      "data": "2026-08-20",
-      "arquivo": "assets/quero-carregar-transportador/buscar-carga/estrada.jpg",
-      "bytes": 175983,
-      "mini": "midia/quero-carregar-transportador/buscar-carga/estrada-mini.webp",
-      "grande": "midia/quero-carregar-transportador/buscar-carga/estrada-grande.webp",
-      "largura": 1024,
-      "altura": 682
-    },
-    {
       "id": "quero-carregar-transportador/marca-transportador/android-chrome-192x192.png",
       "titulo": "Atalhos PWA Android (192x192)",
       "resumo": "Ativo visual PWA e ícones de atalho móvel (Android/iOS).",
@@ -3022,40 +2988,6 @@
       "altura": 458
     },
     {
-      "id": "quero-transportar-embarcador/buscar-caminhao/caminhao-branco-12.jpg",
-      "titulo": "Veículo Disponível - Branco",
-      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
-      "formato": "imagem",
-      "finalidade": "demonstracao",
-      "persona": "embarcador",
-      "colecao": "Fluxo: buscar caminhão",
-      "fonte": "Acervo Volta Express",
-      "data": "2026-08-20",
-      "arquivo": "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-branco-12.jpg",
-      "bytes": 38158,
-      "mini": "midia/quero-transportar-embarcador/buscar-caminhao/caminhao-branco-12-mini.webp",
-      "grande": "midia/quero-transportar-embarcador/buscar-caminhao/caminhao-branco-12-grande.webp",
-      "largura": 344,
-      "altura": 386
-    },
-    {
-      "id": "quero-transportar-embarcador/buscar-caminhao/caminhao-container-11.jpg",
-      "titulo": "Veículo Porta-Contêiner",
-      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
-      "formato": "imagem",
-      "finalidade": "demonstracao",
-      "persona": "embarcador",
-      "colecao": "Fluxo: buscar caminhão",
-      "fonte": "Acervo Volta Express",
-      "data": "2026-08-20",
-      "arquivo": "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-container-11.jpg",
-      "bytes": 109374,
-      "mini": "midia/quero-transportar-embarcador/buscar-caminhao/caminhao-container-11-mini.webp",
-      "grande": "midia/quero-transportar-embarcador/buscar-caminhao/caminhao-container-11-grande.webp",
-      "largura": 611,
-      "altura": 479
-    },
-    {
       "id": "quero-transportar-embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao (2).jpg",
       "titulo": "Veículo em Pátio de CD 01",
       "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
@@ -3073,40 +3005,6 @@
       "altura": 3640
     },
     {
-      "id": "quero-transportar-embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao (3).jpg",
-      "titulo": "Veículo em Pátio de CD 02",
-      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
-      "formato": "imagem",
-      "finalidade": "demonstracao",
-      "persona": "embarcador",
-      "colecao": "Fluxo: buscar caminhão",
-      "fonte": "Acervo Volta Express",
-      "data": "2026-08-20",
-      "arquivo": "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao (3).jpg",
-      "bytes": 81793,
-      "mini": "midia/quero-transportar-embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao-3-mini.webp",
-      "grande": "midia/quero-transportar-embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao-3-grande.webp",
-      "largura": 1024,
-      "altura": 704
-    },
-    {
-      "id": "quero-transportar-embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao.jpg",
-      "titulo": "Veículo em Pátio de CD 03",
-      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
-      "formato": "imagem",
-      "finalidade": "demonstracao",
-      "persona": "embarcador",
-      "colecao": "Fluxo: buscar caminhão",
-      "fonte": "Acervo Volta Express",
-      "data": "2026-08-20",
-      "arquivo": "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao.jpg",
-      "bytes": 111367,
-      "mini": "midia/quero-transportar-embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao-mini.webp",
-      "grande": "midia/quero-transportar-embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao-grande.webp",
-      "largura": 1024,
-      "altura": 768
-    },
-    {
       "id": "quero-transportar-embarcador/buscar-caminhao/caminhao-no-deposito.jpg",
       "titulo": "Veículo em Galpão / Depósito",
       "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
@@ -3122,23 +3020,6 @@
       "grande": "midia/quero-transportar-embarcador/buscar-caminhao/caminhao-no-deposito-grande.webp",
       "largura": 5464,
       "altura": 3640
-    },
-    {
-      "id": "quero-transportar-embarcador/buscar-caminhao/caminhao-verde-9.jpg",
-      "titulo": "Veículo Disponível - Verde 02",
-      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
-      "formato": "imagem",
-      "finalidade": "demonstracao",
-      "persona": "embarcador",
-      "colecao": "Fluxo: buscar caminhão",
-      "fonte": "Acervo Volta Express",
-      "data": "2026-08-20",
-      "arquivo": "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-verde-9.jpg",
-      "bytes": 64910,
-      "mini": "midia/quero-transportar-embarcador/buscar-caminhao/caminhao-verde-9-mini.webp",
-      "grande": "midia/quero-transportar-embarcador/buscar-caminhao/caminhao-verde-9-grande.webp",
-      "largura": 498,
-      "altura": 434
     },
     {
       "id": "quero-transportar-embarcador/buscar-caminhao/caminhao.png",
@@ -3957,23 +3838,6 @@
       "altura": 1536
     },
     {
-      "id": "voltaexpressbrasil/veb-mkt-3/caminhao-na-mecanica.jpg",
-      "titulo": "Caminhão em Oficina Mecânica",
-      "resumo": "Foto temática de caminhão em oficina mecânica.",
-      "formato": "imagem",
-      "finalidade": "marca",
-      "persona": "institucional",
-      "colecao": "Frotas e rodovias",
-      "fonte": "Acervo Volta Express",
-      "data": "2026-08-20",
-      "arquivo": "assets/voltaexpressbrasil/veb-mkt-3/caminhao-na-mecanica.jpg",
-      "bytes": 110007,
-      "mini": "midia/voltaexpressbrasil/veb-mkt-3/caminhao-na-mecanica-mini.webp",
-      "grande": "midia/voltaexpressbrasil/veb-mkt-3/caminhao-na-mecanica-grande.webp",
-      "largura": 1024,
-      "altura": 682
-    },
-    {
       "id": "voltaexpressbrasil/veb-mkt-3/caminhao-no-tunel.jpg",
       "titulo": "Caminhão em Rodovia (Túnel)",
       "resumo": "Foto artística de caminhão em túnel.",
@@ -4212,23 +4076,6 @@
       "altura": 1536
     },
     {
-      "id": "voltaexpressbrasil/veb-mkt-3/Volta-Express-painel-1.jpg",
-      "titulo": "Painel de Controle de Veículo",
-      "resumo": "Foto do painel de controle de veículo.",
-      "formato": "imagem",
-      "finalidade": "marca",
-      "persona": "institucional",
-      "colecao": "Frotas e rodovias",
-      "fonte": "Acervo Volta Express",
-      "data": "2026-08-20",
-      "arquivo": "assets/voltaexpressbrasil/veb-mkt-3/Volta-Express-painel-1.jpg",
-      "bytes": 274617,
-      "mini": "midia/voltaexpressbrasil/veb-mkt-3/volta-express-painel-1-mini.webp",
-      "grande": "midia/voltaexpressbrasil/veb-mkt-3/volta-express-painel-1-grande.webp",
-      "largura": 2048,
-      "altura": 1152
-    },
-    {
       "id": "voltaexpressbrasil/veb-mkt-3/Volta-Express-parceiro-1.png",
       "titulo": "Selo de Parceiro Oficial 01",
       "resumo": "Selo de parceiro oficial.",
@@ -4261,23 +4108,6 @@
       "grande": "midia/voltaexpressbrasil/veb-mkt-3/volta-express-parceiro-2-grande.webp",
       "largura": 1024,
       "altura": 1024
-    },
-    {
-      "id": "voltaexpressbrasil/veb-mkt-3/Volta-Express-porto-1.jpg",
-      "titulo": "Operação Logística Portuária",
-      "resumo": "Foto de logística portuária e contêineres.",
-      "formato": "imagem",
-      "finalidade": "marca",
-      "persona": "institucional",
-      "colecao": "Frotas e rodovias",
-      "fonte": "Acervo Volta Express",
-      "data": "2026-08-20",
-      "arquivo": "assets/voltaexpressbrasil/veb-mkt-3/Volta-Express-porto-1.jpg",
-      "bytes": 120252,
-      "mini": "midia/voltaexpressbrasil/veb-mkt-3/volta-express-porto-1-mini.webp",
-      "grande": "midia/voltaexpressbrasil/veb-mkt-3/volta-express-porto-1-grande.webp",
-      "largura": 1024,
-      "altura": 683
     },
     {
       "id": "voltaexpressbrasil/veb-painel/carreta-1.png",

@@ -1,5 +1,13 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.27] — 26/12/2026 · branch `feature/2026-12-26-fotos-fora-do-site`
+### Alterado
+- Acervo: mais 9 fotos com marca d'água de banco de imagens ficam escondidas pela curadoria e fora da publicação, porque a licença não está confirmada. Continuam no repositório.
+- A pauta de junho de 2023 estava em duas versões. Fica uma só no acervo e na publicação.
+- `data/midia.json`, usado só pelos geradores, deixa de ser publicado: ele lista também as fotos escondidas.
+### Testes
+- `scripts/testar_fotos.mjs`: as 10 fotos não voltam, e nenhum item do acervo aponta para arquivo fora da publicação.
+
 ## [7.4.26] — 26/12/2026 · branch `feature/2026-12-26-desenhos-no-acervo`
 ### Alterado
 - Acervo: o mesmo conjunto de 8 desenhos dos cartões da landing. As outras 11 fotos que estavam nos cartões também ficam escondidas pela curadoria e fora da publicação, porque a licença não está confirmada. Continuam no repositório.

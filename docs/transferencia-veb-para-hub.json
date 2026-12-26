@@ -1,6 +1,6 @@
 {
  "origem": "C:/veb/veb-para-hub",
- "total": 163,
+ "total": 162,
  "arquivos": [
   {
    "origem": "3 Negocios/critt/ANEXO II (2).pdf",
@@ -361,12 +361,6 @@
    "sha256": "39994ec56fc56a4b81a74705cbbdaa992ed18bb9bcda3dd1c18cd34fa0b89a1a",
    "situacao": "copiado",
    "destino": "assets/historico/v1-ferrex-2023/fotos/IMG-20230615-WA0012.jpg"
-  },
-  {
-   "origem": "ferrex/IMG-20230617-WA0001.jpg",
-   "sha256": "d7613761fdf482210f63a3e10a65ae852703c9636cda1caa10b603d70366c8f6",
-   "situacao": "copiado",
-   "destino": "assets/historico/v1-ferrex-2023/fotos/IMG-20230617-WA0001.jpg"
   },
   {
    "origem": "forms/Anuncie sua cargacom o Volta Express (1-16).xlsx",

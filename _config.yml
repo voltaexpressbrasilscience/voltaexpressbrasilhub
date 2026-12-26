@@ -48,3 +48,37 @@ exclude:
   - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-laranja-3-mini.webp
   - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-preto-5-grande.webp
   - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-preto-5-mini.webp
+  # Mais 9 fotos com marca d'água de banco de imagens, até haver licença.
+  - assets/quero-carregar-transportador/buscar-carga/estrada.jpg
+  - assets/quero-transportar-embarcador/buscar-caminhao/caminhao-branco-12.jpg
+  - assets/quero-transportar-embarcador/buscar-caminhao/caminhao-container-11.jpg
+  - "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao (3).jpg"
+  - assets/quero-transportar-embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao.jpg
+  - assets/quero-transportar-embarcador/buscar-caminhao/caminhao-verde-9.jpg
+  - assets/voltaexpressbrasil/veb-mkt-3/Volta-Express-painel-1.jpg
+  - assets/voltaexpressbrasil/veb-mkt-3/Volta-Express-porto-1.jpg
+  - assets/voltaexpressbrasil/veb-mkt-3/caminhao-na-mecanica.jpg
+  - midia/quero-carregar-transportador/buscar-carga/estrada-grande.webp
+  - midia/quero-carregar-transportador/buscar-carga/estrada-mini.webp
+  - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-branco-12-grande.webp
+  - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-branco-12-mini.webp
+  - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-container-11-grande.webp
+  - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-container-11-mini.webp
+  - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao-3-grande.webp
+  - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao-3-mini.webp
+  - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao-grande.webp
+  - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao-mini.webp
+  - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-verde-9-grande.webp
+  - midia/quero-transportar-embarcador/buscar-caminhao/caminhao-verde-9-mini.webp
+  - midia/voltaexpressbrasil/veb-mkt-3/caminhao-na-mecanica-grande.webp
+  - midia/voltaexpressbrasil/veb-mkt-3/caminhao-na-mecanica-mini.webp
+  - midia/voltaexpressbrasil/veb-mkt-3/volta-express-painel-1-grande.webp
+  - midia/voltaexpressbrasil/veb-mkt-3/volta-express-painel-1-mini.webp
+  - midia/voltaexpressbrasil/veb-mkt-3/volta-express-porto-1-grande.webp
+  - midia/voltaexpressbrasil/veb-mkt-3/volta-express-porto-1-mini.webp
+  # O acervo usa outra versão desta pauta.
+  - assets/historico/v1-ferrex-2023/fotos/IMG-20230617-WA0001.jpg
+  - midia/historico/v1-ferrex-2023/fotos/img-20230617-wa0001-mini.webp
+  - midia/historico/v1-ferrex-2023/fotos/img-20230617-wa0001-grande.webp
+  # Índice usado só pelos geradores: lista também as fotos escondidas.
+  - data/midia.json

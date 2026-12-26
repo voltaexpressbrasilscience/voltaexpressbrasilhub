@@ -658,17 +658,6 @@
   "situacao": "exibido"
  },
  {
-  "origem": "ferrex/IMG-20230617-WA0001.jpg",
-  "ext": "jpg",
-  "kb": 116,
-  "no_hub": "assets/historico/v1-ferrex-2023/fotos/IMG-20230617-WA0001.jpg",
-  "anonimizado": null,
-  "git": true,
-  "exibido": true,
-  "colecao": "Origem: Ferrex (2023): fotos e estudos da equipe",
-  "situacao": "exibido"
- },
- {
   "origem": "forms/Anuncie sua cargacom o Volta Express (1-16).xlsx",
   "ext": "xlsx",
   "kb": 12,
