@@ -1,19 +1,19 @@
 {
   "resumo": {
     "gerado_em": "2026-12-26",
-    "total": 253,
+    "total": 252,
     "duplicados": 0,
-    "ocultos_pela_curadoria": 57,
+    "ocultos_pela_curadoria": 58,
     "por_formato": {
       "texto": 1,
       "codigo": 12,
-      "imagem": 226,
+      "imagem": 225,
       "documento": 12,
       "video": 2
     },
     "por_finalidade": {
       "explicacao": 2,
-      "demonstracao": 126,
+      "demonstracao": 125,
       "marca": 92,
       "pesquisa": 19,
       "analise": 4,
@@ -22,7 +22,7 @@
     },
     "por_persona": {
       "institucional": 143,
-      "caminhoneiro": 63,
+      "caminhoneiro": 62,
       "embarcador": 47
     }
   },
@@ -2034,23 +2034,6 @@
       "grande": "midia/quero-carregar-transportador/anunciar-caminhao/anunciar-caminhao-5-w990-da-kenworth-grande.webp",
       "largura": 2000,
       "altura": 1125
-    },
-    {
-      "id": "quero-carregar-transportador/anunciar-caminhao/anunciar-caminhao-6.png",
-      "titulo": "Formulário de Cadastro de Veículo 01",
-      "resumo": "Elemento de interface do formulário de anúncio de caminhão.",
-      "formato": "imagem",
-      "finalidade": "demonstracao",
-      "persona": "caminhoneiro",
-      "colecao": "Fluxo: anunciar caminhão",
-      "fonte": "Acervo Volta Express",
-      "data": "2026-08-20",
-      "arquivo": "assets/quero-carregar-transportador/anunciar-caminhao/anunciar-caminhao-6.png",
-      "bytes": 2209228,
-      "mini": "midia/quero-carregar-transportador/anunciar-caminhao/anunciar-caminhao-6-mini.webp",
-      "grande": "midia/quero-carregar-transportador/anunciar-caminhao/anunciar-caminhao-6-grande.webp",
-      "largura": 1536,
-      "altura": 1024
     },
     {
       "id": "quero-carregar-transportador/anunciar-caminhao/anunciar-caminhao-7.png",

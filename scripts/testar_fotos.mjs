@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 const caminho = (arq) => fileURLToPath(new URL(`../${arq}`, import.meta.url));
-const ler = (arq) => readFileSync(caminho(arq), "utf8");
+const ler = (arq) => readFileSync(caminho(arq), "utf8").replace(/\r\n/g, "\n");
 const FOTOS = [
   "quero-carregar-transportador/buscar-carga/caminhao-caixas-1",
   "quero-carregar-transportador/buscar-carga/caminhao-caixas-2",
@@ -68,4 +68,10 @@ test("as outras 9 fotos e a pauta repetida não estão no acervo nem na publica�
 test("nenhum item do acervo aponta para arquivo que não é publicado", () => {
   const fora = new Set(ler("_config.yml").replaceAll('"', "").split(/\r?\n/).map((l) => l.replace(/^  - /, "")));
   for (const i of itens) for (const a of [i.arquivo, i.mini, i.grande]) assert.equal(fora.has(a), false, a);
+});
+
+test("a foto do caminhão azul 6 não volta com nenhum dos dois nomes", () => {
+  const fora = ler("_config.yml"), copia = "quero-carregar-transportador/anunciar-caminhao/anunciar-caminhao-6", leves = "quero-transportar-embarcador/buscar-caminhao/caminhao-azul-6";
+  assert.equal(itens.some((i) => /caminhao-azul-6|anunciar-caminhao-6/.test(i.id)), false);
+  for (const a of [`assets/${copia}.png`, ...[copia, leves].flatMap((n) => [`midia/${n}-mini.webp`, `midia/${n}-grande.webp`])]) assert.ok(fora.includes(`  - ${a}\n`), a);
 });

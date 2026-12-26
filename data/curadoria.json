@@ -240,7 +240,9 @@
     },
     "assets/quero-carregar-transportador/anunciar-caminhao/anunciar-caminhao-6.png": {
       "titulo": "Formulário de Cadastro de Veículo 01",
-      "resumo": "Elemento de interface do formulário de anúncio de caminhão."
+      "resumo": "Elemento de interface do formulário de anúncio de caminhão.",
+      "publico": false,
+      "motivo": "Cópia de uma foto trocada por desenho nosso na landing; licença não confirmada"
     },
     "assets/quero-carregar-transportador/anunciar-caminhao/anunciar-caminhao-7.png": {
       "titulo": "Formulário de Cadastro de Veículo 02",

@@ -1,5 +1,11 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.28] — 26/12/2026 · branch `feature/2026-12-26-fotos-fora-do-site`
+### Alterado
+- Acervo: a cópia da foto do caminhão azul 6, que estava com outro nome, também fica escondida e fora da publicação. Continua no repositório.
+### Testes
+- `scripts/testar_fotos.mjs`: passa também em cópias do projeto feitas no Windows, e protege a foto nos dois nomes.
+
 ## [7.4.27] — 26/12/2026 · branch `feature/2026-12-26-fotos-fora-do-site`
 ### Alterado
 - Acervo: mais 9 fotos com marca d'água de banco de imagens ficam escondidas pela curadoria e fora da publicação, porque a licença não está confirmada. Continuam no repositório.
