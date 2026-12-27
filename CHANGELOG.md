@@ -1,5 +1,11 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.31] — 27/12/2026 · branch `feature/2026-12-27-pagina-de-erro`
+### Adicionado
+- `404.html`: endereço errado mostra uma página em português, com botão para a Visão geral. O servidor local faz o mesmo.
+### Testes
+- No navegador: a resposta continua 404, a página não rola de lado a 320 px, passa no axe e o botão leva à Visão geral, também dentro da pasta do GitHub Pages.
+
 ## [7.4.30] — 26/12/2026 · branch `feature/2026-12-26-docs-resumidos-v2`
 ### Alterado
 - Documentos do Hub revistos e resumidos: a proteção de dados aparece só como regra geral.

@@ -137,3 +137,27 @@ for (const width of [320, 375, 1280]) {
     await expect.poll(vao).toBe(12);
   });
 }
+
+test("C3 e C8: endereço errado mostra a página de erro do Hub, com a resposta 404", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const endereco of ["/nao-existe", "/pasta/que/nao-existe.html"]) {
+    const resposta = await page.goto(endereco);
+    expect(resposta.status()).toBe(404);
+    await expect(page).toHaveTitle("Página não encontrada | Hub Volta Express");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Página não encontrada");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([]);
+  }
+  const botao = page.getByRole("link", { name: "Ir para a Visão geral" });
+  expect((await botao.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await botao.click();
+  await expect(page).toHaveURL(/localhost:\d+\/(#\/)?$/);
+  await expect(app(page).locator("h1").first()).toBeVisible();
+});
+
+test("C3: no GitHub Pages, a página de erro volta para a pasta do Hub", async ({ context, page, request }) => {
+  const erro = await (await request.get("/nao-existe")).text();
+  await context.route("https://exemplo.github.io/**", (r) => r.fulfill({ status: 404, contentType: "text/html; charset=utf-8", body: erro }));
+  await page.goto("https://exemplo.github.io/voltaexpressbrasilhub/pasta/nao-existe");
+  await expect(page.getByRole("link", { name: "Ir para a Visão geral" })).toHaveJSProperty("href", "https://exemplo.github.io/voltaexpressbrasilhub/");
+});

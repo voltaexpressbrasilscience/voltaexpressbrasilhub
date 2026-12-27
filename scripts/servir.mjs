@@ -28,7 +28,11 @@ const arquivoDe = (caminho) => {
 const servidor = createServer((req, res) => {
   let arquivo = null;
   try { arquivo = arquivoDe(decodeURIComponent(new URL(req.url, "http://x").pathname)); } catch { /* endereço inválido: 404 */ }
-  if (!arquivo) { res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("Não encontrado"); return; }
+  if (!arquivo) { // como no GitHub Pages: a página de erro, com a resposta 404
+    res.writeHead(404, { "Content-Type": TIPOS[".html"], "Cache-Control": "no-store" });
+    createReadStream(join(RAIZ, "404.html")).on("error", () => res.end("Não encontrado")).pipe(res);
+    return;
+  }
   res.writeHead(200, { "Content-Type": TIPOS[extname(arquivo).toLowerCase()] ?? "application/octet-stream", "Cache-Control": "no-store" });
   createReadStream(arquivo).on("error", () => res.destroy()).pipe(res);
 });
