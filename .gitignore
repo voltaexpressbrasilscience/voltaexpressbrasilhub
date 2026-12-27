@@ -1,17 +1,19 @@
-# B0 — conteúdo interno: fica no disco e no repositório privado, nunca no repositório público
-assets/arquivos/banco-dados/
-assets/arquivos/forms/
-assets/arquivos/parceiros/
-assets/arquivos/pitch/
-assets/arquivos/prototipo/
-assets/arquivos/supabase/
-assets/arquivos/vaga-dev/
-assets/voltaexpressbrasil/live/
-assets/voltaexpressbrasil/qa-infos/
-# Material interno: nunca no Git
+# Nestas pastas, só entra no Git o que está liberado aqui com "!" (docs/B0-PROTECAO-DE-DADOS.md)
 assets/privado/
-# D13 (ver docs/DECISOES.md)
-assets/voltaexpressbrasil/midias/videos/volta-express-mapa.mp4
+assets/arquivos/*
+!assets/arquivos/documentacao/
+!assets/arquivos/json-dados/
+!assets/arquivos/qa-v5/
+assets/voltaexpressbrasil/*
+!assets/voltaexpressbrasil/inspiracoes/
+!assets/voltaexpressbrasil/midias/
+!assets/voltaexpressbrasil/qa-refs/
+!assets/voltaexpressbrasil/redes-sociais/
+!assets/voltaexpressbrasil/veb-*/
+assets/voltaexpressbrasil/midias/videos/*
+!assets/voltaexpressbrasil/midias/videos/release volta-express.mp4
+!assets/voltaexpressbrasil/midias/videos/volta-express-banner.png
+!assets/voltaexpressbrasil/midias/videos/volta-express-v4.2.mp4
 
 # Sistema e editores
 .DS_Store

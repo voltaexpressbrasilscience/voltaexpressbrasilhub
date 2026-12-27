@@ -9,7 +9,7 @@
 ## Comandos
 ```bash
 pip install -r scripts/requirements.txt
-python scripts/gerar_tudo.py       # regenera catálogo, jornada, pesquisa e relatórios (lê os outros repositórios em C:\veb)
+python scripts/gerar_tudo.py       # regenera catálogo, jornada, pesquisa e relatórios (lê os outros repositórios, na mesma pasta deste)
 python scripts/validar_dados.py    # schemas (JSON Schema draft-07), arquivos citados, nada privado, pesquisa sem dado pessoal
 node scripts/servir.mjs            # servidor local, sem Python (ou python scripts/servir.py)
 ```

@@ -2,7 +2,7 @@
 
 Os relatórios continuam sendo escritos em Markdown dentro de cada projeto (fonte única);
 o Hub só publica uma cópia convertida em HTML, com data e caminho de origem.
-Documentos com credenciais ou dados de teste (DEMONSTRACAO*.md) NUNCA entram na lista.
+Documentos de ambiente NUNCA entram na lista (ver PROIBIDOS).
 Requisito: pacote `markdown`.
 Uso: python scripts/gerar_relatorios.py
 """
@@ -17,7 +17,7 @@ import markdown
 
 from comum import DADOS, RAIZ, VEB, gravar_json
 
-# id, projeto, caminho relativo a C:\veb, tipo (relatorio | analise | explicacao)
+# id, projeto, caminho relativo à pasta dos projetos, tipo (relatorio | analise | explicacao)
 DOCUMENTOS = [
     ("landing-relatorio", "Landing", "voltaexpressbrasil/docs/RELATORIO.md", "relatorio"),
     ("landing-design-system", "Landing", "voltaexpressbrasil/docs/DESIGN-SYSTEM.md", "explicacao"),

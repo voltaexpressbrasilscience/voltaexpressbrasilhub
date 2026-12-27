@@ -4,7 +4,7 @@
 # Antes, sem Python: as referências locais da página e do manifesto existem,
 # e as 9 seções abrem com os dados reais (scripts/testar_navegacao.mjs).
 # Os geradores (catálogo, jornada, relatórios) rodam na máquina local, porque
-# leem os outros repositórios em C:\veb; aqui só se confere o resultado.
+# leem os outros repositórios; aqui só se confere o resultado.
 name: Validar dados do Hub
 
 on:

@@ -28,7 +28,7 @@ assets/voltaexpressbrasil/veb-public/favicon.png    # igual a assets/logo-volta-
 
 ## 2. Ocultos pela curadoria (não aparecem no Hub; +16,2 MB)
 assets/voltaexpressbrasil/midias/videos/volta express VID-20241117-WA0026.mp4    # Cópia idêntica de volta-express-v4.2.mp4 (mesmo SHA-1); mantida só a versão com nome descritivo
-assets/voltaexpressbrasil/qa-refs/imagem.png    # Print de anúncio de terceiro (Webmotors) com a barra do navegador pessoal
+assets/voltaexpressbrasil/qa-refs/imagem.png    # Imagem de terceiro
 midia/voltaexpressbrasil/midias/videos/volta-express-vid-20241117-wa0026-capa.webp    # capa do vídeo duplicado acima (derivado órfão)
 
 ## 2b. Derivados órfãos de itens ocultos em 27/10/2026 (D13–D15)

@@ -24,7 +24,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 ASSETS = RAIZ / "assets"
 MIDIA = RAIZ / "midia"          # derivados leves (WebP, capas de vídeo) gerados por otimizar_midia.py
 DADOS = RAIZ / "data"
-VEB = RAIZ.parent                # pasta que contém os 3 projetos (C:\veb)
+VEB = RAIZ.parent                # pasta que contém os 3 projetos
 
 # Conteúdo interno (B0): nunca entra no catálogo público nem é otimizado para publicação.
 PRIVADO = [
