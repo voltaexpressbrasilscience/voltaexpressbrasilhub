@@ -28,7 +28,7 @@ VEB = RAIZ.parent                # pasta que contém os 3 projetos (C:\veb)
 
 # Conteúdo interno (B0): nunca entra no catálogo público nem é otimizado para publicação.
 PRIVADO = [
-    "assets/privado",                       # originais com dados de terceiros (veb-para-hub, 15/11/2026)
+    "assets/privado",
     "assets/arquivos/banco-dados",
     "assets/arquivos/forms",
     "assets/arquivos/parceiros",

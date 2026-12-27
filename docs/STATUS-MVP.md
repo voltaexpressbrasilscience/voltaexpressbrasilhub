@@ -17,7 +17,7 @@
 ## O que já foi feito
 - **v7.0 (27/10/2026):** 8 seções com link próprio (Visão geral, Relatórios, Pesquisa, Demonstrações, Explicações, Jornada, Marca e Acervo), versão para impressão e visualizador com fonte, data e download.
 - **Dados versionados:** catálogo, jornada, relatórios e pesquisa gerados por script (`scripts/gerar_tudo.py`) e validados por JSON Schema em todo push e PR.
-- **Proteção no catálogo (B0.1):** pastas internas fora do catálogo publicado; vídeo do mapa e referências de terceiros ocultos (D13–D15).
+- **Proteção no catálogo (B0.1):** material interno e referências de terceiros fora do catálogo publicado (D13–D15).
 - **Conteúdo recente:** canais oficiais e o marco "Plataforma v3: pronta para demonstração".
 - **7.1.0 (09/11/2026, publicada):** limpeza pós-v7 (23 cópias, vídeo duplicado, `__pycache__`, `_redirects`) e 3 relatórios novos da plataforma (12 no total).
 - **7.2.0–7.2.1 (10/11/2026, local):** acervo histórico com 47 imagens curadas (origem: Ferrex 2023, versões 1 a 4, landing v5) e 4 marcos de 2023; o Ferrex aparece como a origem da Volta Express Brasil.
@@ -25,9 +25,9 @@
 ## O que falta para o MVP
 | # | Tarefa | Origem | Pronto quando |
 |---|---|---|---|
-| 1 | Revogar a credencial da URL do remoto e trocar a URL | B0.0 | `git remote get-url origin` sem token |
-| 2 | Criar o repositório privado `voltaexpressbrasil-interno` e mover as pastas internas da tabela do B0 (formulários, parceiros, pitch, protótipo, supabase, vaga, live, qa-infos e o vídeo do mapa) | B0.2 | `git ls-files` não lista nenhuma pasta do B0 |
-| 3 | Limpar o histórico com `git filter-repo` e forçar o push | B0.3 | Clone novo sem esses arquivos em nenhum commit |
+| 1 | Conferir as credenciais de acesso aos repositórios | B0.0 | Conferência do responsável |
+| 2 | Manter o material interno fora do repositório público | B0.2 | Conferência do responsável |
+| 3 | Conferir o histórico do repositório | B0.3 | Conferência do responsável |
 | 4 | ✅ 09/11/2026 (#6, 7.1.0). Tirar `scripts/__pycache__` do Git e remover os arquivos de `docs/remover-apos-v7.txt` (inclui `public/_redirects`) | V10, B3.3, B6.2 | `git ls-files scripts/__pycache__` vazio |
 | 5 | ✅ 10/11/2026 local (#7, fecha quando a `main` subir). Incluir o acervo histórico curado (versão 1 Ferrex 2023, v3/v4 e landing v5) com cortes e borrões feitos antes de entrar em `assets/` | Curadoria de 06/11/2026 | Novas coleções no Acervo e novos marcos na Jornada, validador passando |
 | 6 | ✅ 09/11/2026 (#8, 7.1.0). Publicar os relatórios aprovados da plataforma: `MATCH-PONTUACAO-V3.md`, `REFERENCIAS.md` e `DESIGN.md` | Curadoria de 06/11/2026 | Novas entradas em `scripts/gerar_relatorios.py` e em `#/relatorios` |
@@ -39,9 +39,9 @@
 ## Issues para criar (manualmente)
 | # | Título | Rótulo |
 |---|---|---|
-| 1 | B0.0: remover credencial da URL do remoto e revogar o token | `bug` |
-| 2 | B0.2: mover documentos internos para o repositório privado | `bug` |
-| 3 | B0.3: limpar o histórico com `git filter-repo` | `bug` |
+| 1 | B0.0: conferir credenciais | `bug` |
+| 2 | B0.2: proteção de dados no repositório | `bug` |
+| 3 | B0.3: proteção de dados no histórico | `bug` |
 | 4 | Limpeza: `__pycache__` e lista `remover-apos-v7.txt` | `enhancement` |
 | 5 | Acervo: incluir histórico curado (Ferrex 2023, v3/v4, landing v5) | `enhancement` |
 | 6 | Relatórios: publicar match v3, referências e design da plataforma | `documentation` |

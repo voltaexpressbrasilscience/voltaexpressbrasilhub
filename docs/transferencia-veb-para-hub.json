@@ -1,13 +1,7 @@
 {
- "origem": "C:/veb/veb-para-hub",
- "total": 162,
+ "origem": "pasta dos originais, fora deste repositório",
+ "total": 128,
  "arquivos": [
-  {
-   "origem": "3 Negocios/critt/ANEXO II (2).pdf",
-   "sha256": "b406365db75ceaee46b0a60c8f60ae061b7fdcb61076e1790de5215a9a217072",
-   "situacao": "privado no Hub (dados de terceiros)",
-   "destino": "assets/privado/negocios/critt-revisar/ANEXO II (2).pdf"
-  },
   {
    "origem": "3 Negocios/critt/Manual-LGPD-no-Critt-2021-Versão-Final.docx.pdf",
    "sha256": "6f6b6f64bd7b1cc72217c01ca4092ada9a225a4f5bef0056803329cdfad92356",
@@ -25,12 +19,6 @@
    "sha256": "5b75ca78c8155ad46d44d2ef27d9efab4de1a8be233bd7e8dd65f0fb102c22a1",
    "situacao": "copiado",
    "destino": "assets/negocios/critt/Roteiro_pitch modelo Inovativa Brasil.ppt"
-  },
-  {
-   "origem": "3 Negocios/critt/SEI - 23071.913491_2024-06.pdf",
-   "sha256": "7165d69080489e25e3206aa2127cddba797b0c83d0ce3d258971af1df8ee7b8e",
-   "situacao": "privado no Hub (dados de terceiros)",
-   "destino": "assets/privado/negocios/critt-revisar/SEI - 23071.913491_2024-06.pdf"
   },
   {
    "origem": "3 Negocios/critt/critt-comunicacao.docx",
@@ -93,30 +81,6 @@
    "destino": "assets/negocios/critt/critt-logo.jpg"
   },
   {
-   "origem": "3 Negocios/veb-insights/frete-jf-1.jpeg",
-   "sha256": "f9971c5485e86c8a73b3edfc1c4996eea51f5bdfd49b6ad23841f00d3439b225",
-   "situacao": "privado no Hub (dados de terceiros)",
-   "destino": "assets/privado/negocios/mercado/contatos-de-frete/frete-jf-1.jpeg"
-  },
-  {
-   "origem": "3 Negocios/veb-insights/frete-jf-2.jpeg",
-   "sha256": "8ce8b933dff076464598a01af416706c5a19cb72a191718aab8960195d8cb204",
-   "situacao": "privado no Hub (dados de terceiros)",
-   "destino": "assets/privado/negocios/mercado/contatos-de-frete/frete-jf-2.jpeg"
-  },
-  {
-   "origem": "3 Negocios/veb-insights/frete-jf-3.jpeg",
-   "sha256": "80dbdaa9ad3d58c7df572c0a6adb69ded8211aed1251d5c1440b6cf87b11dab0",
-   "situacao": "privado no Hub (dados de terceiros)",
-   "destino": "assets/privado/negocios/mercado/contatos-de-frete/frete-jf-3.jpeg"
-  },
-  {
-   "origem": "3 Negocios/veb-insights/frete-jf-4.jpeg",
-   "sha256": "8ed5731f2408f8479c5860d2acb0fdf1e12df87e1067e00a30abb78cbf1de46d",
-   "situacao": "privado no Hub (dados de terceiros)",
-   "destino": "assets/privado/negocios/mercado/contatos-de-frete/frete-jf-4.jpeg"
-  },
-  {
    "origem": "3 Negocios/veb-insights/grupo-whatsapp-1-cargas-disponiveis.jpeg",
    "sha256": "e04e40c7a7ecb9d5baf0237fa083bdd162152bfd3be4863d6ebfd95493aa4471",
    "situacao": "copiado",
@@ -145,30 +109,6 @@
    "sha256": "ada595ecaad499dd8ad09a1c7454bd3571b73afa516fd0662582d174c61fe420",
    "situacao": "copiado",
    "destino": "assets/negocios/mercado/grupos-de-frete/grupo-whatsapp-5-rodobressan.jpeg"
-  },
-  {
-   "origem": "3 Negocios/veb-insights/grupo-whatsapp-message-1.jpeg",
-   "sha256": "18a3db9be640ffe766fe508515e92b22342c6df4f1d218650ce92d49c587bbbc",
-   "situacao": "privado no Hub (dados de terceiros)",
-   "destino": "assets/privado/negocios/mercado/mensagens-de-grupos/grupo-whatsapp-message-1.jpeg"
-  },
-  {
-   "origem": "3 Negocios/veb-insights/grupo-whatsapp-message-2.jpeg",
-   "sha256": "9c55a43b92e79588c7d965b1f62749fb6f088d6c4eaf89f9e873f4b780125311",
-   "situacao": "privado no Hub (dados de terceiros)",
-   "destino": "assets/privado/negocios/mercado/mensagens-de-grupos/grupo-whatsapp-message-2.jpeg"
-  },
-  {
-   "origem": "3 Negocios/veb-insights/grupo-whatsapp-message-3.jpeg",
-   "sha256": "0bb08089bd66c3b79a3d92d01b05e56473d2b7e1b6da5bc24e993b75c2cd5550",
-   "situacao": "privado no Hub (dados de terceiros)",
-   "destino": "assets/privado/negocios/mercado/mensagens-de-grupos/grupo-whatsapp-message-3.jpeg"
-  },
-  {
-   "origem": "3 Negocios/veb-insights/grupo-whatsapp-message-4.jpeg",
-   "sha256": "18af6000fc09bd8e5e3b31a670f3b48e981da62a9eaab681c7cf108faa158be4",
-   "situacao": "privado no Hub (dados de terceiros)",
-   "destino": "assets/privado/negocios/mercado/mensagens-de-grupos/grupo-whatsapp-message-4.jpeg"
   },
   {
    "origem": "3 Negocios/veb-insights/instagram.jpg",
@@ -207,40 +147,10 @@
    "destino": "assets/voltaexpressbrasil/redes-sociais/veb-logo.jpg"
   },
   {
-   "origem": "documentacao/Documentação Swagger VoltaExpress V01.pdf",
-   "sha256": "3ad82893051a85629e201edf84ffe3fe28c90ac0d23a604793ce4542b659675b",
-   "situacao": "já no Hub",
-   "destino": "assets/arquivos/banco-dados/Documentação Swagger VoltaExpress V01.pdf"
-  },
-  {
-   "origem": "documentacao/Documentação VoltaExpress V01.pdf",
-   "sha256": "62ad798659d91b85f721b66e918fc1b478178bab5e7ee25b73348545f9bb6f57",
-   "situacao": "já no Hub",
-   "destino": "assets/arquivos/banco-dados/Documentação VoltaExpress V01.pdf"
-  },
-  {
    "origem": "documentacao/README-veb-lp-ser-doc-historico.md",
    "sha256": "833b0c690bf74b27158ec86b0016798d742fb25911a46370d31208268c8ee10c",
    "situacao": "copiado",
    "destino": "assets/arquivos/documentacao/README-veb-lp-ser-doc-historico.md"
-  },
-  {
-   "origem": "documentacao/Reuniao - Tera Transporte - 25 de julho de 2024-pt-BR.docx",
-   "sha256": "03b1b027354fbdfca4d6cec1578ebfc1dbca712b6c5566f2a7b9e106f51c6741",
-   "situacao": "já no Hub",
-   "destino": "assets/arquivos/parceiros/Reuniao - Tera Transporte - 25 de julho de 2024-pt-BR.docx"
-  },
-  {
-   "origem": "documentacao/VOLTA EXPRESS_Lovable_Parte 2.docx",
-   "sha256": "39dcafa31c68c77910622ce4ced7ac88f348c82434a4f1863203905d927f3075",
-   "situacao": "já no Hub",
-   "destino": "assets/arquivos/prototipo/VOLTA EXPRESS_Lovable_Parte 2.docx"
-  },
-  {
-   "origem": "documentacao/Volta Express Brasil - documentação_.docx",
-   "sha256": "a8eedc3a11f7d05153556b3253506fbed851ae67a3b33e82fa97d04fecd8e5e6",
-   "situacao": "fora: contém senhas (S3, gerenciador de senhas)",
-   "destino": null
   },
   {
    "origem": "documentacao/v5-fluxo.png",
@@ -255,40 +165,10 @@
    "destino": "assets/arquivos/qa-v5/v5-funcionalidades.png"
   },
   {
-   "origem": "documentacao/volta_express-desafio_freelancer.pdf",
-   "sha256": "3345c9071e8913776b595cc590690ff5fd86e1ceee5251f03efe8384b73513fe",
-   "situacao": "já no Hub",
-   "destino": "assets/arquivos/vaga-dev/volta_express-desafio_freelancer.pdf"
-  },
-  {
-   "origem": "ferrex/20230617_085734.jpg",
-   "sha256": "af504aca524903f908b1f5eef9453d0a444b29e650c3d070ace14ff2c98801eb",
-   "situacao": "privado no Hub (nomes ou rostos de pessoas; aguarda o Douglas)",
-   "destino": "assets/privado/historico/fotos-com-rostos/20230617_085734.jpg"
-  },
-  {
-   "origem": "ferrex/20230617_085743.jpg",
-   "sha256": "a96c5771baf59db7be0758f71d9cf7b0024ec37b7f063dd41a96882c13d19504",
-   "situacao": "privado no Hub (nomes ou rostos de pessoas; aguarda o Douglas)",
-   "destino": "assets/privado/historico/fotos-com-rostos/20230617_085743.jpg"
-  },
-  {
    "origem": "ferrex/IMG-20230603-WA0006.jpg",
    "sha256": "1bb36c9bcf7c7fe577c7c0d6e864c40cf6e669651d560ab18daf28a1b8a548bb",
    "situacao": "copiado",
    "destino": "assets/historico/v1-ferrex-2023/fotos/IMG-20230603-WA0006.jpg"
-  },
-  {
-   "origem": "ferrex/IMG-20230603-WA0020.jpg",
-   "sha256": "4296b7d81b6723941c55557f4989bc3e42fd320f78c59cde3c8a0d1e34f6801e",
-   "situacao": "privado no Hub (nomes ou rostos de pessoas; aguarda o Douglas)",
-   "destino": "assets/privado/historico/fotos-com-rostos/IMG-20230603-WA0020.jpg"
-  },
-  {
-   "origem": "ferrex/IMG-20230603-WA0021.jpg",
-   "sha256": "cf245f94450770075733ad5990d86d28eb0f23e05a50234b4069b1d2456b46c6",
-   "situacao": "privado no Hub (nomes ou rostos de pessoas; aguarda o Douglas)",
-   "destino": "assets/privado/historico/fotos-com-rostos/IMG-20230603-WA0021.jpg"
   },
   {
    "origem": "ferrex/IMG-20230612-WA0009 (1).jpg",
@@ -361,30 +241,6 @@
    "sha256": "39994ec56fc56a4b81a74705cbbdaa992ed18bb9bcda3dd1c18cd34fa0b89a1a",
    "situacao": "copiado",
    "destino": "assets/historico/v1-ferrex-2023/fotos/IMG-20230615-WA0012.jpg"
-  },
-  {
-   "origem": "forms/Anuncie sua cargacom o Volta Express (1-16).xlsx",
-   "sha256": "c022140fbb7ef61b210764419db61277f22adf6fc3b4941057274e57747bf55a",
-   "situacao": "já no Hub",
-   "destino": "assets/arquivos/forms/Anuncie sua cargacom o Volta Express (1-16).xlsx"
-  },
-  {
-   "origem": "forms/Complete sua viagem com o Volta Express (1-26).xlsx",
-   "sha256": "c52c9a9a5b30d3da627614ff4ebb201a1b14bd6035f137e53aa2b01a275bfe0a",
-   "situacao": "já no Hub",
-   "destino": "assets/arquivos/forms/Complete sua viagem com o Volta Express (1-26).xlsx"
-  },
-  {
-   "origem": "forms/Junte-se a todos nósno Volta Express (1-2).xlsx",
-   "sha256": "236e69b9ae20e8d3471ca27afbd089c959b9a6e1da1a6919eb8ee3281a620a54",
-   "situacao": "já no Hub",
-   "destino": "assets/arquivos/forms/Junte-se a todos nósno Volta Express (1-2).xlsx"
-  },
-  {
-   "origem": "forms/Sou uma transportadora e busco fretes.xlsx",
-   "sha256": "6e8fd58a3b7991ff6d498960f347887c4038a7366046a9bfd0f2e455e950a7d4",
-   "situacao": "já no Hub",
-   "destino": "assets/arquivos/forms/Sou uma transportadora e busco fretes.xlsx"
   },
   {
    "origem": "imagens/inspiracao/13.JPG",
@@ -639,12 +495,6 @@
    "destino": "assets/historico/landing-v5/originais/2-caminhoneiro-7-anunciar.jpg"
   },
   {
-   "origem": "qa/versao-5/2-caminhoneiro-8-depoimentos.jpg",
-   "sha256": "a34b42a2ed6d9d8edd5a993117c5ea5281617f77d81ec2986bcd2aa3e8973297",
-   "situacao": "privado no Hub (nomes ou rostos de pessoas; aguarda o Douglas)",
-   "destino": "assets/privado/historico/telas-com-nomes/2-caminhoneiro-8-depoimentos.jpg"
-  },
-  {
    "origem": "qa/versao-5/2-caminhoneiro-9-faq.jpg",
    "sha256": "ba6081f120809a2e24a81242a52496f4287e31abf04153bc2af7c881e89f245a",
    "situacao": "já no Hub",
@@ -709,12 +559,6 @@
    "sha256": "a2db989b370bede3dd814f13d9b28ea7f38476a276e3c6334e2c28dfd0fd3242",
    "situacao": "copiado",
    "destino": "assets/historico/landing-v5/originais/3-embarcador-7-anunciar.jpg"
-  },
-  {
-   "origem": "qa/versao-5/3-embarcador-8-depoimentos.jpg",
-   "sha256": "b858d2ead44dd12d4cf3347904a47e742f5961cc399b8d47df48701ad4ee56a3",
-   "situacao": "privado no Hub (nomes ou rostos de pessoas; aguarda o Douglas)",
-   "destino": "assets/privado/historico/telas-com-nomes/3-embarcador-8-depoimentos.jpg"
   },
   {
    "origem": "qa/versao-5/3-embarcador-9-faq.jpg",
@@ -783,12 +627,6 @@
    "destino": "assets/historico/versoes-1-a-4/originais/ferrex-4.jpg"
   },
   {
-   "origem": "qa/versoes-0-a-4/ferrex-5.jpg",
-   "sha256": "bd4adcbfc38089add41b79a9a33f3205824aeb66cd7c9239ee7ad2cdbca72102",
-   "situacao": "privado no Hub (dados de terceiros)",
-   "destino": "assets/privado/historico/telas-com-dados/ferrex-5.jpg"
-  },
-  {
    "origem": "qa/versoes-0-a-4/ferrex-color-a.jpg",
    "sha256": "09e03a5e79b9682455e6f5bf2722963590b41c636907252c688448b35aab4fd3",
    "situacao": "já no Hub",
@@ -855,12 +693,6 @@
    "destino": "assets/historico/versoes-1-a-4/originais/ferrex-tabela-de-cores.jpg"
   },
   {
-   "origem": "qa/versoes-0-a-4/v3-anunciantes-1.jpg",
-   "sha256": "45db6d7b9066e041e7a53e69d5ac91ab031494abe6736a3a8e3b0c8e3eac434c",
-   "situacao": "privado no Hub (dados de terceiros)",
-   "destino": "assets/privado/historico/telas-com-dados/v3-anunciantes-1.jpg"
-  },
-  {
    "origem": "qa/versoes-0-a-4/v3-anunciar-1.jpg",
    "sha256": "64884cf94ee946a8835ce117aab71cdc3d4c143467776231616a8f17bce50b12",
    "situacao": "copiado",
@@ -871,12 +703,6 @@
    "sha256": "4a6805b6490c1b30b0c85c1d6e27976a8090223bdcbe7d6cfcd731b01b438e67",
    "situacao": "copiado",
    "destino": "assets/historico/versoes-1-a-4/originais/v3-footer-1.jpg"
-  },
-  {
-   "origem": "qa/versoes-0-a-4/v3-home-1.jpg",
-   "sha256": "a766e91339bad6854438462efd2e0c233ee3de73d341c55b61030eff17d1acab",
-   "situacao": "privado no Hub (nomes ou rostos de pessoas; aguarda o Douglas)",
-   "destino": "assets/privado/historico/telas-com-nomes/v3-home-1.jpg"
   },
   {
    "origem": "qa/versoes-0-a-4/v3-instrucoes-1.jpg",
@@ -895,24 +721,6 @@
    "sha256": "dff39a1ef0a392bb88f5e2379b48c693ff5f2e2403a113cc65a3c3b32cecb295",
    "situacao": "copiado",
    "destino": "assets/historico/versoes-1-a-4/originais/v3-mapas-2.jpg"
-  },
-  {
-   "origem": "qa/versoes-0-a-4/v3-transportadores-1.jpg",
-   "sha256": "12385d5f0eb3497ebc63ae65ec72b2b7f903a00885682a4c9e575d2bc167d33e",
-   "situacao": "privado no Hub (dados de terceiros)",
-   "destino": "assets/privado/historico/telas-com-dados/v3-transportadores-1.jpg"
-  },
-  {
-   "origem": "qa/versoes-0-a-4/v4-anunciantes-1.jpg",
-   "sha256": "92d1b826ce9f3759f4b023be3cc1ad6f6136913d61107fe2265c480b7ff8331d",
-   "situacao": "privado no Hub (dados de terceiros)",
-   "destino": "assets/privado/historico/telas-com-dados/v4-anunciantes-1.jpg"
-  },
-  {
-   "origem": "qa/versoes-0-a-4/v4-depoimento-1.jpg",
-   "sha256": "a29d0572e46b17324c46393c91bfadf84bdb51324a72b17387e2136f4caf09c3",
-   "situacao": "privado no Hub (nomes ou rostos de pessoas; aguarda o Douglas)",
-   "destino": "assets/privado/historico/telas-com-nomes/v4-depoimento-1.jpg"
   },
   {
    "origem": "qa/versoes-0-a-4/v4-faq-1.jpg",
@@ -939,12 +747,6 @@
    "destino": "assets/historico/versoes-1-a-4/originais/v4-home-3.jpg"
   },
   {
-   "origem": "qa/versoes-0-a-4/v4-transportadores-1.jpg",
-   "sha256": "9590216e4ee909c9dbca7348f6cdf716eaaeeb2736888cc53e6823a3741384ab",
-   "situacao": "privado no Hub (dados de terceiros)",
-   "destino": "assets/privado/historico/telas-com-dados/v4-transportadores-1.jpg"
-  },
-  {
    "origem": "videos/release volta-express.mp4",
    "sha256": "651aa735d593cb157bcf02519bb3c8e398a7126ba4e102d412cb2259e3abffe1",
    "situacao": "já no Hub",
@@ -961,12 +763,6 @@
    "sha256": "87096740e13949b44bf0e6c84e92d35be2258428478eaf6a6d49a4ca2528590d",
    "situacao": "já no Hub",
    "destino": "assets/voltaexpressbrasil/midias/videos/volta-express-banner.png"
-  },
-  {
-   "origem": "videos/volta-express-mapa.mp4",
-   "sha256": "aa73d60c2171247b1cd1cb1a745128d8097ffd49cb0840696794d62fa7613902",
-   "situacao": "já no Hub",
-   "destino": "assets/voltaexpressbrasil/midias/videos/volta-express-mapa.mp4"
   },
   {
    "origem": "videos/volta-express-v4.2.mp4",

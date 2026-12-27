@@ -8,11 +8,11 @@ Legenda: ✅ feito · 🔄 com você (manual) · ⬜ a fazer. Atualizado em 27/1
 ## B0 — Proteção de dados (prioridade máxima)
 | ID | Status | Tarefa | Pronto quando |
 |---|---|---|---|
-| B0.0 | 🔄 | Revogar a credencial que está na URL do remoto Git (hub e plataforma) e trocar a URL | `git remote get-url origin` mostra só `https://github.com/VoltaExpress/<repo>.git` |
+| B0.0 | 🔄 | Conferir as credenciais de acesso aos repositórios | Nenhuma credencial em endereço de repositório |
 | B0.1 | ✅ | Catálogo público sem conteúdo interno; `.gitignore` | v7: validador falha se o catálogo citar pasta privada |
-| B0.2 | 🔄 | Mover os documentos internos para o repositório privado `voltaexpressbrasil-interno` | `git ls-files` não lista nenhuma pasta da tabela do B0 |
-| B0.3 | 🔄 | Limpar o histórico (`git filter-repo`) e forçar o push | Clone novo não contém os arquivos em nenhum commit |
-| B0.4 | ✅ / 🔄 | Vídeo do mapa **oculto do Hub** (D13). Falta: regravar com dados de teste ou cortar, e só então reexibir; até lá, sai do repositório junto com o B0.2 | Vídeo novo sem nome, telefone nem notificação real |
+| B0.2 | 🔄 | Manter o material interno fora do repositório público | Conferência do responsável |
+| B0.3 | 🔄 | Conferir o histórico do repositório | Conferência do responsável |
+| B0.4 | 🔄 | Regravar uma demonstração com dados de teste | Vídeo novo revisado quadro a quadro |
 
 ## B1 — Central de evidências (v7)
 | ID | Status | Tarefa |

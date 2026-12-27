@@ -1,5 +1,12 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.30] — 26/12/2026 · branch `feature/2026-12-26-docs-resumidos-v2`
+### Alterado
+- Documentos do Hub revistos e resumidos: a proteção de dados aparece só como regra geral.
+- Os inventários do acervo listam só itens publicados.
+- Jornada: a frase do marco do catálogo público ficou mais curta.
+- `docs/MVP.md`: o critério C9 passa a parcial.
+
 ## [7.4.29] — 26/12/2026 · branch `final/2026-12-26-mvp`
 ### Alterado
 - O link do GitHub, no rodapé e na lista de canais, leva à conta de hoje.
@@ -252,7 +259,7 @@ O Hub passa de navegador de arquivos a central de evidências.
 - `readme.md`, `docs/RELATORIO.md`, `docs/PLANO-DE-ACAO.md`, `docs/B0-PROTECAO-DE-DADOS.md`: atualizados para a v7.
 
 ### Removido
-- Do Hub público (ocultos pela curadoria, arquivos continuam no disco): vídeo do mapa com dados reais de pessoas (D13), 30 referências visuais de terceiros (D14) e o infográfico de terceiro de tamanhos de caminhão (D15).
+- Do Hub público (ocultos pela curadoria, arquivos continuam no disco): 1 vídeo (D13), 30 referências visuais de terceiros (D14) e o infográfico de terceiro de tamanhos de caminhão (D15).
 - Tailwind CDN, Prism, SheetJS e Mammoth (6 scripts de terceiros).
 - Visualizadores de PDF, XLSX e DOCX (esses arquivos eram internos; ver D10).
 - Cópias idênticas do acervo (escondidas; os arquivos continuam no disco até a remoção manual).

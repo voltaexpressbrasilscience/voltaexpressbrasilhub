@@ -8,9 +8,9 @@ assets/arquivos/supabase/
 assets/arquivos/vaga-dev/
 assets/voltaexpressbrasil/live/
 assets/voltaexpressbrasil/qa-infos/
-# Originais com dados de terceiros vindos de veb-para-hub (15/11/2026): no Hub, nunca no Git
+# Material interno: nunca no Git
 assets/privado/
-# D13 — gravação de tela com dados reais de pessoas (ver docs/B0, seção 7)
+# D13 (ver docs/DECISOES.md)
 assets/voltaexpressbrasil/midias/videos/volta-express-mapa.mp4
 
 # Sistema e editores

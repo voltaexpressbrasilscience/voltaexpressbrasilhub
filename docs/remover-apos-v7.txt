@@ -32,7 +32,7 @@ assets/voltaexpressbrasil/qa-refs/imagem.png    # Print de anúncio de terceiro 
 midia/voltaexpressbrasil/midias/videos/volta-express-vid-20241117-wa0026-capa.webp    # capa do vídeo duplicado acima (derivado órfão)
 
 ## 2b. Derivados órfãos de itens ocultos em 27/10/2026 (D13–D15)
-midia/voltaexpressbrasil/midias/videos/volta-express-mapa-capa.webp    # capa do vídeo do mapa (oculto)
+midia/voltaexpressbrasil/midias/videos/volta-express-mapa-capa.webp    # capa de vídeo oculto
 midia/voltaexpressbrasil/inspiracoes/    # pasta inteira: derivados das referências de terceiros (originais seguem em assets/ como referência interna)
 midia/voltaexpressbrasil/qa-refs/tamanhos-caminhoes-mudancas-mini.webp
 midia/voltaexpressbrasil/qa-refs/tamanhos-caminhoes-mudancas-grande.webp
@@ -40,7 +40,6 @@ midia/voltaexpressbrasil/qa-refs/tamanhos-caminhoes-mudancas-grande.webp
 ## 2c. Arquivos de trabalho que sobraram
 docs/ci/    # cópia do workflow; o arquivo válido está em .github/workflows/validar-dados.yml
 data/curadoria-pastas.json    # versão inicial das regras por pasta; a fonte usada é o bloco "pastas" de data/curadoria.json
-C:\veb\_temp-revisao-videos\    # fora do repositório: folhas de quadros usadas na revisão dos vídeos
 
 ## 3. Sem efeito no GitHub Pages
 public/_redirects    # regra do Netlify; o Hub v7 usa rotas com # e não precisa dela

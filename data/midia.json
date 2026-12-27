@@ -4132,17 +4132,6 @@
     },
     "sha1": "ae0118416dfe2204837df5283b34bd78e0e595ce"
   },
-  "assets/voltaexpressbrasil/midias/videos/volta-express-mapa.mp4": {
-    "bytes_original": 19824958,
-    "largura": 402,
-    "altura": 850,
-    "duracao_s": 144,
-    "capa": {
-      "arquivo": "midia/voltaexpressbrasil/midias/videos/volta-express-mapa-capa.webp",
-      "bytes": 167924
-    },
-    "sha1": "cedfc49a71971c4f790b5d36c7c7381349ba6ddb"
-  },
   "assets/voltaexpressbrasil/midias/videos/volta-express-v4.2.mp4": {
     "bytes_original": 16157248,
     "largura": 1280,

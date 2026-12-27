@@ -818,7 +818,7 @@
       "titulo": "Demonstração do mapa de rotas",
       "resumo": "Gravação das rotas interativas no Google Maps.",
       "publico": false,
-      "motivo": "Gravação de tela real: mostra nome, telefones e notificações de WhatsApp de terceiros. Volta ao Hub depois de editada (corte/desfoque) ou regravada com dados de teste"
+      "motivo": "Fora do Hub pela regra de proteção de dados (D13)"
     },
     "assets/voltaexpressbrasil/midias/videos/volta-express-v4.2.mp4": {
       "titulo": "Apresentação da versão 4.2",

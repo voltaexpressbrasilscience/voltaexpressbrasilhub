@@ -1,6 +1,6 @@
 # Hub Volta Express Brasil — instruções para o Claude
 
-> **Repositório público.** Nada de dados pessoais: veja `docs/B0-PROTECAO-DE-DADOS.md`. O material bruto em `C:\veb\veb-para-hub` só entra depois de curadoria.
+> **Repositório público.** Nada de dados pessoais: veja `docs/B0-PROTECAO-DE-DADOS.md`. O material bruto fica na pasta dos originais, fora deste repositório, e só entra depois de curadoria.
 
 ## Branches
 - Trabalhe em `developer-dash`, criando uma branch por entrega e com `merge --no-ff`. A `main` é o que o GitHub Pages publica.
