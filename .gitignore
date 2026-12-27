@@ -9,7 +9,13 @@ assets/voltaexpressbrasil/*
 !assets/voltaexpressbrasil/midias/
 !assets/voltaexpressbrasil/qa-refs/
 !assets/voltaexpressbrasil/redes-sociais/
-!assets/voltaexpressbrasil/veb-*/
+!assets/voltaexpressbrasil/veb-assets/
+!assets/voltaexpressbrasil/veb-logo/
+!assets/voltaexpressbrasil/veb-mkt-1/
+!assets/voltaexpressbrasil/veb-mkt-2/
+!assets/voltaexpressbrasil/veb-mkt-3/
+!assets/voltaexpressbrasil/veb-painel/
+!assets/voltaexpressbrasil/veb-public/
 assets/voltaexpressbrasil/midias/videos/*
 !assets/voltaexpressbrasil/midias/videos/release volta-express.mp4
 !assets/voltaexpressbrasil/midias/videos/volta-express-banner.png
@@ -22,8 +28,9 @@ Thumbs.db
 
 # Derivados gerados de itens ocultos pela curadoria (D13–D15): não publicar
 midia/voltaexpressbrasil/inspiracoes/
-midia/voltaexpressbrasil/midias/videos/volta-express-mapa-capa.webp
-midia/voltaexpressbrasil/midias/videos/volta-express-vid-20241117-wa0026-capa.webp
+midia/voltaexpressbrasil/midias/videos/*-capa.webp
+!midia/voltaexpressbrasil/midias/videos/release-volta-express-capa.webp
+!midia/voltaexpressbrasil/midias/videos/volta-express-v4-2-capa.webp
 midia/voltaexpressbrasil/qa-refs/
 # Arquivos de trabalho (ver docs/remover-apos-v7.txt)
 docs/ci/
