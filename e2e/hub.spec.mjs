@@ -161,3 +161,33 @@ test("C3: no GitHub Pages, a página de erro volta para a pasta do Hub", async (
   await page.goto("https://exemplo.github.io/voltaexpressbrasilhub/pasta/nao-existe");
   await expect(page.getByRole("link", { name: "Ir para a Visão geral" })).toHaveJSProperty("href", "https://exemplo.github.io/voltaexpressbrasilhub/");
 });
+
+test("C8: nenhuma seta solta para o leitor de tela nas 9 seções", async ({ page }) => {
+  test.slow();
+  for (const secao of SECOES) {
+    await abrir(page, secao);
+    const soltas = await app(page).evaluate((raiz) => {
+      const textos = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT), achadas = [];
+      while (textos.nextNode()) {
+        const { data, parentElement } = textos.currentNode;
+        if (/[←-⇿■-◿]/.test(data) && !parentElement.closest("[aria-hidden=true]")) achadas.push(data.trim().slice(0, 60));
+      }
+      return achadas;
+    });
+    expect.soft(soltas, `#/${secao}`).toEqual([]);
+  }
+  await abrir(page, "");
+  await expect(app(page).locator(".comparacao .valores").first()).toHaveText(/^de \S+ →para \S+/);
+});
+
+for (const relatorio of ["landing-relatorio", "plataforma-arquitetura", "plataforma-match-pontuacao-v3"]) {
+  test(`C8: no relatório ${relatorio}, o que rola de lado recebe o foco`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await abrir(page, `relatorios/${relatorio}`);
+    await expect(app(page).locator(".artigo pre").first()).toHaveAttribute("tabindex", "0");
+    const semFoco = await app(page).locator(".artigo pre, .artigo table").evaluateAll((areas) => areas.filter((a) => a.scrollWidth > a.clientWidth && a.tabIndex !== 0).length);
+    expect(semFoco).toBe(0);
+    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    expect(violations.map((v) => v.id)).toEqual([]);
+  });
+}

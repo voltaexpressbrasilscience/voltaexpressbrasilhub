@@ -8,7 +8,7 @@
 import { ROTULOS, CORES_PROJETO, PALETA, CONFIG } from "./config.js";
 import { carregar, carregarTexto, materiais } from "./data.js";
 import {
-  esc, num, pct, data, mb, cabecalho, kpi, comparacao, tabela,
+  esc, comSeta, num, pct, data, mb, cabecalho, kpi, comparacao, tabela,
   barrasHorizontais, colunasEmpilhadas, peca,
 } from "./renderers.js";
 
@@ -57,7 +57,7 @@ export async function visaoGeral(app) {
 
     <section class="section">
       <h2>O acervo por tipo</h2>
-      <p class="section-lead">Tudo o que a Volta Express produziu desde o Ferrex (2023), com fonte e data: documentos, telas, fotos, planilhas e vídeos. <a href="#/negocios">Comece pela tese →</a></p>
+      <p class="section-lead">Tudo o que a Volta Express produziu desde o Ferrex (2023), com fonte e data: documentos, telas, fotos, planilhas e vídeos. <a href="#/negocios">Comece pela tese <span aria-hidden="true">→</span></a></p>
       <div class="grid grid-4">
         ${["documento", "imagem", "planilha", "video"].map((f) => kpi({
           valor: num((conteudo.resumo.por_formato[f] || 0) + (f === "planilha" ? (conteudo.resumo.por_formato.texto || 0) : 0)),
@@ -84,7 +84,7 @@ export async function visaoGeral(app) {
       <div class="grid grid-2">
         ${metricas.blocos.map((b) => `
           <article class="card">
-            <h3>${esc(b.titulo)}</h3>
+            <h3>${comSeta(b.titulo)}</h3>
             ${comparacao(b.indicadores)}
             ${fonte(b.fonte, `medido em ${data(b.medido_em)}`)}
             <details class="dados"><summary>Como foi medido</summary><p class="fonte">${esc(b.metodo)}</p></details>
@@ -108,7 +108,7 @@ export async function visaoGeral(app) {
       <h2>Marcos recentes</h2>
       <div class="card">
         <ol class="timeline">${jornada.marcos.slice(-4).reverse().map(marco).join("")}</ol>
-        <p class="fonte"><a href="#/jornada">Ver a jornada completa →</a></p>
+        <p class="fonte"><a href="#/jornada">Ver a jornada completa <span aria-hidden="true">→</span></a></p>
       </div>
     </section>`;
 }
@@ -271,7 +271,7 @@ function galeriaColecao(nome, itens, limite = 8) {
   return `<section class="section">
     <h2>${esc(nome)} <span class="tag">${itens.length}</span></h2>
     <div class="galeria">${itens.slice(0, limite).map(peca).join("")}</div>
-    ${itens.length > limite ? `<p class="fonte"><a href="${link}">Ver os ${itens.length} no acervo: ${esc(nome)} →</a></p>` : ""}
+    ${itens.length > limite ? `<p class="fonte"><a href="${link}">Ver os ${itens.length} no acervo: ${esc(nome)} <span aria-hidden="true">→</span></a></p>` : ""}
   </section>`;
 }
 
@@ -333,7 +333,7 @@ export async function negocios(app) {
         const itens = e.colecoes.flatMap(daColecao);
         return `<article class="card">
           <h3>${esc(e.titulo)}</h3>
-          <p>${esc(e.texto)}${e.rota ? ` <a href="#/${esc(e.rota)}">Ver a pesquisa →</a>` : ""}</p>
+          <p>${esc(e.texto)}${e.rota ? ` <a href="#/${esc(e.rota)}">Ver a pesquisa <span aria-hidden="true">→</span></a>` : ""}</p>
           ${itens.length ? `<div class="galeria">${itens.map(peca).join("")}</div>` : ""}
         </article>`;
       }).join("")}
@@ -374,7 +374,7 @@ export async function explicacoes(app) {
         <h3>Peso de cada critério no score (total 100)</h3>
         ${barrasHorizontais(match.pesos, { titulo: "Pesos do score do match", sufixo: " pts", cor: "var(--color-brand-text)" })}
         ${fonte(match.fonte)}
-        <p class="fonte"><a href="#/relatorios/plataforma-match">Ler a especificação completa →</a></p>
+        <p class="fonte"><a href="#/relatorios/plataforma-match">Ler a especificação completa <span aria-hidden="true">→</span></a></p>
       </div>
     </section>`);
 
@@ -391,7 +391,7 @@ export async function explicacoes(app) {
         <div class="card"><h3>Capacidade de peso (t)</h3>${barrasHorizontais(tipos.tabela.map((t) => ({ rotulo: t.tipo, valor: t.peso_t })), { titulo: "Capacidade de peso por tipo de caminhão", sufixo: " t" })}</div>
         <div class="card"><h3>Capacidade de volume (m³)</h3>${barrasHorizontais(tipos.tabela.map((t) => ({ rotulo: t.tipo, valor: t.volume_m3 })), { titulo: "Capacidade de volume por tipo de caminhão", sufixo: " m³", cor: "var(--color-whatsapp)" })}</div>
       </div>
-      ${truck ? `<div class="aviso" style="margin-top:1rem"><i class="bx bx-link" aria-hidden="true"></i><span>Ligação com a pesquisa: o <strong>Truck</strong> (11 t, 58 m³) foi o tipo mais citado pelos caminhoneiros — ${truck} de ${nCam} respostas. <a class="link-alvo" href="#/pesquisa">Ver pesquisa →</a></span></div>` : ""}
+      ${truck ? `<div class="aviso" style="margin-top:1rem"><i class="bx bx-link" aria-hidden="true"></i><span>Ligação com a pesquisa: o <strong>Truck</strong> (11 t, 58 m³) foi o tipo mais citado pelos caminhoneiros — ${truck} de ${nCam} respostas. <a class="link-alvo" href="#/pesquisa">Ver pesquisa <span aria-hidden="true">→</span></a></span></div>` : ""}
       ${fonte(tipos.fonte)}
     </section>`);
   }
@@ -461,7 +461,7 @@ export async function jornada(app) {
       ${Object.entries(j.projetos).map(([chave, p]) => kpi({
         valor: num(p.commits),
         rotulo: `commits · ${CORES_PROJETO[chave]?.nome || p.nome}`,
-        fonte: `${data(p.primeiro)} → ${data(p.ultimo)}`,
+        fonte: `${data(p.primeiro)} a ${data(p.ultimo)}`,
       })).join("")}
     </div>
     <section class="section">

@@ -41,6 +41,11 @@ export function kpi({ valor, rotulo, fonte }) {
   </div>`;
 }
 
+/** A seta entre dois valores: quem ouve a página ouve "para" (C8). */
+const SETA = `<span aria-hidden="true">→</span><span class="sr-only">para</span>`;
+/** Texto dos dados com a seta tratada: "v6 → v7". */
+export const comSeta = (texto) => esc(texto).replaceAll("→", SETA);
+
 /** Variação entre antes e depois, colorida conforme o sentido desejado ("menor" ou "maior" é melhor). */
 function delta({ antes, depois, melhor }) {
   if (typeof antes !== "number" || typeof depois !== "number" || antes === depois) {
@@ -53,14 +58,14 @@ function delta({ antes, depois, melhor }) {
     : antes === 0 ? `+${num(depois)}`
     : `${depois > antes ? "+" : "−"}${num(Math.abs(((depois - antes) / antes) * 100))}%`;
   const sentido = melhorou ? "melhorou" : "piorou";
-  return `<span class="delta ${melhorou ? "delta-bom" : "delta-ruim"}" title="${sentido}">${seta} ${esc(texto)}<span class="sr-only"> (${sentido})</span></span>`;
+  return `<span class="delta ${melhorou ? "delta-bom" : "delta-ruim"}" title="${sentido}"><span aria-hidden="true">${seta} </span>${esc(texto)}<span class="sr-only"> (${sentido})</span></span>`;
 }
 
 export function comparacao(indicadores) {
   return `<ul class="comparacao">${indicadores.map((i) => `
     <li>
       <span>${esc(i.nome)}</span>
-      <span class="valores">${num(i.antes, 1)} → <strong>${num(i.depois, 1)}</strong> ${esc(i.unidade || "")}</span>
+      <span class="valores"><span class="sr-only">de </span>${num(i.antes, 1)} ${SETA} <strong>${num(i.depois, 1)}</strong> ${esc(i.unidade || "")}</span>
       ${delta(i)}
     </li>`).join("")}</ul>`;
 }
@@ -142,10 +147,10 @@ export function peca(item) {
   return `<button class="peca" type="button" data-peca="${esc(item.id)}">
     <span class="peca-img">
       ${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy" decoding="async" width="480" height="360" />` : `<i class="bx ${icone}" aria-hidden="true"></i><span class="peca-ext" aria-hidden="true">${esc((item.arquivo.split(".").pop() || "").toUpperCase())}</span>`}
-      ${item.formato === "video" ? `<span class="play">▶ ${duracao(item.duracao_s)}</span>` : ""}
+      ${item.formato === "video" ? `<span class="play"><span class="sr-only">vídeo de </span><span aria-hidden="true">▶ </span>${duracao(item.duracao_s)}</span>` : ""}
     </span>
     <span class="peca-info">
-      <strong>${esc(item.titulo)}</strong>
+      <strong>${comSeta(item.titulo)}</strong>
       <span>${esc(ROTULOS.finalidade[item.finalidade] || item.finalidade)} · ${esc(item.colecao || ROTULOS.formato[item.formato])}</span>
     </span>
   </button>`;
@@ -171,7 +176,7 @@ export async function abrirVisualizador(item) {
   dialogo.innerHTML = `
     <div class="vis-topo">
       <div>
-        <h2 id="vis-titulo">${esc(item.titulo)}</h2>
+        <h2 id="vis-titulo">${comSeta(item.titulo)}</h2>
         ${item.resumo ? `<p>${esc(item.resumo)}</p>` : ""}
       </div>
       <button class="vis-fechar" type="button" aria-label="Fechar" data-fechar>&times;</button>

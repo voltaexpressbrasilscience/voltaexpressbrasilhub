@@ -69,8 +69,12 @@ function mostrarAbaAtiva() {
   faixa.scrollLeft += a.left + a.width / 2 - (f.left + f.width / 2);
 }
 
-/** Só a tabela que rola de lado para no Tab; a que cabe na tela não vira parada sem ação (C8). */
+/** Só o que rola de lado para no Tab: tabelas e, nos relatórios, também os blocos de código. O que cabe na tela não vira parada sem ação (C8). */
 function ajustarFocoDasTabelas() {
+  document.querySelectorAll("#app .artigo pre, #app .artigo table").forEach((area) => {
+    if (area.scrollWidth > area.clientWidth) area.setAttribute("tabindex", "0");
+    else if (area !== document.activeElement) area.removeAttribute("tabindex");
+  });
   document.querySelectorAll("#app .tabela-wrap").forEach((area) => {
     if (area.scrollWidth > area.clientWidth) {
       area.setAttribute("role", "region");
@@ -86,7 +90,7 @@ const observadorDeTabelas = "ResizeObserver" in window ? new ResizeObserver(ajus
 function observarTabelas() {
   if (!observadorDeTabelas) return;
   observadorDeTabelas.disconnect();
-  document.querySelectorAll("#app .tabela-wrap, #app .tabela-wrap > table").forEach((e) => observadorDeTabelas.observe(e));
+  document.querySelectorAll("#app .tabela-wrap, #app .tabela-wrap > table, #app .artigo pre, #app .artigo table").forEach((e) => observadorDeTabelas.observe(e));
 }
 
 async function navegar() {

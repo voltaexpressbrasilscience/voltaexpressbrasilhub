@@ -1,5 +1,12 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.32] — 27/12/2026 · branch `feature/2026-12-27-pagina-de-erro`
+### Corrigido
+- Leitor de tela: as setas entre dois valores são ditas como "para", e as que só enfeitam não são lidas.
+- Relatórios: o bloco de código e a tabela que rolam de lado recebem o foco do teclado. Antes, sem mouse, não dava para ver o fim da linha.
+### Testes
+- No navegador: nenhuma seta solta para o leitor de tela nas 9 seções; axe nos 3 relatórios com bloco de código.
+
 ## [7.4.31] — 27/12/2026 · branch `feature/2026-12-27-pagina-de-erro`
 ### Adicionado
 - `404.html`: endereço errado mostra uma página em português, com botão para a Visão geral. O servidor local faz o mesmo.
