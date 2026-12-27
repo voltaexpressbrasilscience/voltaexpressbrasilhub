@@ -167,8 +167,12 @@ test("documento citado: abre o relatório publicado, e vira texto quando não es
   // Cada projeto tem o seu DECISOES.md: o link fica no mesmo projeto.
   for (const id of ["plataforma-arquitetura", "plataforma-match", "plataforma-decisoes"]) assert.ok(artigo.includes(`href="#/relatorios/${id}"`), id);
   assert.doesNotMatch(artigo, /relatorios\/landing-decisoes/);
-  assert.match(artigo, /AMBIENTE-LOCAL/);
-  assert.doesNotMatch(artigo, /<a [^>]*>[^<]*AMBIENTE-LOCAL/);
+  assert.doesNotMatch(artigo, /AMBIENTE-LOCAL|DEMONSTRACAO/);
+  // Documento que não está no Hub vira texto.
+  await ir("#/relatorios/hub-relatorio");
+  const doHub = app.innerHTML.slice(app.innerHTML.indexOf('<article class="artigo">'));
+  assert.match(doHub, /B0-PROTECAO-DE-DADOS/);
+  assert.doesNotMatch(doHub, /<a [^>]*>[^<]*B0-PROTECAO/);
 });
 
 test("relatório que não existe: avisa e oferece a lista", async () => {

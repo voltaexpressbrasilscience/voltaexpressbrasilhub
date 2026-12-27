@@ -6,6 +6,7 @@
 - Os inventários do acervo listam só itens publicados.
 - Jornada: a frase do marco do catálogo público ficou mais curta.
 - `docs/MVP.md`: o critério C9 passa a parcial.
+- Relatórios e Demonstrações: os documentos de ambiente da plataforma não são mais citados.
 - `.gitignore`: nas pastas do acervo, só entra no Git o que está liberado.
 
 ## [7.4.29] — 26/12/2026 · branch `final/2026-12-26-mvp`

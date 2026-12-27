@@ -294,7 +294,7 @@ export async function demonstracoes(app) {
     </section>
     ${porColecao(outros).map(([nome, itens]) => galeriaColecao(nome, itens)).join("")}
     <section class="section">
-      <div class="aviso"><i class="bx bx-info-circle" aria-hidden="true"></i><span>Roteiro completo de demonstração do Match v2 (usuários e anúncios de teste): fica no repositório da plataforma, porque contém credenciais de teste. Os resultados esperados estão em <a href="#/relatorios/plataforma-match">Especificação do Match v2</a>.</span></div>
+      <div class="aviso"><i class="bx bx-info-circle" aria-hidden="true"></i><span>Roteiro completo de demonstração do Match v2 (usuários e anúncios de teste): não é publicado aqui. Os resultados esperados estão em <a href="#/relatorios/plataforma-match">Especificação do Match v2</a>.</span></div>
     </section>`;
 }
 

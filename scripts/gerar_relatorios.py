@@ -33,6 +33,7 @@ DOCUMENTOS = [
     ("hub-relatorio", "Hub", "voltaexpressbrasil-hub/docs/RELATORIO.md", "relatorio"),
 ]
 PROIBIDOS = re.compile(r"DEMONSTRACAO|AMBIENTE-LOCAL|\.env", re.I)
+CITACAO = re.compile(r"\[?`?(?:DEMONSTRACAO[\w-]*|AMBIENTE-LOCAL)\.md`?(?:\]\([^)]*\))?")
 
 
 def data_git(arquivo) -> str:
@@ -64,6 +65,8 @@ def main() -> None:
         texto = arquivo.read_text(encoding="utf-8")
         titulo = next((l.lstrip("# ").strip() for l in texto.splitlines() if l.startswith("# ")), arquivo.stem)
         corpo = re.sub(r"^# .*\n", "", texto, count=1)  # o título vai no cabeçalho do Hub
+        # Documentos de ambiente não são citados pelo nome nem por link
+        corpo = CITACAO.sub(lambda m: "demonstração" if "DEMO" in m.group(0) else "ambiente local", corpo)
         # HTML do Markdown: blocos de HTML cru são escapados (o Hub não executa nada vindo dos .md)
         corpo = re.sub(r"<(/?)(script|iframe|style)", lambda m: html.escape(m.group(0)), corpo, flags=re.I)
         conteudo = markdown.markdown(corpo, extensions=["tables", "fenced_code", "sane_lists"])
