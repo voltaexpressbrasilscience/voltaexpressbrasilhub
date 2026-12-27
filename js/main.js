@@ -72,8 +72,13 @@ function mostrarAbaAtiva() {
 /** Só o que rola de lado para no Tab: tabelas e, nos relatórios, também os blocos de código. O que cabe na tela não vira parada sem ação (C8). */
 function ajustarFocoDasTabelas() {
   document.querySelectorAll("#app .artigo pre, #app .artigo table").forEach((area) => {
-    if (area.scrollWidth > area.clientWidth) area.setAttribute("tabindex", "0");
-    else if (area !== document.activeElement) area.removeAttribute("tabindex");
+    const codigo = area.tagName === "PRE"; // a tabela já tem papel próprio
+    if (area.scrollWidth > area.clientWidth) {
+      area.setAttribute("tabindex", "0");
+      if (codigo) { area.setAttribute("role", "region"); area.setAttribute("aria-label", "Bloco de código"); }
+    } else if (area !== document.activeElement) {
+      ["tabindex", ...(codigo ? ["role", "aria-label"] : [])].forEach((nome) => area.removeAttribute(nome));
+    }
   });
   document.querySelectorAll("#app .tabela-wrap").forEach((area) => {
     if (area.scrollWidth > area.clientWidth) {

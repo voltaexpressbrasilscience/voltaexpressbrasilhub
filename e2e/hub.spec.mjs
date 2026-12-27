@@ -184,7 +184,7 @@ for (const relatorio of ["landing-relatorio", "plataforma-arquitetura", "platafo
   test(`C8: no relatório ${relatorio}, o que rola de lado recebe o foco`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     await abrir(page, `relatorios/${relatorio}`);
-    await expect(app(page).locator(".artigo pre").first()).toHaveAttribute("tabindex", "0");
+    await expect(app(page).getByRole("region", { name: "Bloco de código" }).first()).toHaveAttribute("tabindex", "0");
     const semFoco = await app(page).locator(".artigo pre, .artigo table").evaluateAll((areas) => areas.filter((a) => a.scrollWidth > a.clientWidth && a.tabIndex !== 0).length);
     expect(semFoco).toBe(0);
     const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
