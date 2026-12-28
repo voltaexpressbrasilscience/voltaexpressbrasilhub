@@ -20,6 +20,10 @@ jobs:
   validar:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      # Download parado por 30 s: o Git desiste, e o checkout tenta de novo. Em 28/12/2026 ele ficou preso até o limite do job.
+      GIT_HTTP_LOW_SPEED_LIMIT: 1000
+      GIT_HTTP_LOW_SPEED_TIME: 30
     steps:
       - uses: actions/checkout@v4
         with:
