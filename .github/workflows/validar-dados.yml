@@ -33,8 +33,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Testar a navegação (9 seções, erros e endereços errados)
-        run: node --test scripts/testar_navegacao.mjs
+      - name: Testar a navegação (9 seções, erros e endereços errados) e a prévia do link
+        run: node --test scripts/testar_navegacao.mjs scripts/testar_previa.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

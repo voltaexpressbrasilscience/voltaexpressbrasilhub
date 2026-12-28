@@ -1,5 +1,13 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.33] — 28/12/2026 · branch `feature/2026-12-28-previa-do-link`
+### Adicionado
+- Prévia ao compartilhar o link: título, descrição e imagem do próprio projeto.
+### Corrigido
+- Testes no GitHub: um download parado é interrompido e tentado de novo.
+### Testes
+- `scripts/testar_previa.mjs`: falha se faltar título, descrição ou imagem, se o texto não for o da página ou se a imagem não for publicada.
+
 ## [7.4.32] — 27/12/2026 · branch `feature/2026-12-27-pagina-de-erro`
 ### Corrigido
 - Leitor de tela: as setas entre dois valores são ditas como "para", e as que só enfeitam não são lidas.
