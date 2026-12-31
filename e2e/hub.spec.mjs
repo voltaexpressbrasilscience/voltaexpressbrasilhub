@@ -111,7 +111,7 @@ for (const width of [320, 375]) {
 }
 
 for (const tamanho of ["150%", "200%"]) {
-  test(`C8: com a letra a ${tamanho} no celular, o botão PDF fica inteiro na tela${tamanho === "150%" ? ", e nenhuma seção rola de lado" : ""}`, async ({ page, isMobile }) => {
+  test(`C8: com a letra a ${tamanho} no celular, nenhuma seção rola de lado, e o botão PDF fica inteiro na tela`, async ({ page, isMobile }) => {
     test.skip(isMobile, "as larguras são as mesmas nos 2 projetos");
     const rolam = [];
     for (const secao of SECOES) {
@@ -121,7 +121,7 @@ for (const tamanho of ["150%", "200%"]) {
       for (const width of [320, 330, 340, 360, 390, 430, 480, 520]) {
         await page.setViewportSize({ width, height: 800 });
         const sobra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-        if (sobra > 0 && tamanho === "150%") rolam.push(`#/${secao} a ${width} px: ${sobra} px`);
+        if (sobra > 0) rolam.push(`#/${secao} a ${width} px: ${sobra} px`);
         const fora = await page.locator("#imprimir").evaluate((b) => Math.round(b.getBoundingClientRect().right - document.documentElement.clientWidth));
         if (fora > 0) rolam.push(`botão em #/${secao} a ${width} px: ${fora} px para fora`);
       }
@@ -129,6 +129,29 @@ for (const tamanho of ["150%", "200%"]) {
     expect(rolam).toEqual([]);
   });
 }
+
+test("C8: com a letra a 200% no celular, nenhum relatório rola de lado, e o que rola dentro da página recebe o foco", async ({ page, isMobile }) => {
+  test.skip(isMobile, "as larguras são as mesmas nos 2 projetos");
+  await abrir(page, "relatorios");
+  const relatorios = await app(page).locator('a[href^="#/relatorios/"]').evaluateAll((l) => [...new Set(l.map((a) => a.getAttribute("href").slice(2)))]);
+  expect(relatorios.length).toBeGreaterThan(5);
+  const ruins = []; let caixas = 0;
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.addStyleTag({ content: "* { transition: none !important } html { font-size: 200% !important }" });
+  for (const caminho of [...SECOES, ...relatorios]) {
+    await abrir(page, caminho);
+    const r = await page.evaluate(() => {
+      const sobra = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+      const rolam = [...document.querySelectorAll("#app *")].filter((e) => /auto|scroll/.test(getComputedStyle(e).overflowX) && e.scrollWidth > e.clientWidth + 1);
+      return { sobra, caixas: rolam.length, semFoco: rolam.filter((e) => e.tabIndex < 0 && !e.querySelector("a, button")).map((e) => e.className || e.tagName) };
+    });
+    caixas += r.caixas;
+    if (r.sobra > 0) ruins.push(`#/${caminho}: ${r.sobra} px`);
+    if (r.semFoco.length) ruins.push(`#/${caminho}: sem foco em ${r.semFoco}`);
+  }
+  expect(ruins).toEqual([]);
+  expect(caixas, "caixas que rolam por dentro").toBeGreaterThan(0);
+});
 
 test("C8: com a página rolada, o Shift+Tab pelas abas do cabeçalho não move a página", async ({ page }) => {
   await abrir(page, "negocios");

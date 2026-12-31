@@ -410,7 +410,7 @@ export async function explicacoes(app) {
     <section class="section">
       <h2>${esc(ns.titulo)}</h2>
       <p class="section-lead">${esc(ns.resumo)}</p>
-      <ol class="funil">${ns.funil.map((etapa, i) => `<li style="margin-left:${i * 10}px"><span>${String(i + 1).padStart(2, "0")}</span>${esc(etapa)}</li>`).join("")}</ol>
+      <ol class="funil">${ns.funil.map((etapa, i) => `<li style="margin-left:${i * 10}px"><span>${String(i + 1).padStart(2, "0")}</span><span class="etapa">${esc(etapa)}</span></li>`).join("")}</ol>
       ${fonte(ns.fonte)}
     </section>`);
 

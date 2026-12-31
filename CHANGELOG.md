@@ -1,5 +1,11 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.36] — 31/12/2026 · branch `feature/2026-12-31-letra-200`
+### Corrigido
+- Celular com a letra a 200%: nenhuma seção e nenhum relatório rolam mais de lado. Tabela larga rola dentro dela.
+### Testes
+- No navegador: as 9 seções e os relatórios com a letra a 150% e a 200%; a tabela que rola recebe o foco do teclado.
+
 ## [7.4.35] — 31/12/2026 · branch `feature/2026-12-31-botao-imprimir`
 ### Corrigido
 - Celular com a letra a 150%: o botão "PDF", a comparação de números e os títulos com palavra longa não fazem mais a página rolar de lado. A 200%, o botão também fica inteiro na tela.

@@ -89,7 +89,7 @@ main[data-abrindo], main[aria-busy="true"] { min-height: 100vh; }
 main:has(> .aviso:only-child) { min-height: 100vh; }
 .page-head { margin-bottom: 2rem; max-width: 820px; }
 .eyebrow {
-  display: inline-block; margin-bottom: 0.4rem;
+  display: inline-block; max-width: 100%; margin-bottom: 0.4rem;
   font-size: var(--fs-small); font-weight: var(--fw-semibold); letter-spacing: 0.08em; text-transform: uppercase;
   color: var(--color-brand-text);
 }
@@ -106,6 +106,7 @@ main:has(> .aviso:only-child) { min-height: 100vh; }
   padding: 0.9rem 1rem; border-radius: var(--radius-sm);
   background: var(--color-brand-soft); font-size: 0.92rem;
 }
+.aviso > div { min-width: 0; }
 .aviso .bx { color: var(--color-brand-text); font-size: 1.2rem; margin-top: 2px; }
 /* H-03: estados de carregando e de erro */
 .aviso-erro { flex-wrap: wrap; }
@@ -163,10 +164,13 @@ a.card:hover { border-color: var(--color-primary); transform: translateY(-3px); 
 .kpi-fonte { font-size: 0.8rem; color: var(--color-text-soft); margin-top: 0.35rem; }
 
 .north-star {
-  display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: center;
+  display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center;
   background: var(--color-dark); color: var(--color-dark-text);
   border-radius: var(--radius-lg); padding: clamp(20px, 3vw, 32px);
 }
+/* Ícone ou número ao lado do texto: se nem a maior palavra cabe ao lado (celular com letra aumentada), o texto vai para baixo e usa a largura toda. */
+.aviso:has(> span), .achados li, .funil li { flex-wrap: wrap; row-gap: 0; }
+.north-star > div, .aviso > span, .achados li > span, .funil .etapa { flex: 1 1 0; min-width: auto; max-width: 100%; }
 .north-star h2 { color: #fff; font-size: 1.3rem; margin-bottom: 0.3rem; }
 .north-star .bx { font-size: 2.6rem; color: var(--color-brand); }
 .north-star strong { color: #fff; }
@@ -221,7 +225,7 @@ details.dados summary { cursor: pointer; color: var(--color-primary); font-weigh
 .tabela-wrap { overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
 
 /* --- Achados (pesquisa e explicações) --- */
-.achados { display: grid; gap: 0.6rem; }
+.achados { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
 .achados li { display: flex; gap: 0.6rem; align-items: flex-start; }
 .achados .bx { color: var(--color-primary); font-size: 1.25rem; margin-top: 2px; flex-shrink: 0; }
 
@@ -287,12 +291,12 @@ details.dados summary { cursor: pointer; color: var(--color-primary); font-weigh
 /* --- Passos e funil (explicações) --- */
 .etapas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; counter-reset: etapa; }
 @media (max-width: 800px) { .etapas { grid-template-columns: 1fr; } }
-.funil { display: grid; gap: 0.4rem; }
+.funil { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
 .funil li {
   display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.9rem; border-radius: var(--radius-sm);
   background: #fff; border: 1px solid var(--color-border); font-weight: var(--fw-semibold); font-size: 0.95rem;
 }
-.funil li span { color: var(--color-brand-text); font-variant-numeric: tabular-nums; }
+.funil li span:not(.etapa) { color: var(--color-brand-text); font-variant-numeric: tabular-nums; }
 .glossario { display: grid; grid-template-columns: max-content 1fr; gap: 0.6rem 1.25rem; }
 .glossario dt { font-weight: var(--fw-bold); }
 .glossario dd { color: var(--color-text-muted); }
