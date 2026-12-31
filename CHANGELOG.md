@@ -1,5 +1,13 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.37] — 31/12/2026 · branch `feature/2026-12-31-ajustes-da-letra`
+### Corrigido
+- Letra aumentada: nas listas, todos os itens ficam arrumados do mesmo jeito, e a palavra longa ganha hífen.
+- Tablet com a letra a 200%: a Visão geral não rola mais de lado, e a comparação de números cabe na caixa.
+- `js/ui.js` tem número de versão: logo depois de publicar, o navegador não junta o estilo novo com o código guardado.
+### Testes
+- No navegador: 768 e 1024 px entram nas larguras; a lista tem todos os itens iguais. O número do `js/ui.js` é o mesmo nos dois lugares.
+
 ## [7.4.36] — 31/12/2026 · branch `feature/2026-12-31-letra-200`
 ### Corrigido
 - Celular com a letra a 200%: nenhuma seção e nenhum relatório rolam mais de lado. Tabela larga rola dentro dela.

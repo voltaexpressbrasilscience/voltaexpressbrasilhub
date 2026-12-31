@@ -106,10 +106,8 @@ main:has(> .aviso:only-child) { min-height: 100vh; }
   padding: 0.9rem 1rem; border-radius: var(--radius-sm);
   background: var(--color-brand-soft); font-size: 0.92rem;
 }
-.aviso > div { min-width: 0; }
 .aviso .bx { color: var(--color-brand-text); font-size: 1.2rem; margin-top: 2px; }
 /* H-03: estados de carregando e de erro */
-.aviso-erro { flex-wrap: wrap; }
 .aviso p + .btn, .aviso-erro .btn + p { margin-top: 0.75rem; }
 .aviso-erro .btn { min-height: var(--tap); }
 .carregando { display: flex; align-items: center; gap: 0.75rem; padding: 2rem; color: var(--color-text-muted); }
@@ -169,18 +167,28 @@ a.card:hover { border-color: var(--color-primary); transform: translateY(-3px); 
   border-radius: var(--radius-lg); padding: clamp(20px, 3vw, 32px);
 }
 /* Ícone ou número ao lado do texto: se nem a maior palavra cabe ao lado (celular com letra aumentada), o texto vai para baixo e usa a largura toda. */
-.aviso:has(> span), .achados li, .funil li { flex-wrap: wrap; row-gap: 0; }
-.north-star > div, .aviso > span, .achados li > span, .funil .etapa { flex: 1 1 0; min-width: auto; max-width: 100%; }
+.aviso, .achados li, .funil li { flex-wrap: wrap; }
+.north-star > div, .aviso > :not(.bx), .achados li > span, .funil .etapa { flex: 1 1 0; max-width: 100%; }
+/* Pouco espaço para o tamanho da letra: nas listas, todos os itens ficam iguais, com o número ou o ícone em cima, e a palavra longa ganha hífen. */
+main { container-type: inline-size; }
+@container (max-width: 15rem) {
+  h1, h2, h3, .achados, .north-star, .funil { hyphens: auto; hyphenate-limit-chars: 9 4 4; }
+  .achados li > span, .funil .etapa { flex-basis: 100%; }
+  .funil li { margin-left: 0 !important; row-gap: 0; }
+}
 .north-star h2 { color: #fff; font-size: 1.3rem; margin-bottom: 0.3rem; }
 .north-star .bx { font-size: 2.6rem; color: var(--color-brand); }
 .north-star strong { color: #fff; }
 
 /* --- Antes e depois --- */
-.comparacao { display: grid; gap: 0.5rem; }
+/* A caixa estreita para o tamanho da letra (tablet com letra aumentada) segue a arrumação do celular. */
+.comparacao { container-type: inline-size; display: grid; gap: 0.5rem; }
 .comparacao li {
   display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0.5rem 0.75rem;
   padding: 0.55rem 0; border-bottom: 1px solid var(--color-bg-soft); font-size: 0.95rem;
 }
+@container (max-width: 17rem) { .comparacao li { grid-template-columns: minmax(0, 1fr) auto; } .comparacao .valores { grid-column: 1; white-space: normal; } }
+.delta { position: relative; } /* prende aqui o texto só para leitor de tela: solto, ele alarga a página */
 .comparacao .valores { font-variant-numeric: tabular-nums; color: var(--color-text-muted); white-space: nowrap; }
 .comparacao .valores strong { color: var(--color-text); }
 .delta { font-size: 0.8rem; font-weight: var(--fw-bold); padding: 0.1rem 0.5rem; border-radius: var(--radius-pill); white-space: nowrap; }

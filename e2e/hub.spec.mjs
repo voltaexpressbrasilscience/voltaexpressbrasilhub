@@ -118,17 +118,42 @@ for (const tamanho of ["150%", "200%"]) {
       await page.setViewportSize({ width: 320, height: 800 });
       await abrir(page, secao);
       await page.addStyleTag({ content: `* { transition: none !important } html { font-size: ${tamanho} !important }` });
-      for (const width of [320, 330, 340, 360, 390, 430, 480, 520]) {
+      for (const width of [320, 330, 340, 360, 390, 430, 480, 520, 768, 1024]) {
         await page.setViewportSize({ width, height: 800 });
         const sobra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         if (sobra > 0) rolam.push(`#/${secao} a ${width} px: ${sobra} px`);
         const fora = await page.locator("#imprimir").evaluate((b) => Math.round(b.getBoundingClientRect().right - document.documentElement.clientWidth));
+        const comparacao = await page.locator(".comparacao").evaluateAll((l) => l.filter((e) => e.scrollWidth > e.clientWidth + 1).length);
+        if (comparacao) rolam.push(`comparação em #/${secao} a ${width} px: ${comparacao} fora da caixa`);
         if (fora > 0) rolam.push(`botão em #/${secao} a ${width} px: ${fora} px para fora`);
       }
     }
     expect(rolam).toEqual([]);
   });
 }
+
+test("C8: com a letra a 200% no celular, os itens de cada lista ficam arrumados do mesmo jeito", async ({ page, isMobile }) => {
+  test.skip(isMobile, "as larguras são as mesmas nos 2 projetos");
+  for (const [secao, lista] of [["explicacoes", ".funil li"], ["pesquisa", ".achados li"]]) {
+    await abrir(page, secao);
+    await page.addStyleTag({ content: "* { transition: none !important } html { font-size: 200% !important }" });
+    for (const width of [320, 360, 414]) {
+      await page.setViewportSize({ width, height: 800 });
+      const jeitos = await page.locator(lista).evaluateAll((l) => [...new Set(l.map((li) => {
+        const [marca, texto] = [...li.children].map((e) => e.getBoundingClientRect());
+        return `${texto.top >= marca.bottom - 1 ? "embaixo" : "ao lado"}, recuo ${Math.round(li.getBoundingClientRect().left - li.parentElement.getBoundingClientRect().left)}`;
+      }))]);
+      expect(jeitos, `${lista} a ${width} px`).toEqual(["embaixo, recuo 0"]);
+    }
+  }
+});
+
+test("C3: o número de versão do js/ui.js é o mesmo no index.html e no js/main.js", async ({ request }) => {
+  const versao = async (caminho) => (await (await request.get(caminho)).text()).match(/js\/ui\.js\?v=([\d.]+)|\.\/ui\.js\?v=([\d.]+)/)?.slice(1).find(Boolean);
+  const pagina = await versao("/index.html");
+  expect(pagina).toBeTruthy();
+  expect(await versao("/js/main.js")).toBe(pagina);
+});
 
 test("C8: com a letra a 200% no celular, nenhum relatório rola de lado, e o que rola dentro da página recebe o foco", async ({ page, isMobile }) => {
   test.skip(isMobile, "as larguras são as mesmas nos 2 projetos");

@@ -62,7 +62,7 @@ const estilos = [...pagina.matchAll(/<link rel="stylesheet" href="(\.[^"]+)"/g)]
 const entrada = limpa(pagina.match(/<script type="module" src="([^"]+)"/)[1]);
 const doEstilo = estilos.flatMap((e) => [...folhas(e)]);
 const codigo = ["index.html", ...doEstilo.filter((a) => a.endsWith(".css")), ...modulos(entrada)];
-const adiantados = [...pagina.matchAll(/<link rel="modulepreload" href="([^"]+)"/g)].map((m) => m[1]);
+const adiantados = [...pagina.matchAll(/<link rel="modulepreload" href="([^"]+)"/g)].map((m) => m[1].split("?")[0]);
 /** Imagens e fontes que o CSS puxa: contam na soma de toda seção, não no teto de código. */
 const puxadosPeloEstilo = doEstilo.filter((a) => !a.endsWith(".css"));
 
@@ -133,7 +133,7 @@ if (process.env.PESO_SECAO) {
   });
 
   test("abertura: os módulos que o main.js importa baixam juntos", () => {
-    // O endereço tem de ser igual ao do import, sem ?v=: diferente, o navegador baixaria o arquivo 2 vezes.
+    // O endereço tem de ser igual ao do import: diferente, o navegador baixaria o arquivo 2 vezes. O ?v= do js/ui.js é comparado em e2e/hub.spec.mjs.
     assert.deepEqual(adiantados.sort(), [...modulos(entrada)].filter((a) => a !== entrada).map((a) => `./${a}`).sort());
   });
 }
