@@ -197,6 +197,8 @@ main { container-type: inline-size; }
 .delta-ruim { background: #fee2e2; color: #7f1d1d; }
 @media (max-width: 520px) { .comparacao .valores { white-space: normal; } } /* com a letra aumentada, quebra entre os números */
 @media (max-width: 380px) { .comparacao li { grid-template-columns: minmax(0, 1fr) auto; } .comparacao .valores { grid-column: 1; } }
+/* Letra muito aumentada no celular: nome, números e variação, um embaixo do outro. */
+@container (max-width: 14.5rem) { .comparacao li { grid-template-columns: minmax(0, 1fr); hyphens: auto; hyphenate-limit-chars: 12 4 4; } .comparacao .delta { grid-column: 1; justify-self: start; } }
 .delta-neutro { background: var(--color-bg-soft); color: var(--color-text-muted); }
 
 /* --- Gráficos (SVG desenhado em js/renderers.js) --- */

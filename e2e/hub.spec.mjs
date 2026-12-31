@@ -332,5 +332,33 @@ test("Visão geral: a data da medição vem antes dos números, e bloco sem data
   await expect(cartoes).toHaveCount(2);
   await expect(cartoes.nth(0).locator("h3 + .medido-em")).toHaveText("Medido em 26/10/2026");
   await expect(cartoes.nth(0).locator(".medido-em + ul.comparacao")).toBeVisible();
+  await expect(cartoes.nth(0).getByText("26/10/2026")).toHaveCount(1); // a data não se repete na linha da fonte
   await expect(cartoes.nth(1).locator(".medido-em, .numero-antigo")).toHaveCount(0);
+});
+
+test("C8: com a letra a 150% e a 200% no celular, a comparação de números não parte palavra que cabe na linha", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "é o caso do celular");
+  await abrir(page, "");
+  const partidas = [];
+  for (const tamanho of [100, 150, 200]) {
+    await page.addStyleTag({ content: `* { transition: none !important } html { font-size: ${tamanho}% !important }` });
+    for (const width of [320, 340, 360, 375, 390, 412]) {
+      await page.setViewportSize({ width, height: 800 });
+      const achadas = await page.locator(".comparacao li").evaluateAll((itens) => itens.flatMap((li) => {
+        const texto = li.firstElementChild.firstChild;
+        const largura = document.createElement("canvas").getContext("2d");
+        largura.font = getComputedStyle(li.firstElementChild).font;
+        return [...texto.data.matchAll(/\S+/g)].filter((m) => {
+          const faixa = document.createRange();
+          faixa.setStart(texto, m.index);
+          faixa.setEnd(texto, m.index + m[0].length);
+          const linhas = new Set([...faixa.getClientRects()].map((r) => Math.round(r.top))).size;
+          const aceitas = m[0].length >= 12 ? 2 : 1; // palavra longa pode ganhar 1 hífen
+          return linhas > aceitas && largura.measureText(m[0]).width < li.clientWidth - 2;
+        }).map((m) => m[0]);
+      }));
+      if (achadas.length) partidas.push(`${width} px, ${tamanho}%: ${[...new Set(achadas)].join(", ")}`);
+    }
+  }
+  expect(partidas).toEqual([]);
 });

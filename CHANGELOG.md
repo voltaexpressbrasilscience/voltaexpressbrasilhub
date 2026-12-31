@@ -1,5 +1,11 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.40] — 31/12/2026 · branch `feature/2026-12-31-comparacao-200`
+### Corrigido
+- Celular com a letra a 150% e a 200%: em "Resultados medidos", os nomes não ficam mais partidos letra a letra.
+### Testes
+- No navegador: nenhuma palavra que cabe na linha é partida, em 6 larguras de celular; a data da medição não se repete.
+
 ## [7.4.39] — 31/12/2026 · branch `feature/2026-12-31-numeros-antigos`
 ### Alterado
 - Visão geral: em "Resultados medidos", a data da medição fica embaixo do título, antes dos números.
