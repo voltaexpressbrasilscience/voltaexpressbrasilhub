@@ -18,6 +18,8 @@ img, video, svg { max-width: 100%; display: block; }
 a { color: var(--color-primary); }
 ul, ol { list-style: none; }
 button, input, select { font: inherit; color: inherit; }
+/* Palavra maior que a tela (celular com letra aumentada) quebra, em vez de alargar a página. */
+body { overflow-wrap: break-word; }
 h1, h2, h3, h4 { line-height: 1.2; font-weight: var(--fw-bold); color: var(--color-text); }
 :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; border-radius: 6px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -41,14 +43,15 @@ h1, h2, h3, h4 { line-height: 1.2; font-weight: var(--fw-bold); color: var(--col
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-border);
 }
-.hub-top { display: flex; align-items: center; gap: 1rem; min-height: 64px; }
-.hub-brand { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--color-text); }
+/* Com a letra aumentada no celular, o botão passa para a linha de baixo. A base 0 faz isso só quando nem a maior palavra do nome cabe ao lado. */
+.hub-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; min-height: 64px; }
+.hub-brand { flex: 1 1 0; max-width: max-content; display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--color-text); }
 .hub-brand img { width: 48px; height: 32px; }
 .so-celular { display: none; }
 @media (max-width: 520px) { .ocultar-celular { display: none; } .so-celular { display: inline; } .hub-brand span { display: none; } }
 .hub-brand strong { font-size: 1.05rem; }
 .hub-brand span { display: block; font-size: 0.8rem; color: var(--color-text-soft); font-weight: var(--fw-regular); }
-.hub-actions { margin-left: auto; display: flex; gap: 0.5rem; }
+.hub-actions { margin: 0.25rem 0 0.25rem auto; display: flex; gap: 0.5rem; }
 
 .hub-tabs { overflow-x: auto; scrollbar-width: none; }
 .hub-tabs::-webkit-scrollbar { display: none; }
@@ -179,6 +182,7 @@ a.card:hover { border-color: var(--color-primary); transform: translateY(-3px); 
 .delta { font-size: 0.8rem; font-weight: var(--fw-bold); padding: 0.1rem 0.5rem; border-radius: var(--radius-pill); white-space: nowrap; }
 .delta-bom { background: #dcfce7; color: #14532d; }
 .delta-ruim { background: #fee2e2; color: #7f1d1d; }
+@media (max-width: 520px) { .comparacao .valores { white-space: normal; } } /* com a letra aumentada, quebra entre os números */
 @media (max-width: 380px) { .comparacao li { grid-template-columns: minmax(0, 1fr) auto; } .comparacao .valores { grid-column: 1; } }
 .delta-neutro { background: var(--color-bg-soft); color: var(--color-text-muted); }
 

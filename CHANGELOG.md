@@ -1,5 +1,11 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.35] — 31/12/2026 · branch `feature/2026-12-31-botao-imprimir`
+### Corrigido
+- Celular com a letra a 150%: o botão "PDF", a comparação de números e os títulos com palavra longa não fazem mais a página rolar de lado. A 200%, o botão também fica inteiro na tela.
+### Testes
+- No navegador: as 9 seções, de 320 a 520 px, com a letra a 150%; o botão, também a 200%.
+
 ## [7.4.34] — 31/12/2026 · branch `feature/2026-12-31-textos-inteiros`
 ### Corrigido
 - Marca, "Canais oficiais": o endereço não parte mais no meio do nome. Se faltar espaço, quebra depois da barra.

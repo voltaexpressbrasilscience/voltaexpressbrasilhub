@@ -110,6 +110,26 @@ for (const width of [320, 375]) {
   });
 }
 
+for (const tamanho of ["150%", "200%"]) {
+  test(`C8: com a letra a ${tamanho} no celular, o botão PDF fica inteiro na tela${tamanho === "150%" ? ", e nenhuma seção rola de lado" : ""}`, async ({ page, isMobile }) => {
+    test.skip(isMobile, "as larguras são as mesmas nos 2 projetos");
+    const rolam = [];
+    for (const secao of SECOES) {
+      await page.setViewportSize({ width: 320, height: 800 });
+      await abrir(page, secao);
+      await page.addStyleTag({ content: `* { transition: none !important } html { font-size: ${tamanho} !important }` });
+      for (const width of [320, 330, 340, 360, 390, 430, 480, 520]) {
+        await page.setViewportSize({ width, height: 800 });
+        const sobra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        if (sobra > 0 && tamanho === "150%") rolam.push(`#/${secao} a ${width} px: ${sobra} px`);
+        const fora = await page.locator("#imprimir").evaluate((b) => Math.round(b.getBoundingClientRect().right - document.documentElement.clientWidth));
+        if (fora > 0) rolam.push(`botão em #/${secao} a ${width} px: ${fora} px para fora`);
+      }
+    }
+    expect(rolam).toEqual([]);
+  });
+}
+
 test("C8: com a página rolada, o Shift+Tab pelas abas do cabeçalho não move a página", async ({ page }) => {
   await abrir(page, "negocios");
   await page.evaluate(() => window.scrollTo({ top: 1600, behavior: "instant" }));
