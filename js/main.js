@@ -6,7 +6,7 @@
 import { carregar } from "./data.js";
 import { abrirVisualizador, ligarVisualizador } from "./renderers.js";
 // O ?v= sobe quando o js/ui.js muda, junto com o do modulepreload no index.html: sem ele, o navegador pode juntar o estilo novo com o código guardado.
-import * as secoes from "./ui.js?v=7.4.37";
+import * as secoes from "./ui.js?v=7.4.38";
 
 const ROTAS = {
   "": { nome: "visao-geral", titulo: "Visão geral", render: secoes.visaoGeral },

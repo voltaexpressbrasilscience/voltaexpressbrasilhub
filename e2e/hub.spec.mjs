@@ -292,3 +292,30 @@ test("C8: em Marca, o endereço dos canais só quebra depois da barra, em qualqu
     expect.soft(partidos, `partidos no meio, letra a ${tamanho}${letra && ", larga"}`).toEqual([]);
   }
 });
+
+test("Visão geral: número medido há mais de 90 dias avisa que é antigo; com 90 dias, ainda não", async ({ page }) => {
+  await page.route("**/data/metricas.json*", async (r) => {
+    const json = await (await r.fetch()).json();
+    json.blocos[0].medido_em = "2026-10-26";
+    json.blocos[1].medido_em = "2026-09-28";
+    await r.fulfill({ json });
+  });
+  const cartao = (i) => app(page).locator("article.card").filter({ has: page.locator("ul.comparacao") }).nth(i);
+  const casos = [
+    ["2026-12-27T00:30:00", [null, null]], // 90 dias do 2º bloco
+    ["2026-12-27T23:30:00", [null, null]],
+    ["2026-12-28T00:30:00", [null, "91 dias"]],
+    ["2027-01-25T12:00:00", ["91 dias", "119 dias"]], // 91 dias do 1º bloco
+  ];
+  for (const [agora, esperado] of casos) {
+    await page.clock.setFixedTime(new Date(agora));
+    await abrir(page, "");
+    await page.reload();
+    await expect(cartao(1)).toBeVisible();
+    for (const [i, dias] of esperado.entries()) {
+      const aviso = cartao(i).locator(".numero-antigo");
+      if (dias) await expect(aviso, `${agora}, bloco ${i}`).toContainText(`Medição antiga: feita há ${dias}`);
+      else await expect(aviso, `${agora}, bloco ${i}`).toHaveCount(0);
+    }
+  }
+});

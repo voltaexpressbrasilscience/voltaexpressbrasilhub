@@ -1,5 +1,11 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.38] — 31/12/2026 · branch `feature/2026-12-31-numeros-antigos`
+### Adicionado
+- Visão geral: um bloco de "Resultados medidos" feito há mais de 90 dias avisa que a medição é antiga, com o número de dias.
+### Testes
+- No navegador: com 90 dias não há aviso, com 91 há; cada bloco avisa pela própria data.
+
 ## [7.4.37] — 31/12/2026 · branch `feature/2026-12-31-ajustes-da-letra`
 ### Corrigido
 - Letra aumentada: nas listas, todos os itens ficam arrumados do mesmo jeito, e a palavra longa ganha hífen.

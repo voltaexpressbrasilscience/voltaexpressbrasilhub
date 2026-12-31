@@ -14,6 +14,17 @@ import {
 
 const fonte = (texto, quando) =>
   `<p class="fonte"><i class="bx bx-link" aria-hidden="true"></i> Fonte: ${esc(texto)}${quando ? ` · ${esc(quando)}` : ""}</p>`;
+
+const DIAS_ATE_FICAR_ANTIGO = 90;
+/** Número do projeto medido há mais de 90 dias ("2026-09-28") ganha um aviso; o dia de hoje é o do aparelho. */
+function avisoDeNumeroAntigo(medidoEm) {
+  const [a, m, d] = medidoEm.split("-").map(Number);
+  const hoje = new Date();
+  const dias = Math.round((Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()) - Date.UTC(a, m - 1, d)) / 864e5);
+  return dias > DIAS_ATE_FICAR_ANTIGO
+    ? `<p class="fonte numero-antigo"><strong>Medição antiga:</strong> feita há ${num(dias)} dias. O projeto pode ter mudado desde então.</p>`
+    : "";
+}
 const imprimirCabecalho = (titulo) =>
   `<p class="imprimir-cabecalho">Hub Volta Express · ${esc(titulo)} · impresso em ${new Date().toLocaleDateString("pt-BR")}</p>`;
 
@@ -87,6 +98,7 @@ export async function visaoGeral(app) {
             <h3>${comSeta(b.titulo)}</h3>
             ${comparacao(b.indicadores)}
             ${fonte(b.fonte, `medido em ${data(b.medido_em)}`)}
+            ${avisoDeNumeroAntigo(b.medido_em)}
             <details class="dados"><summary>Como foi medido</summary><p class="fonte">${esc(b.metodo)}</p></details>
           </article>`).join("")}
       </div>
