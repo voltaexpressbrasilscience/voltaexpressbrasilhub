@@ -507,9 +507,9 @@ export async function marca(app) {
       .map((n) => [n, colecao(n)]).filter(([, i]) => i.length).map(([n, i]) => galeriaColecao(n, i, 12)).join("")}
     <section class="section">
       <h2>Canais oficiais</h2>
-      <div class="grid grid-4">${conteudo.links.map((l) => `
+      <div class="grid canais">${conteudo.links.map((l) => `
         <a class="card" href="${esc(l.url)}" target="_blank" rel="noopener">
-          <h3>${esc(l.titulo)}</h3><p class="fonte">${esc(l.url.replace("https://", ""))}</p>
+          <h3>${esc(l.titulo)}</h3><p class="fonte">${esc(l.url.replace("https://", "")).replaceAll("/", "/<wbr>")}</p>
         </a>`).join("")}
       </div>
     </section>`;

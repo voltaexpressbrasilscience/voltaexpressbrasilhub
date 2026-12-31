@@ -1,5 +1,11 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.34] — 31/12/2026 · branch `feature/2026-12-31-textos-inteiros`
+### Corrigido
+- Marca, "Canais oficiais": o endereço não parte mais no meio do nome. Se faltar espaço, quebra depois da barra.
+### Testes
+- No navegador: de 600 a 1024 px, com a letra do site e com a larga, nenhum trecho do endereço fica em 2 linhas.
+
 ## [7.4.33] — 28/12/2026 · branch `feature/2026-12-28-previa-do-link`
 ### Adicionado
 - Prévia ao compartilhar o link: título, descrição e imagem do próprio projeto.

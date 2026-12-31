@@ -191,3 +191,25 @@ for (const relatorio of ["landing-relatorio", "plataforma-arquitetura", "platafo
     expect(violations.map((v) => v.id)).toEqual([]);
   });
 }
+
+test("C8: em Marca, de 600 a 1024 px, o endereço dos canais só quebra depois da barra", async ({ page, isMobile }) => {
+  test.skip(isMobile, "as larguras são as mesmas nos 2 projetos");
+  await abrir(page, "marca");
+  const enderecos = app(page).locator("section", { has: page.getByRole("heading", { name: "Canais oficiais" }) }).locator(".fonte");
+  expect(await enderecos.count()).toBeGreaterThan(5);
+  for (const letra of ["", 'Verdana, "DejaVu Sans", sans-serif']) {
+    await enderecos.evaluateAll((l, f) => l.forEach((e) => { e.style.fontFamily = f; }), letra);
+    for (const width of [320, 600, 640, 641, 700, 768, 800, 900, 1000, 1001, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      const partidos = await enderecos.evaluateAll((l) => l.flatMap((e) => {
+        const nos = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), ruins = [];
+        for (let n; (n = nos.nextNode()); ) for (const m of n.data.matchAll(/[^/]+\/?/g)) {
+          const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+          if (new Set([...r.getClientRects()].map((c) => Math.round(c.top))).size > 1) ruins.push(m[0]);
+        }
+        return ruins;
+      }));
+      expect.soft(partidos, `partido no meio a ${width} px${letra && ", com letra larga"}`).toEqual([]);
+    }
+  }
+});
