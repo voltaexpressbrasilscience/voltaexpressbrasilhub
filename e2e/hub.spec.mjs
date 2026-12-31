@@ -192,24 +192,35 @@ for (const relatorio of ["landing-relatorio", "plataforma-arquitetura", "platafo
   });
 }
 
-test("C8: em Marca, de 600 a 1024 px, o endereço dos canais só quebra depois da barra", async ({ page, isMobile }) => {
+test("C8: em Marca, o endereço dos canais só quebra depois da barra, em qualquer largura", async ({ page, isMobile }) => {
   test.skip(isMobile, "as larguras são as mesmas nos 2 projetos");
   await abrir(page, "marca");
-  const enderecos = app(page).locator("section", { has: page.getByRole("heading", { name: "Canais oficiais" }) }).locator(".fonte");
-  expect(await enderecos.count()).toBeGreaterThan(5);
-  for (const letra of ["", 'Verdana, "DejaVu Sans", sans-serif']) {
-    await enderecos.evaluateAll((l, f) => l.forEach((e) => { e.style.fontFamily = f; }), letra);
-    for (const width of [320, 600, 640, 641, 700, 768, 800, 900, 1000, 1001, 1024, 1280]) {
-      await page.setViewportSize({ width, height: 900 });
-      const partidos = await enderecos.evaluateAll((l) => l.flatMap((e) => {
-        const nos = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), ruins = [];
+  const grade = app(page).locator(".canais");
+  expect(await grade.locator(".fonte").count()).toBeGreaterThan(5);
+  await page.evaluate(() => document.fonts.ready);
+  // Sem isto, a transição (mesmo a de 0,01 ms) só aplica a largura no quadro seguinte, e a medida não muda.
+  await page.addStyleTag({ content: "* { transition: none !important }" });
+  // A largura da grade varia de 1 em 1 px: o defeito aparece em faixas estreitas, logo que entra uma coluna nova.
+  for (const [letra, tamanho, de] of [["", "100%", 280], ['Verdana, "DejaVu Sans", sans-serif', "100%", 280], ["", "150%", 420]]) {
+    const partidos = await grade.evaluate((g, [letra, tamanho, de]) => {
+      document.documentElement.style.fontSize = tamanho;
+      const trechos = [...g.querySelectorAll(".fonte")].flatMap((e) => {
+        e.style.fontFamily = letra;
+        const nos = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), l = [];
         for (let n; (n = nos.nextNode()); ) for (const m of n.data.matchAll(/[^/]+\/?/g)) {
-          const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
-          if (new Set([...r.getClientRects()].map((c) => Math.round(c.top))).size > 1) ruins.push(m[0]);
+          const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length); l.push([m[0], r]);
         }
-        return ruins;
-      }));
-      expect.soft(partidos, `partido no meio a ${width} px${letra && ", com letra larga"}`).toEqual([]);
-    }
+        return l;
+      });
+      const ruins = [];
+      for (let largura = de; largura <= 1240; largura++) {
+        g.style.width = `${largura}px`;
+        const ruim = trechos.find(([, r]) => new Set([...r.getClientRects()].map((c) => Math.round(c.top))).size > 1);
+        if (ruim) ruins.push(`${largura}: ${ruim[0]}`);
+      }
+      if (g.clientWidth !== 1240) ruins.push(`a largura não mudou: ${g.clientWidth}`);
+      return ruins;
+    }, [letra, tamanho, de]);
+    expect.soft(partidos, `partidos no meio, letra a ${tamanho}${letra && ", larga"}`).toEqual([]);
   }
 });

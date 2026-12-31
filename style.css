@@ -124,8 +124,8 @@ main:has(> .aviso:only-child) { min-height: 100vh; }
 .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1000px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); } }
-/* Canais oficiais: a coluna cabe o maior nome de perfil; se faltar espaço, o endereço quebra depois da barra. */
-.canais { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+/* Canais oficiais: a coluna cabe o maior nome de perfil, e cresce com a letra; se faltar espaço, o endereço quebra depois da barra. */
+.canais { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16em), 1fr)); }
 .grid > *, .card, .marco, .timeline { min-width: 0; }
 .fonte, .card p, .marco p, .relatorio-meta, .artigo { overflow-wrap: anywhere; }
 

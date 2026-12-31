@@ -4,7 +4,7 @@
 ### Corrigido
 - Marca, "Canais oficiais": o endereço não parte mais no meio do nome. Se faltar espaço, quebra depois da barra.
 ### Testes
-- No navegador: de 600 a 1024 px, com a letra do site e com a larga, nenhum trecho do endereço fica em 2 linhas.
+- No navegador: de 1 em 1 px, com a letra do site, com a larga e com a letra a 150%, nenhum trecho do endereço fica em 2 linhas.
 
 ## [7.4.33] — 28/12/2026 · branch `feature/2026-12-28-previa-do-link`
 ### Adicionado
