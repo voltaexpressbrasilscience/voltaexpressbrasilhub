@@ -319,3 +319,18 @@ test("Visão geral: número medido há mais de 90 dias avisa que é antigo; com 
     }
   }
 });
+
+test("Visão geral: a data da medição vem antes dos números, e bloco sem data não derruba a página", async ({ page }) => {
+  await page.route("**/data/metricas.json*", async (r) => {
+    const json = await (await r.fetch()).json();
+    json.blocos[0].medido_em = "2026-10-26";
+    delete json.blocos[1].medido_em;
+    await r.fulfill({ json });
+  });
+  await abrir(page, "");
+  const cartoes = app(page).locator("article.card").filter({ has: page.locator("ul.comparacao") });
+  await expect(cartoes).toHaveCount(2);
+  await expect(cartoes.nth(0).locator("h3 + .medido-em")).toHaveText("Medido em 26/10/2026");
+  await expect(cartoes.nth(0).locator(".medido-em + ul.comparacao")).toBeVisible();
+  await expect(cartoes.nth(1).locator(".medido-em, .numero-antigo")).toHaveCount(0);
+});

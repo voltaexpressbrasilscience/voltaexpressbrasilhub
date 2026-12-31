@@ -100,6 +100,7 @@ main:has(> .aviso:only-child) { min-height: 100vh; }
 .section > .section-lead { color: var(--color-text-muted); margin-bottom: 1.25rem; max-width: 760px; }
 .fonte { font-size: 0.82rem; color: var(--color-text-soft); margin-top: 0.75rem; }
 .fonte code { font-size: 0.8rem; }
+.medido-em { margin-top: 0; }
 .vazio { padding: 2rem; text-align: center; color: var(--color-text-muted); }
 .aviso {
   display: flex; gap: 0.6rem; align-items: flex-start;

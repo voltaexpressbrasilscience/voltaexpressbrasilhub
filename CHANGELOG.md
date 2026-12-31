@@ -1,5 +1,11 @@
 # Changelog — Hub Volta Express Brasil
 
+## [7.4.39] — 31/12/2026 · branch `feature/2026-12-31-numeros-antigos`
+### Alterado
+- Visão geral: em "Resultados medidos", a data da medição fica embaixo do título, antes dos números.
+### Testes
+- No navegador: a data vem antes dos números, e um bloco sem data não derruba a página.
+
 ## [7.4.38] — 31/12/2026 · branch `feature/2026-12-31-numeros-antigos`
 ### Adicionado
 - Visão geral: um bloco de "Resultados medidos" feito há mais de 90 dias avisa que a medição é antiga, com o número de dias.

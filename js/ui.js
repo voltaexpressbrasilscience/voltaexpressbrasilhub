@@ -18,6 +18,7 @@ const fonte = (texto, quando) =>
 const DIAS_ATE_FICAR_ANTIGO = 90;
 /** Número do projeto medido há mais de 90 dias ("2026-09-28") ganha um aviso; o dia de hoje é o do aparelho. */
 function avisoDeNumeroAntigo(medidoEm) {
+  if (!medidoEm) return "";
   const [a, m, d] = medidoEm.split("-").map(Number);
   const hoje = new Date();
   const dias = Math.round((Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()) - Date.UTC(a, m - 1, d)) / 864e5);
@@ -96,8 +97,9 @@ export async function visaoGeral(app) {
         ${metricas.blocos.map((b) => `
           <article class="card">
             <h3>${comSeta(b.titulo)}</h3>
+            ${b.medido_em ? `<p class="fonte medido-em">Medido em ${data(b.medido_em)}</p>` : ""}
             ${comparacao(b.indicadores)}
-            ${fonte(b.fonte, `medido em ${data(b.medido_em)}`)}
+            ${fonte(b.fonte)}
             ${avisoDeNumeroAntigo(b.medido_em)}
             <details class="dados"><summary>Como foi medido</summary><p class="fonte">${esc(b.metodo)}</p></details>
           </article>`).join("")}
