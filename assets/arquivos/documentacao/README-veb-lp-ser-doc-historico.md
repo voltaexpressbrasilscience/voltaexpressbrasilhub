@@ -517,33 +517,33 @@ Quero Carregar
 - [ ] Fluxo de Login e Register com alternativa conforme a persona
 - [ ] Inicialmente, usar o form de cadastro, gerar a senhar, dar acesso com validação  
 - [ ] Temos que criar depois uma página pós corrida, aonde o intuito é ter uma avaliação igual do bla bla car  
-- [ ] Objeto - Users: [
+- [ ] Objeto - Users (as senhas saíram deste arquivo em 26/12/2026): [
 - {
 - "nome":"peaky",
 - "sobrenome":"blinders",
 - "email":"peakyblinders@dev.com.br",
-- "password":"$developer1",
+- "password":"(retirada)",
 - "type":"transportador"
 - },
 - {
 - "nome":"spider",
 - "sobrenome":"man",
 - "email":"spiderman@dev.com.br",
-- "password":"$developer3",
+- "password":"(retirada)",
 - "type":"transportador"
 - },
 - {
 - "nome":"Petrobras",
 - "sobrenome":"Gasolina",
 - "email":"petrobrasgasolina@dev.com.br",
-- "password":"$developer4",
+- "password":"(retirada)",
 - "type":"transportador"
 - },
 - {
 - "nome":"Palmeiras",
 - "sobrenome":"Futebol",
 - "email":"palmeirasfutebol@dev.com.br",
-- "password":"$developer5",
+- "password":"(retirada)",
 - "type":"transportador"
 - }
 - ]

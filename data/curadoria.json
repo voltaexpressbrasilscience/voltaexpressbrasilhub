@@ -240,7 +240,9 @@
     },
     "assets/quero-carregar-transportador/anunciar-caminhao/anunciar-caminhao-6.png": {
       "titulo": "Formulário de Cadastro de Veículo 01",
-      "resumo": "Elemento de interface do formulário de anúncio de caminhão."
+      "resumo": "Elemento de interface do formulário de anúncio de caminhão.",
+      "publico": false,
+      "motivo": "Fora da publicação"
     },
     "assets/quero-carregar-transportador/anunciar-caminhao/anunciar-caminhao-7.png": {
       "titulo": "Formulário de Cadastro de Veículo 02",
@@ -320,39 +322,73 @@
     },
     "assets/quero-carregar-transportador/buscar-carga/caminhao-caixas-1.jpg": {
       "titulo": "Embarque de Mercadorias 01",
-      "resumo": "Imagem de veículo carregado com caixas e mercadorias."
+      "resumo": "Imagem de veículo carregado com caixas e mercadorias.",
+      "publico": false,
+      "motivo": "Fora da publicação"
     },
     "assets/quero-carregar-transportador/buscar-carga/caminhao-caixas-2.jpg": {
       "titulo": "Embarque de Mercadorias 02",
-      "resumo": "Variação de foto de caminhão em processo de carga."
+      "resumo": "Variação de foto de caminhão em processo de carga.",
+      "publico": false,
+      "motivo": "Fora da publicação"
     },
     "assets/quero-carregar-transportador/buscar-carga/caminhao-caixas-3.jpg": {
       "titulo": "Frete Fracionado",
-      "resumo": "Ativo visual de transporte de frete fracionado."
+      "resumo": "Ativo visual de transporte de frete fracionado.",
+      "publico": false,
+      "motivo": "Fora da publicação"
     },
     "assets/quero-carregar-transportador/buscar-carga/caminhao-caixas-4.jpg": {
       "titulo": "Composição de Cargas na Vitrine",
-      "resumo": "Fotografia de composição de veículo para vitrine de fretes."
+      "resumo": "Fotografia de composição de veículo para vitrine de fretes.",
+      "publico": false,
+      "motivo": "Fora da publicação"
     },
     "assets/quero-carregar-transportador/buscar-carga/caminhao-caixas-5.jpg": {
       "titulo": "Carga Pronta para Embarque",
-      "resumo": "Imagem demonstrativa de carga pronta para embarque."
+      "resumo": "Imagem demonstrativa de carga pronta para embarque.",
+      "publico": false,
+      "motivo": "Fora da publicação"
     },
     "assets/quero-carregar-transportador/buscar-carga/deposito-1.jpg": {
       "titulo": "Centro de Distribuição 01",
-      "resumo": "Fotografia de centro de distribuição e depósito."
+      "resumo": "Fotografia de centro de distribuição e depósito.",
+      "publico": false,
+      "motivo": "Fora da publicação"
     },
     "assets/quero-carregar-transportador/buscar-carga/deposito-2.jpg": {
       "titulo": "Logística de Armazenamento 02",
-      "resumo": "Visão interna de pátio e logística de armazenamento."
+      "resumo": "Visão interna de pátio e logística de armazenamento.",
+      "publico": false,
+      "motivo": "Fora da publicação"
     },
     "assets/quero-carregar-transportador/buscar-carga/deposito-3.jpg": {
       "titulo": "Galpão Logístico 03",
-      "resumo": "Ativo de suporte visual para localização de fretes em galpões."
+      "resumo": "Ativo de suporte visual para localização de fretes em galpões.",
+      "publico": false,
+      "motivo": "Fora da publicação"
     },
     "assets/quero-carregar-transportador/buscar-carga/deposito-4.jpg": {
       "titulo": "Centro de Transbordo 04",
-      "resumo": "Imagem de operações logísticas em centro de transbordo."
+      "resumo": "Imagem de operações logísticas em centro de transbordo.",
+      "publico": false,
+      "motivo": "Fora da publicação"
+    },
+    "assets/quero-carregar-transportador/buscar-carga/desenho-sacas.png": {
+      "titulo": "Desenho: sacas",
+      "resumo": "Desenho de sacas empilhadas em palete, usado nos cartões de exemplo da landing."
+    },
+    "assets/quero-carregar-transportador/buscar-carga/desenho-construcao.png": {
+      "titulo": "Desenho: material de construção",
+      "resumo": "Desenho de tijolos e sacos de cimento em palete, usado nos cartões de exemplo da landing."
+    },
+    "assets/quero-carregar-transportador/buscar-carga/desenho-mudanca.png": {
+      "titulo": "Desenho: mudança",
+      "resumo": "Desenho de sofá, geladeira e caixas de mudança, usado nos cartões de exemplo da landing."
+    },
+    "assets/quero-carregar-transportador/buscar-carga/desenho-deposito.png": {
+      "titulo": "Desenho: depósito",
+      "resumo": "Desenho de caixas empilhadas e paleteira, usado nos cartões de exemplo da landing."
     },
     "assets/quero-carregar-transportador/buscar-carga/estoque-1.jpg": {
       "titulo": "Mercadorias Aguardando Frete 01",
@@ -364,7 +400,9 @@
     },
     "assets/quero-carregar-transportador/buscar-carga/estrada.jpg": {
       "titulo": "Visão Geral de Rotas Rodoviárias",
-      "resumo": "Fotografia panorâmica de rodovia para compor a busca de rotas."
+      "resumo": "Fotografia panorâmica de rodovia para compor a busca de rotas.",
+      "publico": false,
+      "motivo": "Fora da publicação"
     },
     "assets/quero-carregar-transportador/marca-transportador/android-chrome-192x192.png": {
       "titulo": "Atalhos PWA Android (192x192)",
@@ -488,11 +526,15 @@
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-amarelo-8.jpg": {
       "titulo": "Veículo Disponível - Amarelo",
-      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador."
+      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
+      "publico": false,
+      "motivo": "Fora da publicação"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-azul-1.jpg": {
       "titulo": "Veículo Disponível - Azul 01",
-      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador."
+      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
+      "publico": false,
+      "motivo": "Fora da publicação"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-azul-10.jpg": {
       "titulo": "Veículo Disponível - Azul 03",
@@ -500,23 +542,33 @@
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-branco-12.jpg": {
       "titulo": "Veículo Disponível - Branco",
-      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador."
+      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
+      "publico": false,
+      "motivo": "Fora da publicação"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-container-11.jpg": {
       "titulo": "Veículo Porta-Contêiner",
-      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador."
+      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
+      "publico": false,
+      "motivo": "Fora da publicação"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-frota-4.jpg": {
       "titulo": "Frota Comercial",
-      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador."
+      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
+      "publico": false,
+      "motivo": "Fora da publicação"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-frota-frigorifico-2.jpg": {
       "titulo": "Veículo Frigorífico / Refrigerado",
-      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador."
+      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
+      "publico": false,
+      "motivo": "Fora da publicação"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-laranja-3.jpg": {
       "titulo": "Veículo Disponível - Laranja",
-      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador."
+      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
+      "publico": false,
+      "motivo": "Fora da publicação"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao (2).jpg": {
       "titulo": "Veículo em Pátio de CD 01",
@@ -524,11 +576,15 @@
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao (3).jpg": {
       "titulo": "Veículo em Pátio de CD 02",
-      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador."
+      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
+      "publico": false,
+      "motivo": "Fora da publicação"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao.jpg": {
       "titulo": "Veículo em Pátio de CD 03",
-      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador."
+      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
+      "publico": false,
+      "motivo": "Fora da publicação"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-no-deposito.jpg": {
       "titulo": "Veículo em Galpão / Depósito",
@@ -536,15 +592,35 @@
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-preto-5.jpg": {
       "titulo": "Veículo Disponível - Preto",
-      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador."
+      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
+      "publico": false,
+      "motivo": "Fora da publicação"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao-verde-9.jpg": {
       "titulo": "Veículo Disponível - Verde 02",
-      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador."
+      "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador.",
+      "publico": false,
+      "motivo": "Fora da publicação"
     },
     "assets/quero-transportar-embarcador/buscar-caminhao/caminhao.png": {
       "titulo": "Frota Disponível (Ícone Gráfico)",
       "resumo": "Ativo visual de veículo/frota disponível para busca e contratação do Embarcador."
+    },
+    "assets/quero-transportar-embarcador/buscar-caminhao/desenho-carreta-laranja.png": {
+      "titulo": "Desenho: carreta laranja",
+      "resumo": "Desenho de carreta sider, usado nos cartões de exemplo da landing."
+    },
+    "assets/quero-transportar-embarcador/buscar-caminhao/desenho-van.png": {
+      "titulo": "Desenho: van",
+      "resumo": "Desenho de van de entrega na cidade, usado nos cartões de exemplo da landing."
+    },
+    "assets/quero-transportar-embarcador/buscar-caminhao/desenho-caminhao-bau.png": {
+      "titulo": "Desenho: caminhão-baú",
+      "resumo": "Desenho de caminhão com baú fechado, usado nos cartões de exemplo da landing."
+    },
+    "assets/quero-transportar-embarcador/buscar-caminhao/desenho-caminhao-azul.png": {
+      "titulo": "Desenho: caminhão azul",
+      "resumo": "Desenho de caminhão de carroceria aberta, usado nos cartões de exemplo da landing."
     },
     "assets/quero-transportar-embarcador/marca-embarcador/android-chrome-192x192.png": {
       "titulo": "Atalhos PWA Android (192x192)",
@@ -742,7 +818,7 @@
       "titulo": "Demonstração do mapa de rotas",
       "resumo": "Gravação das rotas interativas no Google Maps.",
       "publico": false,
-      "motivo": "Gravação de tela real: mostra nome, telefones e notificações de WhatsApp de terceiros. Volta ao Hub depois de editada (corte/desfoque) ou regravada com dados de teste"
+      "motivo": "Fora do Hub pela regra de proteção de dados (D13)"
     },
     "assets/voltaexpressbrasil/midias/videos/volta-express-v4.2.mp4": {
       "titulo": "Apresentação da versão 4.2",
@@ -905,7 +981,9 @@
     },
     "assets/voltaexpressbrasil/veb-mkt-3/Volta-Express-painel-1.jpg": {
       "titulo": "Painel de Controle de Veículo",
-      "resumo": "Foto do painel de controle de veículo."
+      "resumo": "Foto do painel de controle de veículo.",
+      "publico": false,
+      "motivo": "Fora da publicação"
     },
     "assets/voltaexpressbrasil/veb-mkt-3/Volta-Express-parceiro-1.png": {
       "titulo": "Selo de Parceiro Oficial 01",
@@ -917,11 +995,15 @@
     },
     "assets/voltaexpressbrasil/veb-mkt-3/Volta-Express-porto-1.jpg": {
       "titulo": "Operação Logística Portuária",
-      "resumo": "Foto de logística portuária e contêineres."
+      "resumo": "Foto de logística portuária e contêineres.",
+      "publico": false,
+      "motivo": "Fora da publicação"
     },
     "assets/voltaexpressbrasil/veb-mkt-3/caminhao-na-mecanica.jpg": {
       "titulo": "Caminhão em Oficina Mecânica",
-      "resumo": "Foto temática de caminhão em oficina mecânica."
+      "resumo": "Foto temática de caminhão em oficina mecânica.",
+      "publico": false,
+      "motivo": "Fora da publicação"
     },
     "assets/voltaexpressbrasil/veb-mkt-3/caminhao-no-tunel.jpg": {
       "titulo": "Caminhão em Rodovia (Túnel)",
@@ -1316,7 +1398,9 @@
     },
     "assets/historico/v1-ferrex-2023/fotos/IMG-20230617-WA0001.jpg": {
       "titulo": "Cronograma de reunião do Ferrex",
-      "resumo": "Pauta com horários e responsáveis de uma reunião de estudos (jun/2023)."
+      "resumo": "Pauta de uma reunião de estudos (jun/2023).",
+      "publico": false,
+      "motivo": "O acervo usa outra versão da mesma pauta"
     },
     "assets/historico/versoes-1-a-4/originais/ferrex-doc-fiscal-1.jpg": {
       "titulo": "Ferrex em desenvolvimento (2023)",
@@ -1385,8 +1469,8 @@
       "tipo": "rede"
     },
     {
-      "titulo": "GitHub — organização Volta Express",
-      "url": "https://github.com/VoltaExpress",
+      "titulo": "GitHub — Volta Express Brasil",
+      "url": "https://github.com/voltaexpressbrasilscience",
       "tipo": "codigo"
     }
   ]

@@ -845,24 +845,6 @@
     },
     "sha1": "bcc4f83f33c9ab2a9d2fd0f7c516040db90c6bbd"
   },
-  "assets/historico/v1-ferrex-2023/fotos/IMG-20230617-WA0001.jpg": {
-    "largura": 1273,
-    "altura": 718,
-    "bytes_original": 119678,
-    "mini": {
-      "arquivo": "midia/historico/v1-ferrex-2023/fotos/img-20230617-wa0001-mini.webp",
-      "largura": 480,
-      "altura": 271,
-      "bytes": 9566
-    },
-    "grande": {
-      "arquivo": "midia/historico/v1-ferrex-2023/fotos/img-20230617-wa0001-grande.webp",
-      "largura": 1273,
-      "altura": 718,
-      "bytes": 37512
-    },
-    "sha1": "2bc388f9ff16971418a3554d45ff1e98339ccd21"
-  },
   "assets/historico/versoes-1-a-4/originais/ferrex-3-v2-desktop.jpg": {
     "largura": 1649,
     "altura": 1002,
@@ -2321,6 +2303,78 @@
     },
     "sha1": "00cceffece16ca58bec264b5d468a10cc0360fac"
   },
+  "assets/quero-carregar-transportador/buscar-carga/desenho-construcao.png": {
+    "largura": 1200,
+    "altura": 900,
+    "bytes_original": 46662,
+    "mini": {
+      "arquivo": "midia/quero-carregar-transportador/buscar-carga/desenho-construcao-mini.webp",
+      "largura": 480,
+      "altura": 360,
+      "bytes": 4768
+    },
+    "grande": {
+      "arquivo": "midia/quero-carregar-transportador/buscar-carga/desenho-construcao-grande.webp",
+      "largura": 1200,
+      "altura": 900,
+      "bytes": 9450
+    },
+    "sha1": "39e74fe073a77cfb3e2c05df0928f67a31f4116e"
+  },
+  "assets/quero-carregar-transportador/buscar-carga/desenho-deposito.png": {
+    "largura": 1200,
+    "altura": 900,
+    "bytes_original": 41333,
+    "mini": {
+      "arquivo": "midia/quero-carregar-transportador/buscar-carga/desenho-deposito-mini.webp",
+      "largura": 480,
+      "altura": 360,
+      "bytes": 6160
+    },
+    "grande": {
+      "arquivo": "midia/quero-carregar-transportador/buscar-carga/desenho-deposito-grande.webp",
+      "largura": 1200,
+      "altura": 900,
+      "bytes": 11516
+    },
+    "sha1": "56607f1970e7817f9c568bb3f296bd5c91188b10"
+  },
+  "assets/quero-carregar-transportador/buscar-carga/desenho-mudanca.png": {
+    "largura": 1200,
+    "altura": 900,
+    "bytes_original": 37584,
+    "mini": {
+      "arquivo": "midia/quero-carregar-transportador/buscar-carga/desenho-mudanca-mini.webp",
+      "largura": 480,
+      "altura": 360,
+      "bytes": 3390
+    },
+    "grande": {
+      "arquivo": "midia/quero-carregar-transportador/buscar-carga/desenho-mudanca-grande.webp",
+      "largura": 1200,
+      "altura": 900,
+      "bytes": 7948
+    },
+    "sha1": "d7744e8f519e6f6d6ec7bb3146f7557cab523a06"
+  },
+  "assets/quero-carregar-transportador/buscar-carga/desenho-sacas.png": {
+    "largura": 1200,
+    "altura": 900,
+    "bytes_original": 58762,
+    "mini": {
+      "arquivo": "midia/quero-carregar-transportador/buscar-carga/desenho-sacas-mini.webp",
+      "largura": 480,
+      "altura": 360,
+      "bytes": 6138
+    },
+    "grande": {
+      "arquivo": "midia/quero-carregar-transportador/buscar-carga/desenho-sacas-grande.webp",
+      "largura": 1200,
+      "altura": 900,
+      "bytes": 13902
+    },
+    "sha1": "d67cb5938d1b39e3548c06fb6358f09eb2fea642"
+  },
   "assets/quero-carregar-transportador/buscar-carga/estoque-1.jpg": {
     "largura": 1365,
     "altura": 768,
@@ -3167,6 +3221,78 @@
     },
     "sha1": "10ed94a3593ec571bcf0cfffe4a7e58fa0ce3e12"
   },
+  "assets/quero-transportar-embarcador/buscar-caminhao/desenho-caminhao-azul.png": {
+    "largura": 1200,
+    "altura": 900,
+    "bytes_original": 56065,
+    "mini": {
+      "arquivo": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-caminhao-azul-mini.webp",
+      "largura": 480,
+      "altura": 360,
+      "bytes": 5240
+    },
+    "grande": {
+      "arquivo": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-caminhao-azul-grande.webp",
+      "largura": 1200,
+      "altura": 900,
+      "bytes": 11804
+    },
+    "sha1": "ae8d12d48d4c06aeabe2dec4a306fd48c25c01e8"
+  },
+  "assets/quero-transportar-embarcador/buscar-caminhao/desenho-caminhao-bau.png": {
+    "largura": 1200,
+    "altura": 900,
+    "bytes_original": 51098,
+    "mini": {
+      "arquivo": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-caminhao-bau-mini.webp",
+      "largura": 480,
+      "altura": 360,
+      "bytes": 4532
+    },
+    "grande": {
+      "arquivo": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-caminhao-bau-grande.webp",
+      "largura": 1200,
+      "altura": 900,
+      "bytes": 10070
+    },
+    "sha1": "fab248b03b7c014695e0925d85771a406ee90eef"
+  },
+  "assets/quero-transportar-embarcador/buscar-caminhao/desenho-carreta-laranja.png": {
+    "largura": 1200,
+    "altura": 900,
+    "bytes_original": 52921,
+    "mini": {
+      "arquivo": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-carreta-laranja-mini.webp",
+      "largura": 480,
+      "altura": 360,
+      "bytes": 5626
+    },
+    "grande": {
+      "arquivo": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-carreta-laranja-grande.webp",
+      "largura": 1200,
+      "altura": 900,
+      "bytes": 12436
+    },
+    "sha1": "40099258e9855de61ad74aae1c0f48304059a1d8"
+  },
+  "assets/quero-transportar-embarcador/buscar-caminhao/desenho-van.png": {
+    "largura": 1200,
+    "altura": 900,
+    "bytes_original": 42654,
+    "mini": {
+      "arquivo": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-van-mini.webp",
+      "largura": 480,
+      "altura": 360,
+      "bytes": 3820
+    },
+    "grande": {
+      "arquivo": "midia/quero-transportar-embarcador/buscar-caminhao/desenho-van-grande.webp",
+      "largura": 1200,
+      "altura": 900,
+      "bytes": 8324
+    },
+    "sha1": "dd4e82b8b0fdaed468a7f3acc7699bc9cff7a747"
+  },
   "assets/quero-transportar-embarcador/marca-embarcador/android-chrome-192x192.png": {
     "largura": 192,
     "altura": 192,
@@ -4005,17 +4131,6 @@
       "bytes": 99040
     },
     "sha1": "ae0118416dfe2204837df5283b34bd78e0e595ce"
-  },
-  "assets/voltaexpressbrasil/midias/videos/volta-express-mapa.mp4": {
-    "bytes_original": 19824958,
-    "largura": 402,
-    "altura": 850,
-    "duracao_s": 144,
-    "capa": {
-      "arquivo": "midia/voltaexpressbrasil/midias/videos/volta-express-mapa-capa.webp",
-      "bytes": 167924
-    },
-    "sha1": "cedfc49a71971c4f790b5d36c7c7381349ba6ddb"
   },
   "assets/voltaexpressbrasil/midias/videos/volta-express-v4.2.mp4": {
     "bytes_original": 16157248,

@@ -41,6 +41,11 @@ export function kpi({ valor, rotulo, fonte }) {
   </div>`;
 }
 
+/** A seta entre dois valores: quem ouve a página ouve "para" (C8). */
+const SETA = `<span aria-hidden="true">→</span><span class="sr-only">para</span>`;
+/** Texto dos dados com a seta tratada: "v6 → v7". */
+export const comSeta = (texto) => esc(texto).replaceAll("→", SETA);
+
 /** Variação entre antes e depois, colorida conforme o sentido desejado ("menor" ou "maior" é melhor). */
 function delta({ antes, depois, melhor }) {
   if (typeof antes !== "number" || typeof depois !== "number" || antes === depois) {
@@ -53,20 +58,21 @@ function delta({ antes, depois, melhor }) {
     : antes === 0 ? `+${num(depois)}`
     : `${depois > antes ? "+" : "−"}${num(Math.abs(((depois - antes) / antes) * 100))}%`;
   const sentido = melhorou ? "melhorou" : "piorou";
-  return `<span class="delta ${melhorou ? "delta-bom" : "delta-ruim"}" title="${sentido}">${seta} ${esc(texto)}<span class="sr-only"> (${sentido})</span></span>`;
+  return `<span class="delta ${melhorou ? "delta-bom" : "delta-ruim"}" title="${sentido}"><span aria-hidden="true">${seta} </span>${esc(texto)}<span class="sr-only"> (${sentido})</span></span>`;
 }
 
 export function comparacao(indicadores) {
   return `<ul class="comparacao">${indicadores.map((i) => `
     <li>
       <span>${esc(i.nome)}</span>
-      <span class="valores">${num(i.antes, 1)} → <strong>${num(i.depois, 1)}</strong> ${esc(i.unidade || "")}</span>
+      <span class="valores"><span class="sr-only">de </span>${num(i.antes, 1)} ${SETA} <strong>${num(i.depois, 1)}</strong> ${esc(i.unidade || "")}</span>
       ${delta(i)}
     </li>`).join("")}</ul>`;
 }
 
-export function tabela(colunas, linhas) {
-  return `<div class="tabela-wrap"><table class="tabela">
+/** `nome` identifica a tabela para o leitor de tela. A área nasce com foco, para o teclado rolar até o fim no celular; o js/main.js tira o foco das que cabem na tela. */
+export function tabela(colunas, linhas, nome = "Dados em tabela") {
+  return `<div class="tabela-wrap" role="region" tabindex="0" aria-label="${esc(nome)}" data-nome="${esc(nome)}"><table class="tabela">
     <thead><tr>${colunas.map((c) => `<th class="${c.num ? "num" : ""}" scope="col">${esc(c.titulo)}</th>`).join("")}</tr></thead>
     <tbody>${linhas.map((l) => `<tr>${colunas.map((c) => `<td class="${c.num ? "num" : ""}">${c.html ? l[c.chave] : esc(l[c.chave])}</td>`).join("")}</tr>`).join("")}</tbody>
   </table></div>`;
@@ -89,7 +95,7 @@ export function barrasHorizontais(dados, { total, titulo, cor = "var(--color-pri
   return `<figure class="barras-fig">
     <ul class="barras" aria-label="${esc(titulo || "Gráfico de barras")}">${linhas}</ul>
     <details class="dados"><summary>Ver dados em tabela</summary>
-      ${tabela([{ titulo: "Categoria", chave: "rotulo" }, { titulo: "Valor", chave: "valor", num: true }, ...(comPct ? [{ titulo: "%", chave: "pct", num: true }] : [])], dados.map((d) => ({ rotulo: d.rotulo, valor: num(d.valor, 1), pct: comPct ? `${pct(d.valor, soma)}%` : "" })))}
+      ${tabela([{ titulo: "Categoria", chave: "rotulo" }, { titulo: "Valor", chave: "valor", num: true }, ...(comPct ? [{ titulo: "%", chave: "pct", num: true }] : [])], dados.map((d) => ({ rotulo: d.rotulo, valor: num(d.valor, 1), pct: comPct ? `${pct(d.valor, soma)}%` : "" })), titulo)}
     </details>
   </figure>`;
 }
@@ -117,7 +123,10 @@ export function colunasEmpilhadas(periodos, series, { titulo } = {}) {
       return `<rect x="${x}" y="${y1}" width="${w}" height="${h}" fill="${sr.cor}"><title>${esc(sr.nome)} · ${data(p)}: ${v}</title></rect>`;
     }).join("");
     const mostraRotulo = i === 0 || p.endsWith("-01") || i === periodos.length - 1;
-    const rotulo = mostraRotulo ? `<text class="eixo" x="${x + w / 2}" y="${base + 16}" text-anchor="middle">${data(p)}</text>` : "";
+    // O primeiro e o último ficam alinhados pela borda: no celular a letra é maior e sairia do cartão.
+    const [xr, ancora] = i === 0 ? [x, "start"] : i === periodos.length - 1 ? [x + w, "end"] : [x + w / 2, "middle"];
+    // No meio, só o ano, na coluna de janeiro.
+    const rotulo = mostraRotulo ? `<text class="eixo eixo-x" x="${xr}" y="${base + 16}" text-anchor="${ancora}">${ancora === "middle" ? p.slice(0, 4) : data(p)}</text>` : "";
     return blocos + rotulo;
   }).join("");
   const legenda = series.map((s) => `<span><i style="background:${s.cor}"></i>${esc(s.nome)}</span>`).join("");
@@ -126,7 +135,7 @@ export function colunasEmpilhadas(periodos, series, { titulo } = {}) {
     <svg class="grafico" viewBox="0 0 ${L} ${H}" role="img" aria-label="${esc(titulo || "Gráfico de colunas")}">${grade}${colunas}</svg>
     <div class="legenda">${legenda}</div>
     <details class="dados"><summary>Ver dados em tabela (meses com commits)</summary>
-      ${tabela([{ titulo: "Mês", chave: "mes" }, ...series.map((s) => ({ titulo: s.nome, chave: s.nome, num: true })), { titulo: "Total", chave: "total", num: true }], linhas)}
+      ${tabela([{ titulo: "Mês", chave: "mes" }, ...series.map((s) => ({ titulo: s.nome, chave: s.nome, num: true })), { titulo: "Total", chave: "total", num: true }], linhas, titulo)}
     </details>
   </figure>`;
 }
@@ -138,10 +147,10 @@ export function peca(item) {
   return `<button class="peca" type="button" data-peca="${esc(item.id)}">
     <span class="peca-img">
       ${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy" decoding="async" width="480" height="360" />` : `<i class="bx ${icone}" aria-hidden="true"></i><span class="peca-ext" aria-hidden="true">${esc((item.arquivo.split(".").pop() || "").toUpperCase())}</span>`}
-      ${item.formato === "video" ? `<span class="play">▶ ${duracao(item.duracao_s)}</span>` : ""}
+      ${item.formato === "video" ? `<span class="play"><span class="sr-only">vídeo de </span><span aria-hidden="true">▶ </span>${duracao(item.duracao_s)}</span>` : ""}
     </span>
     <span class="peca-info">
-      <strong>${esc(item.titulo)}</strong>
+      <strong>${comSeta(item.titulo)}</strong>
       <span>${esc(ROTULOS.finalidade[item.finalidade] || item.finalidade)} · ${esc(item.colecao || ROTULOS.formato[item.formato])}</span>
     </span>
   </button>`;
@@ -158,15 +167,16 @@ export async function abrirVisualizador(item) {
       ? `<iframe width="960" height="540" src="https://www.youtube-nocookie.com/embed/${esc(item.youtube)}" title="${esc(item.titulo)}" allowfullscreen></iframe>`
       : `<video src="${esc(item.arquivo)}" ${item.capa ? `poster="${esc(item.capa)}"` : ""} controls preload="none"></video>`;
   } else if (item.formato === "codigo") {
-    const texto = await fetch(item.arquivo).then((r) => r.text()).catch(() => "Não foi possível carregar o arquivo.");
-    corpo = `<pre><code>${esc(texto)}</code></pre>`;
+    const texto = await fetch(item.arquivo).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.text(); }).catch(() => "Não foi possível carregar o arquivo.");
+    // O código rola por dentro: com foco e nome, o teclado o alcança em todo navegador (C8).
+    corpo = `<pre tabindex="0" role="region" aria-label="Código de ${esc(item.titulo)}"><code>${esc(texto)}</code></pre>`;
   } else {
     corpo = `<p>Pré-visualização indisponível para este formato.</p>`;
   }
   dialogo.innerHTML = `
     <div class="vis-topo">
       <div>
-        <h2 id="vis-titulo">${esc(item.titulo)}</h2>
+        <h2 id="vis-titulo">${comSeta(item.titulo)}</h2>
         ${item.resumo ? `<p>${esc(item.resumo)}</p>` : ""}
       </div>
       <button class="vis-fechar" type="button" aria-label="Fechar" data-fechar>&times;</button>

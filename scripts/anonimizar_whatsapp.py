@@ -1,4 +1,4 @@
-# Uso: python scripts/anonimizar_whatsapp.py assets/privado/negocios/mercado/mensagens-de-grupos assets/negocios/mercado/mensagens-de-grupos
+# Uso: python scripts/anonimizar_whatsapp.py <pasta-dos-originais> <pasta-de-saida>
 """Versões publicáveis dos prints de grupos de WhatsApp (coordenadas conferidas à mão, imagens de 591x1280).
 Borra a linha do remetente (nome + telefone), os contatos dentro dos cartazes, as fotos de perfil e a lista de membros.
 O texto das ofertas (rota, carga, carroceria, valor) fica legível."""

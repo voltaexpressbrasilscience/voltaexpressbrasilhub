@@ -1,16 +1,5 @@
 [
  {
-  "origem": "3 Negocios/critt/ANEXO II (2).pdf",
-  "ext": "pdf",
-  "kb": 177,
-  "no_hub": "assets/privado/negocios/critt-revisar/ANEXO II (2).pdf",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, privado"
- },
- {
   "origem": "3 Negocios/critt/Manual-LGPD-no-Critt-2021-Versão-Final.docx.pdf",
   "ext": "pdf",
   "kb": 209,
@@ -42,17 +31,6 @@
   "exibido": true,
   "colecao": "Critt/UFJF: programa de incubação",
   "situacao": "exibido"
- },
- {
-  "origem": "3 Negocios/critt/SEI - 23071.913491_2024-06.pdf",
-  "ext": "pdf",
-  "kb": 92,
-  "no_hub": "assets/privado/negocios/critt-revisar/SEI - 23071.913491_2024-06.pdf",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, privado"
  },
  {
   "origem": "3 Negocios/critt/critt-comunicacao.docx",
@@ -165,50 +143,6 @@
   "situacao": "exibido"
  },
  {
-  "origem": "3 Negocios/veb-insights/frete-jf-1.jpeg",
-  "ext": "jpeg",
-  "kb": 13,
-  "no_hub": "assets/privado/negocios/mercado/contatos-de-frete/frete-jf-1.jpeg",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, privado"
- },
- {
-  "origem": "3 Negocios/veb-insights/frete-jf-2.jpeg",
-  "ext": "jpeg",
-  "kb": 15,
-  "no_hub": "assets/privado/negocios/mercado/contatos-de-frete/frete-jf-2.jpeg",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, privado"
- },
- {
-  "origem": "3 Negocios/veb-insights/frete-jf-3.jpeg",
-  "ext": "jpeg",
-  "kb": 15,
-  "no_hub": "assets/privado/negocios/mercado/contatos-de-frete/frete-jf-3.jpeg",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, privado"
- },
- {
-  "origem": "3 Negocios/veb-insights/frete-jf-4.jpeg",
-  "ext": "jpeg",
-  "kb": 15,
-  "no_hub": "assets/privado/negocios/mercado/contatos-de-frete/frete-jf-4.jpeg",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, privado"
- },
- {
   "origem": "3 Negocios/veb-insights/grupo-whatsapp-1-cargas-disponiveis.jpeg",
   "ext": "jpeg",
   "kb": 58,
@@ -261,50 +195,6 @@
   "git": true,
   "exibido": true,
   "colecao": "Mercado e tese: grupos de frete no WhatsApp",
-  "situacao": "exibido"
- },
- {
-  "origem": "3 Negocios/veb-insights/grupo-whatsapp-message-1.jpeg",
-  "ext": "jpeg",
-  "kb": 103,
-  "no_hub": "assets/privado/negocios/mercado/mensagens-de-grupos/grupo-whatsapp-message-1.jpeg",
-  "anonimizado": "assets/negocios/mercado/mensagens-de-grupos/grupo-whatsapp-mensagens-1-anonimizado.jpg",
-  "git": false,
-  "exibido": true,
-  "colecao": "Mercado e tese: ofertas de frete nos grupos",
-  "situacao": "exibido"
- },
- {
-  "origem": "3 Negocios/veb-insights/grupo-whatsapp-message-2.jpeg",
-  "ext": "jpeg",
-  "kb": 80,
-  "no_hub": "assets/privado/negocios/mercado/mensagens-de-grupos/grupo-whatsapp-message-2.jpeg",
-  "anonimizado": "assets/negocios/mercado/mensagens-de-grupos/grupo-whatsapp-mensagens-2-anonimizado.jpg",
-  "git": false,
-  "exibido": true,
-  "colecao": "Mercado e tese: ofertas de frete nos grupos",
-  "situacao": "exibido"
- },
- {
-  "origem": "3 Negocios/veb-insights/grupo-whatsapp-message-3.jpeg",
-  "ext": "jpeg",
-  "kb": 101,
-  "no_hub": "assets/privado/negocios/mercado/mensagens-de-grupos/grupo-whatsapp-message-3.jpeg",
-  "anonimizado": "assets/negocios/mercado/mensagens-de-grupos/grupo-whatsapp-mensagens-3-anonimizado.jpg",
-  "git": false,
-  "exibido": true,
-  "colecao": "Mercado e tese: ofertas de frete nos grupos",
-  "situacao": "exibido"
- },
- {
-  "origem": "3 Negocios/veb-insights/grupo-whatsapp-message-4.jpeg",
-  "ext": "jpeg",
-  "kb": 95,
-  "no_hub": "assets/privado/negocios/mercado/mensagens-de-grupos/grupo-whatsapp-message-4.jpeg",
-  "anonimizado": "assets/negocios/mercado/mensagens-de-grupos/grupo-whatsapp-mensagens-4-anonimizado.jpg",
-  "git": false,
-  "exibido": true,
-  "colecao": "Mercado e tese: ofertas de frete nos grupos",
   "situacao": "exibido"
  },
  {
@@ -374,28 +264,6 @@
   "situacao": "exibido"
  },
  {
-  "origem": "documentacao/Documentação Swagger VoltaExpress V01.pdf",
-  "ext": "pdf",
-  "kb": 321,
-  "no_hub": "assets/arquivos/banco-dados/Documentação Swagger VoltaExpress V01.pdf",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, sem exibição"
- },
- {
-  "origem": "documentacao/Documentação VoltaExpress V01.pdf",
-  "ext": "pdf",
-  "kb": 1212,
-  "no_hub": "assets/arquivos/banco-dados/Documentação VoltaExpress V01.pdf",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, sem exibição"
- },
- {
   "origem": "documentacao/README-veb-lp-ser-doc-historico.md",
   "ext": "md",
   "kb": 35,
@@ -405,37 +273,6 @@
   "exibido": true,
   "colecao": "Documentação",
   "situacao": "exibido"
- },
- {
-  "origem": "documentacao/Reuniao - Tera Transporte - 25 de julho de 2024-pt-BR.docx",
-  "ext": "docx",
-  "kb": 22,
-  "no_hub": "assets/arquivos/parceiros/Reuniao - Tera Transporte - 25 de julho de 2024-pt-BR.docx",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, sem exibição"
- },
- {
-  "origem": "documentacao/VOLTA EXPRESS_Lovable_Parte 2.docx",
-  "ext": "docx",
-  "kb": 1722,
-  "no_hub": "assets/arquivos/prototipo/VOLTA EXPRESS_Lovable_Parte 2.docx",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, sem exibição"
- },
- {
-  "origem": "documentacao/Volta Express Brasil - documentação_.docx",
-  "ext": "docx",
-  "kb": 12,
-  "no_hub": null,
-  "git": false,
-  "exibido": false,
-  "situacao": "fora (senhas)"
  },
  {
   "origem": "documentacao/v5-fluxo.png",
@@ -460,39 +297,6 @@
   "situacao": "exibido"
  },
  {
-  "origem": "documentacao/volta_express-desafio_freelancer.pdf",
-  "ext": "pdf",
-  "kb": 126,
-  "no_hub": "assets/arquivos/vaga-dev/volta_express-desafio_freelancer.pdf",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, sem exibição"
- },
- {
-  "origem": "ferrex/20230617_085734.jpg",
-  "ext": "jpg",
-  "kb": 2355,
-  "no_hub": "assets/privado/historico/fotos-com-rostos/20230617_085734.jpg",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, privado"
- },
- {
-  "origem": "ferrex/20230617_085743.jpg",
-  "ext": "jpg",
-  "kb": 2252,
-  "no_hub": "assets/privado/historico/fotos-com-rostos/20230617_085743.jpg",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, privado"
- },
- {
   "origem": "ferrex/IMG-20230603-WA0006.jpg",
   "ext": "jpg",
   "kb": 80,
@@ -502,28 +306,6 @@
   "exibido": true,
   "colecao": "Origem: Ferrex (2023): fotos e estudos da equipe",
   "situacao": "exibido"
- },
- {
-  "origem": "ferrex/IMG-20230603-WA0020.jpg",
-  "ext": "jpg",
-  "kb": 140,
-  "no_hub": "assets/privado/historico/fotos-com-rostos/IMG-20230603-WA0020.jpg",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, privado"
- },
- {
-  "origem": "ferrex/IMG-20230603-WA0021.jpg",
-  "ext": "jpg",
-  "kb": 137,
-  "no_hub": "assets/privado/historico/fotos-com-rostos/IMG-20230603-WA0021.jpg",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, privado"
  },
  {
   "origem": "ferrex/IMG-20230612-WA0009 (1).jpg",
@@ -656,61 +438,6 @@
   "exibido": true,
   "colecao": "Origem: Ferrex (2023): fotos e estudos da equipe",
   "situacao": "exibido"
- },
- {
-  "origem": "ferrex/IMG-20230617-WA0001.jpg",
-  "ext": "jpg",
-  "kb": 116,
-  "no_hub": "assets/historico/v1-ferrex-2023/fotos/IMG-20230617-WA0001.jpg",
-  "anonimizado": null,
-  "git": true,
-  "exibido": true,
-  "colecao": "Origem: Ferrex (2023): fotos e estudos da equipe",
-  "situacao": "exibido"
- },
- {
-  "origem": "forms/Anuncie sua cargacom o Volta Express (1-16).xlsx",
-  "ext": "xlsx",
-  "kb": 12,
-  "no_hub": "assets/arquivos/forms/Anuncie sua cargacom o Volta Express (1-16).xlsx",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, sem exibição"
- },
- {
-  "origem": "forms/Complete sua viagem com o Volta Express (1-26).xlsx",
-  "ext": "xlsx",
-  "kb": 12,
-  "no_hub": "assets/arquivos/forms/Complete sua viagem com o Volta Express (1-26).xlsx",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, sem exibição"
- },
- {
-  "origem": "forms/Junte-se a todos nósno Volta Express (1-2).xlsx",
-  "ext": "xlsx",
-  "kb": 9,
-  "no_hub": "assets/arquivos/forms/Junte-se a todos nósno Volta Express (1-2).xlsx",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, sem exibição"
- },
- {
-  "origem": "forms/Sou uma transportadora e busco fretes.xlsx",
-  "ext": "xlsx",
-  "kb": 20,
-  "no_hub": "assets/arquivos/forms/Sou uma transportadora e busco fretes.xlsx",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, sem exibição"
  },
  {
   "origem": "imagens/inspiracao/13.JPG",
@@ -1175,17 +902,6 @@
   "situacao": "exibido"
  },
  {
-  "origem": "qa/versao-5/2-caminhoneiro-8-depoimentos.jpg",
-  "ext": "jpg",
-  "kb": 307,
-  "no_hub": "assets/privado/historico/telas-com-nomes/2-caminhoneiro-8-depoimentos.jpg",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, privado"
- },
- {
   "origem": "qa/versao-5/2-caminhoneiro-9-faq.jpg",
   "ext": "jpg",
   "kb": 308,
@@ -1305,17 +1021,6 @@
   "exibido": true,
   "colecao": "Landing v5 (2025): telas complementares",
   "situacao": "exibido"
- },
- {
-  "origem": "qa/versao-5/3-embarcador-8-depoimentos.jpg",
-  "ext": "jpg",
-  "kb": 356,
-  "no_hub": "assets/privado/historico/telas-com-nomes/3-embarcador-8-depoimentos.jpg",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, privado"
  },
  {
   "origem": "qa/versao-5/3-embarcador-9-faq.jpg",
@@ -1439,17 +1144,6 @@
   "situacao": "exibido"
  },
  {
-  "origem": "qa/versoes-0-a-4/ferrex-5.jpg",
-  "ext": "jpg",
-  "kb": 107,
-  "no_hub": "assets/privado/historico/telas-com-dados/ferrex-5.jpg",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, privado"
- },
- {
   "origem": "qa/versoes-0-a-4/ferrex-color-a.jpg",
   "ext": "jpg",
   "kb": 7,
@@ -1571,17 +1265,6 @@
   "situacao": "exibido"
  },
  {
-  "origem": "qa/versoes-0-a-4/v3-anunciantes-1.jpg",
-  "ext": "jpg",
-  "kb": 213,
-  "no_hub": "assets/privado/historico/telas-com-dados/v3-anunciantes-1.jpg",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, privado"
- },
- {
   "origem": "qa/versoes-0-a-4/v3-anunciar-1.jpg",
   "ext": "jpg",
   "kb": 146,
@@ -1602,17 +1285,6 @@
   "exibido": true,
   "colecao": "Telas das versões 1 a 4: complementares",
   "situacao": "exibido"
- },
- {
-  "origem": "qa/versoes-0-a-4/v3-home-1.jpg",
-  "ext": "jpg",
-  "kb": 358,
-  "no_hub": "assets/privado/historico/telas-com-nomes/v3-home-1.jpg",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, privado"
  },
  {
   "origem": "qa/versoes-0-a-4/v3-instrucoes-1.jpg",
@@ -1646,39 +1318,6 @@
   "exibido": true,
   "colecao": "Telas das versões 1 a 4: complementares",
   "situacao": "exibido"
- },
- {
-  "origem": "qa/versoes-0-a-4/v3-transportadores-1.jpg",
-  "ext": "jpg",
-  "kb": 220,
-  "no_hub": "assets/privado/historico/telas-com-dados/v3-transportadores-1.jpg",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, privado"
- },
- {
-  "origem": "qa/versoes-0-a-4/v4-anunciantes-1.jpg",
-  "ext": "jpg",
-  "kb": 208,
-  "no_hub": "assets/privado/historico/telas-com-dados/v4-anunciantes-1.jpg",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, privado"
- },
- {
-  "origem": "qa/versoes-0-a-4/v4-depoimento-1.jpg",
-  "ext": "jpg",
-  "kb": 342,
-  "no_hub": "assets/privado/historico/telas-com-nomes/v4-depoimento-1.jpg",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, privado"
  },
  {
   "origem": "qa/versoes-0-a-4/v4-faq-1.jpg",
@@ -1725,17 +1364,6 @@
   "situacao": "exibido"
  },
  {
-  "origem": "qa/versoes-0-a-4/v4-transportadores-1.jpg",
-  "ext": "jpg",
-  "kb": 216,
-  "no_hub": "assets/privado/historico/telas-com-dados/v4-transportadores-1.jpg",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, privado"
- },
- {
   "origem": "videos/release volta-express.mp4",
   "ext": "mp4",
   "kb": 18813,
@@ -1767,17 +1395,6 @@
   "exibido": true,
   "colecao": "Vídeos e demonstrações",
   "situacao": "exibido"
- },
- {
-  "origem": "videos/volta-express-mapa.mp4",
-  "ext": "mp4",
-  "kb": 19360,
-  "no_hub": "assets/voltaexpressbrasil/midias/videos/volta-express-mapa.mp4",
-  "anonimizado": null,
-  "git": false,
-  "exibido": false,
-  "colecao": null,
-  "situacao": "no Hub, sem exibição"
  },
  {
   "origem": "videos/volta-express-v4.2.mp4",

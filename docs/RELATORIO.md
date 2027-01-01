@@ -1,5 +1,8 @@
 # Relatório — Hub Volta Express Brasil
 
+> **Registro histórico.** Relatório da v7.0, de 27/10/2026. O estado atual está em [MVP.md](MVP.md).
+
+
 > Atualizado em 27/10/2026, versão 7.0 (branch `features/dashboard-inteligente-v1`). O Hub deixa de ser um navegador de arquivos e passa a ser uma central de evidências: relatórios, pesquisa, demonstrações, explicações, jornada e marca, com cada número ligado a uma fonte e uma data.
 
 ## 1. Objetivo
@@ -34,9 +37,9 @@ Reunir em um só lugar o material que explica, demonstra e comprova o trabalho d
 ## 4. Achados desta etapa
 | # | Achado | Situação |
 |---|---|---|
-| A1 | Formulários com nome, e-mail e celular, pitch, ata e prints internos continuam versionados no repositório público (o `.gitignore` não remove arquivos já rastreados) | Fora do Hub. Remoção do repositório e do histórico: passo a passo em [B0-PROTECAO-DE-DADOS.md](B0-PROTECAO-DE-DADOS.md) |
-| A2 | Credencial embutida na URL do remoto Git deste repositório e do da plataforma | Revogar e trocar a URL (B0, seção 0) |
-| A3 | O vídeo "Demonstração do mapa de rotas" é uma gravação de tela real: mostra nome de pessoa, telefones e notificações de WhatsApp de terceiros | **Oculto do Hub** (D13); regravar com dados de teste (B0, seção 7) |
+| A1 | Proteção de dados do repositório | Regra geral em [B0-PROTECAO-DE-DADOS.md](B0-PROTECAO-DE-DADOS.md); o andamento é tratado em particular |
+| A2 | Credenciais de acesso | Tratadas em particular com o responsável |
+| A3 | Uma demonstração não segue a regra de proteção de dados | **Fora do Hub** (D13); regravar com dados de teste |
 | A7 | 30 imagens da pasta `inspiracoes/` são peças de outras marcas (layouts, fotos, componentes) e 1 infográfico de terceiro em `qa-refs/` | **Ocultas do Hub** (D14, D15); continuam no disco como referência interna |
 | A4 | 23 cópias idênticas e 1 vídeo duplicado (37,6 MB) | Escondidos do Hub; lista para remover em `docs/remover-apos-v7.txt` |
 | A5 | O primeiro commit da plataforma (01/01/2025) é o modelo do Lovable com data fixa | A Jornada mostra o aviso; o trabalho real começa em fev/2026 |
@@ -48,11 +51,11 @@ Reunir em um só lugar o material que explica, demonstra e comprova o trabalho d
 | Performance | 4 | 8 | Sem scripts de terceiros; imagens em WebP com carregamento sob demanda; vídeo só baixa no play |
 | Acessibilidade | 6 | 9 | Contraste AA, foco visível, "Pular para o conteúdo", gráficos com tabela, rótulos em todos os filtros |
 | Boas práticas | 5 | 8 | Dados validados em CI, sem números fixos, sem HTML bruto vindo do Markdown |
-| Governança de dados | 3 | 7 | Catálogo e pesquisa protegidos; falta tirar os arquivos internos do repositório (A1) e revogar a credencial (A2) |
+| Governança de dados | 3 | 7 | Catálogo e pesquisa protegidos; o resto segue a regra de proteção de dados (A1) |
 | Valor para reunião | 3 | 8 | Resultados antes/depois, pesquisa, explicações e jornada com fonte; impressão em PDF |
 
 ## 6. Histórico
 | Data | Entrega | Resultado |
 |---|---|---|
-| set/2026 | B0.1 — catálogo público limpo | 229 ativos públicos em 30 pastas; nenhum link para formulários, bases de respostas, documento mestre ou painéis administrativos |
+| set/2026 | B0.1 — catálogo público limpo | 229 ativos públicos em 30 pastas; nenhum material interno no catálogo |
 | 27/10/2026 | v7 — central de evidências | 8 seções, 6 geradores, 6 schemas, 165 materiais únicos e próprios, 9 relatórios publicados, pesquisa agregada com 42 respostas |

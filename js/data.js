@@ -7,10 +7,22 @@ import { CONFIG } from "./config.js";
 
 const cache = new Map();
 
+/**
+ * Guarda a promessa no cache, mas tira se ela falhar (H-03): sem isso, um erro de rede
+ * ficava guardado e o "Tentar de novo" repetiria o mesmo erro sem baixar de novo.
+ */
+function guardar(chave, promessa) {
+  cache.set(chave, promessa);
+  promessa.catch(() => {
+    if (cache.get(chave) === promessa) cache.delete(chave);
+  });
+  return promessa;
+}
+
 /** Carrega data/<nome>.json. */
 export function carregar(nome) {
   if (!cache.has(nome)) {
-    cache.set(nome, fetch(`${CONFIG.pastaDados}${nome}.json`, { cache: "no-cache" }).then((r) => {
+    guardar(nome, fetch(`${CONFIG.pastaDados}${nome}.json`, { cache: "no-cache" }).then((r) => {
       if (!r.ok) throw new Error(`Não foi possível carregar data/${nome}.json (${r.status})`);
       return r.json();
     }));
@@ -22,7 +34,7 @@ export function carregar(nome) {
 export function carregarTexto(caminho) {
   const chave = `texto:${caminho}`;
   if (!cache.has(chave)) {
-    cache.set(chave, fetch(caminho).then((r) => {
+    guardar(chave, fetch(caminho).then((r) => {
       if (!r.ok) throw new Error(`Não foi possível carregar ${caminho}`);
       return r.text();
     }));

@@ -1,17 +1,31 @@
 /**
  * Hub Volta Express — as 8 seções.
  * Cada função recebe o <main> e desenha a seção a partir dos dados de data/*.json.
+ * Escreva só com app.innerHTML = …: o js/main.js entrega um objeto que só tem isso, para uma seção atrasada não
+ * apagar a que foi aberta depois. app.querySelector e app.insertAdjacentHTML não existem nele.
  * Nenhum número é escrito à mão aqui: tudo vem dos dados (e cada dado tem fonte e data).
  */
 import { ROTULOS, CORES_PROJETO, PALETA, CONFIG } from "./config.js";
 import { carregar, carregarTexto, materiais } from "./data.js";
 import {
-  esc, num, pct, data, mb, cabecalho, kpi, comparacao, tabela,
+  esc, comSeta, num, pct, data, mb, cabecalho, kpi, comparacao, tabela,
   barrasHorizontais, colunasEmpilhadas, peca,
 } from "./renderers.js";
 
 const fonte = (texto, quando) =>
   `<p class="fonte"><i class="bx bx-link" aria-hidden="true"></i> Fonte: ${esc(texto)}${quando ? ` · ${esc(quando)}` : ""}</p>`;
+
+const DIAS_ATE_FICAR_ANTIGO = 90;
+/** Número do projeto medido há mais de 90 dias ("2026-09-28") ganha um aviso; o dia de hoje é o do aparelho. */
+function avisoDeNumeroAntigo(medidoEm) {
+  if (!medidoEm) return "";
+  const [a, m, d] = medidoEm.split("-").map(Number);
+  const hoje = new Date();
+  const dias = Math.round((Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()) - Date.UTC(a, m - 1, d)) / 864e5);
+  return dias > DIAS_ATE_FICAR_ANTIGO
+    ? `<p class="fonte numero-antigo"><strong>Medição antiga:</strong> feita há ${num(dias)} dias. O projeto pode ter mudado desde então.</p>`
+    : "";
+}
 const imprimirCabecalho = (titulo) =>
   `<p class="imprimir-cabecalho">Hub Volta Express · ${esc(titulo)} · impresso em ${new Date().toLocaleDateString("pt-BR")}</p>`;
 
@@ -55,7 +69,7 @@ export async function visaoGeral(app) {
 
     <section class="section">
       <h2>O acervo por tipo</h2>
-      <p class="section-lead">Tudo o que a Volta Express produziu desde o Ferrex (2023), com fonte e data: documentos, telas, fotos, planilhas e vídeos. <a href="#/negocios">Comece pela tese →</a></p>
+      <p class="section-lead">Tudo o que a Volta Express produziu desde o Ferrex (2023), com fonte e data: documentos, telas, fotos, planilhas e vídeos. <a href="#/negocios">Comece pela tese <span aria-hidden="true">→</span></a></p>
       <div class="grid grid-4">
         ${["documento", "imagem", "planilha", "video"].map((f) => kpi({
           valor: num((conteudo.resumo.por_formato[f] || 0) + (f === "planilha" ? (conteudo.resumo.por_formato.texto || 0) : 0)),
@@ -82,9 +96,11 @@ export async function visaoGeral(app) {
       <div class="grid grid-2">
         ${metricas.blocos.map((b) => `
           <article class="card">
-            <h3>${esc(b.titulo)}</h3>
+            <h3>${comSeta(b.titulo)}</h3>
+            ${b.medido_em ? `<p class="fonte medido-em">Medido em ${data(b.medido_em)}</p>` : ""}
             ${comparacao(b.indicadores)}
-            ${fonte(b.fonte, `medido em ${data(b.medido_em)}`)}
+            ${fonte(b.fonte)}
+            ${avisoDeNumeroAntigo(b.medido_em)}
             <details class="dados"><summary>Como foi medido</summary><p class="fonte">${esc(b.metodo)}</p></details>
           </article>`).join("")}
       </div>
@@ -106,7 +122,7 @@ export async function visaoGeral(app) {
       <h2>Marcos recentes</h2>
       <div class="card">
         <ol class="timeline">${jornada.marcos.slice(-4).reverse().map(marco).join("")}</ol>
-        <p class="fonte"><a href="#/jornada">Ver a jornada completa →</a></p>
+        <p class="fonte"><a href="#/jornada">Ver a jornada completa <span aria-hidden="true">→</span></a></p>
       </div>
     </section>`;
 }
@@ -116,7 +132,7 @@ export async function visaoGeral(app) {
    ====================================================================== */
 export async function relatorios(app, id) {
   const { itens, gerado_em } = await carregar("relatorios");
-  if (id) return lerRelatorio(app, itens.find((r) => r.id === id));
+  if (id) return lerRelatorio(app, itens.find((r) => r.id === id), itens);
   const projetos = ["Landing", "Plataforma", "Hub"];
   app.innerHTML = `
     ${imprimirCabecalho("Relatórios")}
@@ -141,12 +157,22 @@ export async function relatorios(app, id) {
     }).join("")}`;
 }
 
-async function lerRelatorio(app, r) {
+/** Os documentos citam uns aos outros pelo arquivo ("MATCH.md"), que não existe no Hub: o link leva ao relatório publicado,
+    e vira só texto quando o documento citado não está na lista. */
+function ligarDocumentos(html, r, itens) {
+  const pasta = r.fonte.replace(/[^/]*$/, "");
+  return html.replace(/<a href="(?![a-z]+:|[#/])([^"#]+\.md)(?:#[^"]*)?"[^>]*>([\s\S]*?)<\/a>/gi, (_, arquivo, texto) => {
+    const citado = itens.find((x) => x.fonte === pasta + arquivo.replace(/^\.\//, ""));
+    return citado ? `<a href="#/relatorios/${esc(citado.id)}">${texto}</a>` : texto;
+  });
+}
+
+async function lerRelatorio(app, r, itens) {
   if (!r) {
-    app.innerHTML = `<p class="vazio">Relatório não encontrado. <a href="#/relatorios">Voltar à lista</a></p>`;
+    app.innerHTML = `<div class="aviso" role="status"><i class="bx bx-info-circle" aria-hidden="true"></i><div><p><strong>Relatório não encontrado.</strong></p><a class="btn btn-ghost" href="#/relatorios">Voltar à lista</a></div></div>`;
     return;
   }
-  const html = await carregarTexto(r.arquivo);
+  const html = ligarDocumentos(await carregarTexto(r.arquivo), r, itens);
   app.innerHTML = `
     ${imprimirCabecalho(r.titulo)}
     <p><a class="btn btn-ghost btn-sm" href="#/relatorios"><i class="bx bx-arrow-back" aria-hidden="true"></i> Todos os relatórios</a></p>
@@ -259,7 +285,7 @@ function galeriaColecao(nome, itens, limite = 8) {
   return `<section class="section">
     <h2>${esc(nome)} <span class="tag">${itens.length}</span></h2>
     <div class="galeria">${itens.slice(0, limite).map(peca).join("")}</div>
-    ${itens.length > limite ? `<p class="fonte"><a href="${link}">Ver os ${itens.length} no acervo →</a></p>` : ""}
+    ${itens.length > limite ? `<p class="fonte"><a href="${link}">Ver os ${itens.length} no acervo: ${esc(nome)} <span aria-hidden="true">→</span></a></p>` : ""}
   </section>`;
 }
 
@@ -282,7 +308,7 @@ export async function demonstracoes(app) {
     </section>
     ${porColecao(outros).map(([nome, itens]) => galeriaColecao(nome, itens)).join("")}
     <section class="section">
-      <div class="aviso"><i class="bx bx-info-circle" aria-hidden="true"></i><span>Roteiro completo de demonstração do Match v2 (usuários e anúncios de teste): fica no repositório da plataforma, porque contém credenciais de teste. Os resultados esperados estão em <a href="#/relatorios/plataforma-match">Especificação do Match v2</a>.</span></div>
+      <div class="aviso"><i class="bx bx-info-circle" aria-hidden="true"></i><span>Roteiro completo de demonstração do Match v2 (usuários e anúncios de teste): não é publicado aqui. Os resultados esperados estão em <a href="#/relatorios/plataforma-match">Especificação do Match v2</a>.</span></div>
     </section>`;
 }
 
@@ -321,7 +347,7 @@ export async function negocios(app) {
         const itens = e.colecoes.flatMap(daColecao);
         return `<article class="card">
           <h3>${esc(e.titulo)}</h3>
-          <p>${esc(e.texto)}${e.rota ? ` <a href="#/${esc(e.rota)}">Ver a pesquisa →</a>` : ""}</p>
+          <p>${esc(e.texto)}${e.rota ? ` <a href="#/${esc(e.rota)}">Ver a pesquisa <span aria-hidden="true">→</span></a>` : ""}</p>
           ${itens.length ? `<div class="galeria">${itens.map(peca).join("")}</div>` : ""}
         </article>`;
       }).join("")}
@@ -332,12 +358,12 @@ export async function negocios(app) {
 
     <section class="section">
       <h2>Ofertas</h2>
-      ${tabela([{ titulo: "Oferta", chave: "nome" }, { titulo: "Para quem", chave: "para" }, { titulo: "Cobrança (hipótese a validar)", chave: "cobranca" }], neg.ofertas)}
+      ${tabela([{ titulo: "Oferta", chave: "nome" }, { titulo: "Para quem", chave: "para" }, { titulo: "Cobrança (hipótese a validar)", chave: "cobranca" }], neg.ofertas, "Ofertas")}
     </section>
 
     <section class="section">
       <h2>Roteiro</h2>
-      ${tabela([{ titulo: "Fase", chave: "fase" }, { titulo: "Quando", chave: "quando" }, { titulo: "Entrega", chave: "entrega" }, { titulo: "Portão para a próxima", chave: "portao" }], neg.roteiro)}
+      ${tabela([{ titulo: "Fase", chave: "fase" }, { titulo: "Quando", chave: "quando" }, { titulo: "Entrega", chave: "entrega" }, { titulo: "Portão para a próxima", chave: "portao" }], neg.roteiro, "Roteiro")}
       ${fonte(neg.fonte, `atualizado em ${data(neg.atualizado)}`)}
     </section>
 
@@ -362,7 +388,7 @@ export async function explicacoes(app) {
         <h3>Peso de cada critério no score (total 100)</h3>
         ${barrasHorizontais(match.pesos, { titulo: "Pesos do score do match", sufixo: " pts", cor: "var(--color-brand-text)" })}
         ${fonte(match.fonte)}
-        <p class="fonte"><a href="#/relatorios/plataforma-match">Ler a especificação completa →</a></p>
+        <p class="fonte"><a href="#/relatorios/plataforma-match">Ler a especificação completa <span aria-hidden="true">→</span></a></p>
       </div>
     </section>`);
 
@@ -379,7 +405,7 @@ export async function explicacoes(app) {
         <div class="card"><h3>Capacidade de peso (t)</h3>${barrasHorizontais(tipos.tabela.map((t) => ({ rotulo: t.tipo, valor: t.peso_t })), { titulo: "Capacidade de peso por tipo de caminhão", sufixo: " t" })}</div>
         <div class="card"><h3>Capacidade de volume (m³)</h3>${barrasHorizontais(tipos.tabela.map((t) => ({ rotulo: t.tipo, valor: t.volume_m3 })), { titulo: "Capacidade de volume por tipo de caminhão", sufixo: " m³", cor: "var(--color-whatsapp)" })}</div>
       </div>
-      ${truck ? `<div class="aviso" style="margin-top:1rem"><i class="bx bx-link" aria-hidden="true"></i><span>Ligação com a pesquisa: o <strong>Truck</strong> (11 t, 58 m³) foi o tipo mais citado pelos caminhoneiros — ${truck} de ${nCam} respostas. <a href="#/pesquisa">Ver pesquisa →</a></span></div>` : ""}
+      ${truck ? `<div class="aviso" style="margin-top:1rem"><i class="bx bx-link" aria-hidden="true"></i><span>Ligação com a pesquisa: o <strong>Truck</strong> (11 t, 58 m³) foi o tipo mais citado pelos caminhoneiros — ${truck} de ${nCam} respostas. <a class="link-alvo" href="#/pesquisa">Ver pesquisa <span aria-hidden="true">→</span></a></span></div>` : ""}
       ${fonte(tipos.fonte)}
     </section>`);
   }
@@ -389,7 +415,7 @@ export async function explicacoes(app) {
     <section class="section">
       <h2>${esc(compat.titulo)}</h2>
       <p class="section-lead">${esc(compat.resumo)}</p>
-      ${tabela([{ titulo: "Categoria da carga", chave: "carga" }, { titulo: "Carrocerias aceitas", chave: "carrocerias" }], compat.compatibilidade)}
+      ${tabela([{ titulo: "Categoria da carga", chave: "carga" }, { titulo: "Carrocerias aceitas", chave: "carrocerias" }], compat.compatibilidade, "Categorias de carga e carrocerias aceitas")}
       ${fonte(compat.fonte)}
     </section>`);
 
@@ -398,7 +424,7 @@ export async function explicacoes(app) {
     <section class="section">
       <h2>${esc(ns.titulo)}</h2>
       <p class="section-lead">${esc(ns.resumo)}</p>
-      <ol class="funil">${ns.funil.map((etapa, i) => `<li style="margin-left:${i * 10}px"><span>${String(i + 1).padStart(2, "0")}</span>${esc(etapa)}</li>`).join("")}</ol>
+      <ol class="funil">${ns.funil.map((etapa, i) => `<li style="margin-left:${i * 10}px"><span>${String(i + 1).padStart(2, "0")}</span><span class="etapa">${esc(etapa)}</span></li>`).join("")}</ol>
       ${fonte(ns.fonte)}
     </section>`);
 
@@ -449,7 +475,7 @@ export async function jornada(app) {
       ${Object.entries(j.projetos).map(([chave, p]) => kpi({
         valor: num(p.commits),
         rotulo: `commits · ${CORES_PROJETO[chave]?.nome || p.nome}`,
-        fonte: `${data(p.primeiro)} → ${data(p.ultimo)}`,
+        fonte: `${data(p.primeiro)} a ${data(p.ultimo)}`,
       })).join("")}
     </div>
     <section class="section">
@@ -495,9 +521,9 @@ export async function marca(app) {
       .map((n) => [n, colecao(n)]).filter(([, i]) => i.length).map(([n, i]) => galeriaColecao(n, i, 12)).join("")}
     <section class="section">
       <h2>Canais oficiais</h2>
-      <div class="grid grid-4">${conteudo.links.map((l) => `
+      <div class="grid canais">${conteudo.links.map((l) => `
         <a class="card" href="${esc(l.url)}" target="_blank" rel="noopener">
-          <h3>${esc(l.titulo)}</h3><p class="fonte">${esc(l.url.replace("https://", ""))}</p>
+          <h3>${esc(l.titulo)}</h3><p class="fonte">${esc(l.url.replace("https://", "")).replaceAll("/", "/<wbr>")}</p>
         </a>`).join("")}
       </div>
     </section>`;

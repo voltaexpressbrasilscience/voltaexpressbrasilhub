@@ -1,17 +1,25 @@
-# B0 — conteúdo interno: fica no disco e no repositório privado, nunca no repositório público
-assets/arquivos/banco-dados/
-assets/arquivos/forms/
-assets/arquivos/parceiros/
-assets/arquivos/pitch/
-assets/arquivos/prototipo/
-assets/arquivos/supabase/
-assets/arquivos/vaga-dev/
-assets/voltaexpressbrasil/live/
-assets/voltaexpressbrasil/qa-infos/
-# Originais com dados de terceiros vindos de veb-para-hub (15/11/2026): no Hub, nunca no Git
+# Nestas pastas, só entra no Git o que está liberado aqui com "!" (docs/B0-PROTECAO-DE-DADOS.md)
 assets/privado/
-# D13 — gravação de tela com dados reais de pessoas (ver docs/B0, seção 7)
-assets/voltaexpressbrasil/midias/videos/volta-express-mapa.mp4
+assets/arquivos/*
+!assets/arquivos/documentacao/
+!assets/arquivos/json-dados/
+!assets/arquivos/qa-v5/
+assets/voltaexpressbrasil/*
+!assets/voltaexpressbrasil/inspiracoes/
+!assets/voltaexpressbrasil/midias/
+!assets/voltaexpressbrasil/qa-refs/
+!assets/voltaexpressbrasil/redes-sociais/
+!assets/voltaexpressbrasil/veb-assets/
+!assets/voltaexpressbrasil/veb-logo/
+!assets/voltaexpressbrasil/veb-mkt-1/
+!assets/voltaexpressbrasil/veb-mkt-2/
+!assets/voltaexpressbrasil/veb-mkt-3/
+!assets/voltaexpressbrasil/veb-painel/
+!assets/voltaexpressbrasil/veb-public/
+assets/voltaexpressbrasil/midias/videos/*
+!assets/voltaexpressbrasil/midias/videos/release volta-express.mp4
+!assets/voltaexpressbrasil/midias/videos/volta-express-banner.png
+!assets/voltaexpressbrasil/midias/videos/volta-express-v4.2.mp4
 
 # Sistema e editores
 .DS_Store
@@ -20,8 +28,9 @@ Thumbs.db
 
 # Derivados gerados de itens ocultos pela curadoria (D13–D15): não publicar
 midia/voltaexpressbrasil/inspiracoes/
-midia/voltaexpressbrasil/midias/videos/volta-express-mapa-capa.webp
-midia/voltaexpressbrasil/midias/videos/volta-express-vid-20241117-wa0026-capa.webp
+midia/voltaexpressbrasil/midias/videos/*-capa.webp
+!midia/voltaexpressbrasil/midias/videos/release-volta-express-capa.webp
+!midia/voltaexpressbrasil/midias/videos/volta-express-v4-2-capa.webp
 midia/voltaexpressbrasil/qa-refs/
 # Arquivos de trabalho (ver docs/remover-apos-v7.txt)
 docs/ci/
@@ -30,3 +39,8 @@ data/curadoria-pastas.json
 # Python (gerado ao rodar os scripts)
 __pycache__/
 *.pyc
+
+# Testes de navegador
+node_modules/
+test-results/
+playwright-report/

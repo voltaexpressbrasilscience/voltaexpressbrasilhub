@@ -1,15 +1,15 @@
 """Gera data/pesquisa.json — resultados AGREGADOS e ANONIMIZADOS dos formulários de interesse.
 
 Privacidade (LGPD):
-- As planilhas originais têm nome, e-mail e celular. Elas ficam no repositório PRIVADO e nunca
-  são publicadas; este script roda localmente e só grava contagens.
+- Os originais ficam fora deste repositório e nunca
+  são publicados; este script roda localmente e só grava contagens.
 - Colunas pessoais, de texto livre e de horário são ignoradas (lista COLUNAS_IGNORADAS).
 - Localização só no nível de estado (UF), nunca cidade ou endereço.
 - Categorias com menos de K_MINIMO respostas são agrupadas em "Outros".
 - Formulários com menos de 10 respostas não entram (amostra pequena demais para não identificar).
 
 Uso: python scripts/gerar_pesquisa.py [pasta_dos_formularios]
-     (padrão: assets/arquivos/forms; depois do B0, aponte para a cópia no repositório privado)
+     (informe a pasta dos originais, que fica fora deste repositório)
 """
 from __future__ import annotations
 

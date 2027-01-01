@@ -1,6 +1,6 @@
 # Hub Volta Express Brasil — instruções para o Claude
 
-> **Repositório público.** Nada de dados pessoais: veja `docs/B0-PROTECAO-DE-DADOS.md`. O material bruto em `C:\veb\veb-para-hub` só entra depois de curadoria.
+> **Repositório público.** Nada de dados pessoais: veja `docs/B0-PROTECAO-DE-DADOS.md`. O material bruto fica na pasta dos originais, fora deste repositório, e só entra depois de curadoria.
 
 ## Branches
 - Trabalhe em `developer-dash`, criando uma branch por entrega e com `merge --no-ff`. A `main` é o que o GitHub Pages publica.
@@ -9,9 +9,9 @@
 ## Comandos
 ```bash
 pip install -r scripts/requirements.txt
-python scripts/gerar_tudo.py       # regenera catálogo, jornada, pesquisa e relatórios (lê os outros repositórios em C:\veb)
+python scripts/gerar_tudo.py       # regenera catálogo, jornada, pesquisa e relatórios (lê os outros repositórios, na mesma pasta deste)
 python scripts/validar_dados.py    # schemas (JSON Schema draft-07), arquivos citados, nada privado, pesquisa sem dado pessoal
-python scripts/servir.py           # servidor local
+node scripts/servir.mjs            # servidor local, sem Python (ou python scripts/servir.py)
 ```
 Antes de cada merge, rode `validar_dados.py`. O CI (`.github/workflows/validar-dados.yml`) roda o mesmo.
 

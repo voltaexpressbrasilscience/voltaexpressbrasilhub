@@ -1,5 +1,8 @@
 # Plano de testes — Hub v7
 
+> **Registro histórico.** Roteiro da v7: a pasta, a branch e os números mudaram. Para abrir e testar hoje, veja o [README](../README.md).
+
+
 ## 1. Rodar localmente
 ```bash
 cd /c/veb/voltaexpressbrasil-hub
@@ -25,7 +28,7 @@ Pronto quando: a validação passa e o `git diff` de `data/` só mostra o que vo
 | 4 | Relatórios | Voltar do navegador | Volta para a lista (rotas com `#`) |
 | 5 | Pesquisa | Conferir "Tipo de caminhão" | Truck 10 (38%); "Ver dados em tabela" mostra os mesmos números |
 | 6 | Pesquisa | Ler "Metodologia e limites" | Regras de anonimização e formulários excluídos |
-| 7 | Demonstrações | Clicar no vídeo de lançamento | Abre a janela; o vídeo só começa a baixar ao apertar play (aba Rede). São 2 vídeos: o do mapa está oculto (D13) |
+| 7 | Demonstrações | Clicar no vídeo de lançamento | Abre a janela; o vídeo só começa a baixar ao apertar play (aba Rede). São 2 vídeos (D13) |
 | 8 | Explicações | Gráfico de pesos | 35 / 20 / 15 / 15 / 10 / 5 pts |
 | 9 | Jornada | Gráfico de commits | Barras por mês nas 3 cores; aviso sobre o commit do Lovable |
 | 10 | Marca | Clicar num logotipo | Janela com "Baixar original" |

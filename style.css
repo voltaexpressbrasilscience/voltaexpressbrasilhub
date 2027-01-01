@@ -18,6 +18,8 @@ img, video, svg { max-width: 100%; display: block; }
 a { color: var(--color-primary); }
 ul, ol { list-style: none; }
 button, input, select { font: inherit; color: inherit; }
+/* Palavra maior que a tela (celular com letra aumentada) quebra, em vez de alargar a página. */
+body { overflow-wrap: break-word; }
 h1, h2, h3, h4 { line-height: 1.2; font-weight: var(--fw-bold); color: var(--color-text); }
 :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; border-radius: 6px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -32,20 +34,24 @@ h1, h2, h3, h4 { line-height: 1.2; font-weight: var(--fw-bold); color: var(--col
 .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
 
 /* --- Header + abas das seções --- */
+/* O cabeçalho fixo vai de 111 a 143 px, e js/main.js mede a altura: sem esta folga, quem navega com Shift+Tab perde o item atrás dele (WCAG 2.4.11).
+   Não use scroll-padding no html: ele vale também para as abas, e cada Tab nelas faz a página subir. */
+:where(main, main *, footer *) { scroll-margin-top: calc(var(--altura-cabecalho, 9.25rem) + 12px); }
 .hub-header {
   position: sticky; top: 0; z-index: 100;
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-border);
 }
-.hub-top { display: flex; align-items: center; gap: 1rem; min-height: 64px; }
-.hub-brand { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--color-text); }
+/* Com a letra aumentada no celular, o botão passa para a linha de baixo. A base 0 faz isso só quando nem a maior palavra do nome cabe ao lado. */
+.hub-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; min-height: 64px; }
+.hub-brand { flex: 1 1 0; max-width: max-content; display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--color-text); }
 .hub-brand img { width: 48px; height: 32px; }
 .so-celular { display: none; }
 @media (max-width: 520px) { .ocultar-celular { display: none; } .so-celular { display: inline; } .hub-brand span { display: none; } }
 .hub-brand strong { font-size: 1.05rem; }
 .hub-brand span { display: block; font-size: 0.8rem; color: var(--color-text-soft); font-weight: var(--fw-regular); }
-.hub-actions { margin-left: auto; display: flex; gap: 0.5rem; }
+.hub-actions { margin: 0.25rem 0 0.25rem auto; display: flex; gap: 0.5rem; }
 
 .hub-tabs { overflow-x: auto; scrollbar-width: none; }
 .hub-tabs::-webkit-scrollbar { display: none; }
@@ -77,9 +83,13 @@ h1, h2, h3, h4 { line-height: 1.2; font-weight: var(--fw-bold); color: var(--col
 /* --- Página --- */
 #app:focus { outline: none; } /* foco vem do roteador (tabindex=-1), não do usuário */
 main { padding-block: clamp(24px, 4vw, 48px) clamp(48px, 6vw, 80px); min-height: 70vh; }
+/* Enquanto os dados não chegam, o rodapé fica fora da tela: sem isso ele aparece no alto e pula quando a seção entra. */
+main[data-abrindo], main[aria-busy="true"] { min-height: 100vh; }
+/* Aviso sozinho na tela (erro de rede, relatório que não existe): mesma altura da espera, para o rodapé não subir no fim. */
+main:has(> .aviso:only-child) { min-height: 100vh; }
 .page-head { margin-bottom: 2rem; max-width: 820px; }
 .eyebrow {
-  display: inline-block; margin-bottom: 0.4rem;
+  display: inline-block; max-width: 100%; margin-bottom: 0.4rem;
   font-size: var(--fs-small); font-weight: var(--fw-semibold); letter-spacing: 0.08em; text-transform: uppercase;
   color: var(--color-brand-text);
 }
@@ -90,6 +100,7 @@ main { padding-block: clamp(24px, 4vw, 48px) clamp(48px, 6vw, 80px); min-height:
 .section > .section-lead { color: var(--color-text-muted); margin-bottom: 1.25rem; max-width: 760px; }
 .fonte { font-size: 0.82rem; color: var(--color-text-soft); margin-top: 0.75rem; }
 .fonte code { font-size: 0.8rem; }
+.medido-em { margin-top: 0; }
 .vazio { padding: 2rem; text-align: center; color: var(--color-text-muted); }
 .aviso {
   display: flex; gap: 0.6rem; align-items: flex-start;
@@ -97,6 +108,16 @@ main { padding-block: clamp(24px, 4vw, 48px) clamp(48px, 6vw, 80px); min-height:
   background: var(--color-brand-soft); font-size: 0.92rem;
 }
 .aviso .bx { color: var(--color-brand-text); font-size: 1.2rem; margin-top: 2px; }
+/* H-03: estados de carregando e de erro */
+.aviso p + .btn, .aviso-erro .btn + p { margin-top: 0.75rem; }
+.aviso-erro .btn { min-height: var(--tap); }
+.carregando { display: flex; align-items: center; gap: 0.75rem; padding: 2rem; color: var(--color-text-muted); }
+.carregando-roda {
+  width: 1.5rem; height: 1.5rem; flex: none; border-radius: 50%;
+  border: 3px solid var(--color-border); border-top-color: var(--color-primary);
+  animation: girar 0.8s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
 
 /* --- Grades e cartões --- */
 .grid { display: grid; gap: 1rem; }
@@ -106,6 +127,8 @@ main { padding-block: clamp(24px, 4vw, 48px) clamp(48px, 6vw, 80px); min-height:
 .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1000px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); } }
+/* Canais oficiais: a coluna cabe o maior nome de perfil, e cresce com a letra; se faltar espaço, o endereço quebra depois da barra. */
+.canais { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16em), 1fr)); }
 .grid > *, .card, .marco, .timeline { min-width: 0; }
 .fonte, .card p, .marco p, .relatorio-meta, .artigo { overflow-wrap: anywhere; }
 
@@ -140,26 +163,42 @@ a.card:hover { border-color: var(--color-primary); transform: translateY(-3px); 
 .kpi-fonte { font-size: 0.8rem; color: var(--color-text-soft); margin-top: 0.35rem; }
 
 .north-star {
-  display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: center;
+  display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center;
   background: var(--color-dark); color: var(--color-dark-text);
   border-radius: var(--radius-lg); padding: clamp(20px, 3vw, 32px);
+}
+/* Ícone ou número ao lado do texto: se nem a maior palavra cabe ao lado (celular com letra aumentada), o texto vai para baixo e usa a largura toda. */
+.aviso, .achados li, .funil li { flex-wrap: wrap; }
+.north-star > div, .aviso > :not(.bx), .achados li > span, .funil .etapa { flex: 1 1 0; max-width: 100%; }
+/* Pouco espaço para o tamanho da letra: nas listas, todos os itens ficam iguais, com o número ou o ícone em cima, e a palavra longa ganha hífen. */
+main { container-type: inline-size; }
+@container (max-width: 15rem) {
+  h1, h2, h3, .achados, .north-star, .funil { hyphens: auto; hyphenate-limit-chars: 9 4 4; }
+  .achados li > span, .funil .etapa { flex-basis: 100%; }
+  .funil li { margin-left: 0 !important; row-gap: 0; }
 }
 .north-star h2 { color: #fff; font-size: 1.3rem; margin-bottom: 0.3rem; }
 .north-star .bx { font-size: 2.6rem; color: var(--color-brand); }
 .north-star strong { color: #fff; }
 
 /* --- Antes e depois --- */
-.comparacao { display: grid; gap: 0.5rem; }
+/* A caixa estreita para o tamanho da letra (tablet com letra aumentada) segue a arrumação do celular. */
+.comparacao { container-type: inline-size; display: grid; gap: 0.5rem; }
 .comparacao li {
   display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0.5rem 0.75rem;
   padding: 0.55rem 0; border-bottom: 1px solid var(--color-bg-soft); font-size: 0.95rem;
 }
+@container (max-width: 17rem) { .comparacao li { grid-template-columns: minmax(0, 1fr) auto; } .comparacao .valores { grid-column: 1; white-space: normal; } }
+.delta { position: relative; } /* prende aqui o texto só para leitor de tela: solto, ele alarga a página */
 .comparacao .valores { font-variant-numeric: tabular-nums; color: var(--color-text-muted); white-space: nowrap; }
 .comparacao .valores strong { color: var(--color-text); }
 .delta { font-size: 0.8rem; font-weight: var(--fw-bold); padding: 0.1rem 0.5rem; border-radius: var(--radius-pill); white-space: nowrap; }
 .delta-bom { background: #dcfce7; color: #14532d; }
 .delta-ruim { background: #fee2e2; color: #7f1d1d; }
+@media (max-width: 520px) { .comparacao .valores { white-space: normal; } } /* com a letra aumentada, quebra entre os números */
 @media (max-width: 380px) { .comparacao li { grid-template-columns: minmax(0, 1fr) auto; } .comparacao .valores { grid-column: 1; } }
+/* Letra muito aumentada no celular: nome, números e variação, um embaixo do outro. */
+@container (max-width: 14.5rem) { .comparacao li { grid-template-columns: minmax(0, 1fr); hyphens: auto; hyphenate-limit-chars: 12 4 4; } .comparacao .delta { grid-column: 1; justify-self: start; } }
 .delta-neutro { background: var(--color-bg-soft); color: var(--color-text-muted); }
 
 /* --- Gráficos (SVG desenhado em js/renderers.js) --- */
@@ -178,7 +217,12 @@ a.card:hover { border-color: var(--color-primary); transform: translateY(-3px); 
 .grafico text { font-family: var(--font-sans); fill: var(--color-text); }
 .grafico .rotulo { font-size: 13px; }
 .grafico .valor { font-size: 13px; font-weight: 600; }
-.grafico .eixo { font-size: 11px; fill: var(--color-text-soft); }
+.grafico .eixo { font-size: 13px; fill: var(--color-text-soft); }
+/* O desenho encolhe com a tela, e a letra junto: a medida abaixo é do desenho e dá de 11 a 18 px na tela. */
+@media (max-width: 1040px) { .grafico .eixo { font-size: 19px; } .grafico .eixo-x { transform: translateY(4px); } }
+@media (max-width: 720px) { .grafico .eixo { font-size: 29px; } .grafico .eixo-x { transform: translateY(10px); } }
+@media (max-width: 480px) { .grafico .eixo { font-size: 40px; } .grafico .eixo-x { transform: translateY(17px); } }
+@media (max-width: 360px) { .grafico .eixo { font-size: 44px; } .grafico .eixo-x { transform: translateY(20px); } }
 .grafico .grade { stroke: var(--color-border); stroke-width: 1; }
 .legenda { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.75rem; font-size: 0.88rem; }
 .legenda span { display: inline-flex; align-items: center; gap: 0.4rem; }
@@ -192,7 +236,7 @@ details.dados summary { cursor: pointer; color: var(--color-primary); font-weigh
 .tabela-wrap { overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
 
 /* --- Achados (pesquisa e explicações) --- */
-.achados { display: grid; gap: 0.6rem; }
+.achados { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
 .achados li { display: flex; gap: 0.6rem; align-items: flex-start; }
 .achados .bx { color: var(--color-primary); font-size: 1.25rem; margin-top: 2px; flex-shrink: 0; }
 
@@ -204,6 +248,7 @@ details.dados summary { cursor: pointer; color: var(--color-primary); font-weigh
 .filtros input[type="search"] { flex: 1 1 220px; min-width: 0; width: 100%; }
 .filtros select { flex: 1 1 160px; max-width: 100%; }
 .filtros input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--color-primary); }
+.link-alvo, .kpi-fonte a { display: inline-flex; align-items: center; min-height: 24px; }
 /* Links "ver mais" fora de parágrafo: alvo de toque de pelo menos 24 px (WCAG 2.2, 2.5.8). */
 .fonte > a:only-child { display: inline-flex; align-items: center; min-height: 32px; font-weight: var(--fw-semibold); }
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
@@ -230,7 +275,7 @@ details.dados summary { cursor: pointer; color: var(--color-primary); font-weigh
 .peca-img .bx { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2.4rem; color: var(--color-text-soft); }
 .peca-img .play { position: absolute; right: 8px; bottom: 8px; background: #0f172a; color: #fff; border-radius: var(--radius-pill); padding: 0.15rem 0.55rem; font-size: 0.78rem; font-weight: 600; }
 .peca-info { padding: 0.6rem 0.75rem 0.75rem; }
-.peca-info strong { display: block; font-size: 0.9rem; line-height: 1.3; }
+.peca-info strong { display: block; font-size: 0.9rem; line-height: 1.3; overflow-wrap: anywhere; hyphens: auto; } /* o cartão corta o que passa da borda */
 .peca-info span { font-size: 0.78rem; color: var(--color-text-soft); }
 .galeria-grande { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 
@@ -257,12 +302,12 @@ details.dados summary { cursor: pointer; color: var(--color-primary); font-weigh
 /* --- Passos e funil (explicações) --- */
 .etapas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; counter-reset: etapa; }
 @media (max-width: 800px) { .etapas { grid-template-columns: 1fr; } }
-.funil { display: grid; gap: 0.4rem; }
+.funil { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
 .funil li {
   display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.9rem; border-radius: var(--radius-sm);
   background: #fff; border: 1px solid var(--color-border); font-weight: var(--fw-semibold); font-size: 0.95rem;
 }
-.funil li span { color: var(--color-brand-text); font-variant-numeric: tabular-nums; }
+.funil li span:not(.etapa) { color: var(--color-brand-text); font-variant-numeric: tabular-nums; }
 .glossario { display: grid; grid-template-columns: max-content 1fr; gap: 0.6rem 1.25rem; }
 .glossario dt { font-weight: var(--fw-bold); }
 .glossario dd { color: var(--color-text-muted); }
@@ -316,6 +361,7 @@ dialog.visualizador::backdrop { background: rgba(15, 23, 42, 0.75); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  .carregando-roda { animation: none; border-top-color: var(--color-border); } /* parada, só o texto informa */
 }
 
 /* --- Impressão: cada seção vira um relatório em PDF (Ctrl+P → Salvar como PDF) --- */

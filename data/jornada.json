@@ -169,7 +169,7 @@
       "data": "2026-10-01",
       "projeto": "Hub",
       "titulo": "Catálogo público sem dados pessoais (B0.1)",
-      "descricao": "Formulários, pitch, atas e prints internos saíram do catálogo público.",
+      "descricao": "O catálogo público mostra só o que pode ser publicado.",
       "fonte": "voltaexpressbrasil-hub, commit a4bdee9 e docs/B0-PROTECAO-DE-DADOS.md"
     },
     {
